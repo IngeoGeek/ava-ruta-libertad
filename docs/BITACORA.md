@@ -143,3 +143,11 @@ A pedido de Osney se repitieron las pruebas en su navegador de escritorio (Edge 
 - Corregido: contraste de las etiquetas de tipo de estación en el creador y en el juego (de 2,0–3,3:1 a 4,6–10,2:1). Prueba nueva `fuente/pruebas/contraste_etiquetas.cjs`; todas las suites siguen en verde.
 - Sin probar: celular real, realidad aumentada, hoja real, lector de pantalla y escuchar el sonido.
 - Los datos de prueba se borraron del navegador; no se publicó nada en GitHub Pages ni se tocó `main`.
+
+## 12. Museo en celular y aviso de modo ligero (12 dic. 2026)
+
+A pedido de Osney se corrigieron dos de los tres detalles hallados en su navegador. La carrera queda como está.
+
+- Museo en pantalla vertical: el modelo se centra en el espacio libre sobre la tarjeta y la tarjeta se puede plegar con «Ocultar ▾ / Mostrar ▴». Comprobado a 360×740 en el navegador real.
+- Aviso de modo ligero: ya no cuenta pausas de la pestaña ni la carga; pide unos 15 s seguidos por debajo de 18 cuadros por segundo. Prueba nueva `fuente/pruebas/aviso_ligero.cjs`.
+- Todas las suites siguen en verde. Nada publicado; `main` sin cambios. Los datos de prueba se borraron del navegador.
