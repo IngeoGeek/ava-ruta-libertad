@@ -1,0 +1,2414 @@
+{
+ "formato": "ava-gamificado",
+ "version": 2,
+ "id": "ruta-libertad-8",
+ "revision": 3,
+ "titulo": "Ruta de la Libertad",
+ "subtitulo": "Independencia de Colombia",
+ "etiqueta": "CIENCIAS SOCIALES · GRADO 8.°",
+ "institucion": "",
+ "docente": "",
+ "curso": "8.°",
+ "mundo": "Ruta",
+ "tema": {
+  "cielo": "#8FD0FF",
+  "agua": "#2F7FD1",
+  "principal": "#1E2A78",
+  "acento": "#FFC83D",
+  "pista1": "#FF5FA2",
+  "pista2": "#9B5DE5",
+  "plataforma": "#FFC83D",
+  "interfaz": "#111536"
+ },
+ "personajes": [
+  {
+   "id": "lancera",
+   "nombre": "Lancera llanera",
+   "piel": "#B57A4F",
+   "camisa": "#F8FAFC",
+   "pantalon": "#1E3A8A",
+   "cabello": "#2B1B10",
+   "sombrero": "llanero",
+   "colorSombrero": "",
+   "accesorio": "lanza",
+   "ruana": "#C81E3A",
+   "correajes": false,
+   "corbatin": false,
+   "delantal": false,
+   "mono": true
+  },
+  {
+   "id": "soldado",
+   "nombre": "Soldado patriota",
+   "piel": "#8D5A3B",
+   "camisa": "#1D4ED8",
+   "pantalon": "#F1F5F9",
+   "cabello": "#1F140C",
+   "sombrero": "chaco",
+   "colorSombrero": "",
+   "accesorio": "ninguno",
+   "ruana": "",
+   "correajes": true,
+   "corbatin": false,
+   "delantal": false,
+   "mono": false
+  },
+  {
+   "id": "pescador",
+   "nombre": "Pescador samario",
+   "piel": "#6B4128",
+   "camisa": "#0EA5E9",
+   "pantalon": "#E5D3B3",
+   "cabello": "#111111",
+   "sombrero": "paja",
+   "colorSombrero": "",
+   "accesorio": "pez",
+   "ruana": "",
+   "correajes": false,
+   "corbatin": false,
+   "delantal": false,
+   "mono": false
+  },
+  {
+   "id": "comerciante",
+   "nombre": "Comerciante",
+   "piel": "#E7B98F",
+   "camisa": "#166534",
+   "pantalon": "#3F3F46",
+   "cabello": "#5B3A1E",
+   "sombrero": "copa",
+   "colorSombrero": "",
+   "accesorio": "ninguno",
+   "ruana": "",
+   "correajes": false,
+   "corbatin": true,
+   "delantal": false,
+   "mono": false
+  },
+  {
+   "id": "vendedora",
+   "nombre": "Vendedora",
+   "piel": "#5A3420",
+   "camisa": "#FACC15",
+   "pantalon": "#7C3AED",
+   "cabello": "#111111",
+   "sombrero": "panoleta",
+   "colorSombrero": "",
+   "accesorio": "canasta",
+   "ruana": "",
+   "correajes": false,
+   "corbatin": false,
+   "delantal": false,
+   "mono": true
+  },
+  {
+   "id": "impresor",
+   "nombre": "Impresor",
+   "piel": "#C68A5E",
+   "camisa": "#7C2D12",
+   "pantalon": "#374151",
+   "cabello": "#2B1B10",
+   "sombrero": "gorra",
+   "colorSombrero": "",
+   "accesorio": "ninguno",
+   "ruana": "",
+   "correajes": false,
+   "corbatin": false,
+   "delantal": true,
+   "mono": false
+  }
+ ],
+ "ingreso": {
+  "pedirCodigo": true,
+  "etiquetaCodigo": "Tu código (te lo da tu profe)",
+  "etiquetaSeudonimo": "Tu seudónimo para el ranking",
+  "codigos": []
+ },
+ "gamificacion": {
+  "niveles": [
+   {
+    "n": "Recluta",
+    "xp": 0
+   },
+   {
+    "n": "Explorador",
+    "xp": 500
+   },
+   {
+    "n": "Cronista",
+    "xp": 1500
+   },
+   {
+    "n": "Historiador",
+    "xp": 3000
+   },
+   {
+    "n": "Prócer",
+    "xp": 4500
+   }
+  ],
+  "puntos": {
+   "acierto": 100,
+   "rapidez": 4,
+   "calabozo": 30,
+   "puente": 150,
+   "caida": 30,
+   "minimoPuente": 50,
+   "lectura": 60,
+   "encuesta": 50,
+   "museo": 60,
+   "item": 20,
+   "racha": 5,
+   "minijuego": 40,
+   "cierre": 60
+  }
+ },
+ "desbloqueo": "secuencial",
+ "pinDocente": "2027",
+ "registro": {
+  "url": "",
+  "clave": ""
+ },
+ "encuestas": {
+  "previa": {
+   "titulo": "Saberes previos",
+   "intro": "Antes de empezar la ruta, cuéntanos qué sabes. No es un examen: no pasa nada si no sabes una respuesta.",
+   "items": [
+    {
+     "id": "s1",
+     "tipo": "opcion",
+     "texto": "¿Tienes celular propio?",
+     "opciones": [
+      "Sí, propio",
+      "Lo comparto con mi familia",
+      "No tengo"
+     ]
+    },
+    {
+     "id": "s2",
+     "tipo": "opcion",
+     "texto": "¿Cómo te conectas a internet en casa?",
+     "opciones": [
+      "Con wifi",
+      "Con datos del celular",
+      "No tengo internet en casa"
+     ]
+    },
+    {
+     "id": "c1",
+     "tipo": "opcion",
+     "texto": "¿Qué ocurrió en Santafé el 20 de julio de 1810?",
+     "opciones": [
+      "Se formó una Junta de Gobierno",
+      "Se firmó la independencia absoluta de España",
+      "Se ganó la Batalla de Boyacá",
+      "Llegó el general Pablo Morillo"
+     ],
+     "correcta": "Se formó una Junta de Gobierno"
+    },
+    {
+     "id": "c2",
+     "tipo": "opcion",
+     "texto": "En su acta, la Junta de Santafé de 1810 seguía reconociendo como rey a…",
+     "opciones": [
+      "Fernando VII",
+      "José Bonaparte",
+      "Simón Bolívar",
+      "Nadie, porque ya era independiente"
+     ],
+     "correcta": "Fernando VII"
+    },
+    {
+     "id": "c3",
+     "tipo": "opcion",
+     "texto": "¿Qué ciudad declaró su independencia absoluta de España el 11 de noviembre de 1811?",
+     "opciones": [
+      "Cartagena",
+      "Santa Marta",
+      "Popayán",
+      "Pasto"
+     ],
+     "correcta": "Cartagena"
+    },
+    {
+     "id": "c4",
+     "tipo": "opcion",
+     "texto": "Durante la independencia, Santa Marta…",
+     "opciones": [
+      "se mantuvo fiel al rey de España",
+      "fue la primera ciudad en declararse independiente",
+      "fue la capital de la Nueva Granada",
+      "no tuvo ninguna relación con la guerra"
+     ],
+     "correcta": "se mantuvo fiel al rey de España"
+    },
+    {
+     "id": "c5",
+     "tipo": "opcion",
+     "texto": "¿Quién dirigió la Reconquista española que llegó en 1815?",
+     "opciones": [
+      "Pablo Morillo",
+      "Antonio Nariño",
+      "Francisco de Paula Santander",
+      "Camilo Torres"
+     ],
+     "correcta": "Pablo Morillo"
+    },
+    {
+     "id": "c6",
+     "tipo": "opcion",
+     "texto": "¿Cuál de estos hechos ocurrió primero?",
+     "opciones": [
+      "La Junta de Santafé",
+      "El sitio de Cartagena por Morillo",
+      "La Batalla del Pantano de Vargas",
+      "La Batalla del Puente de Boyacá"
+     ],
+     "correcta": "La Junta de Santafé"
+    },
+    {
+     "id": "c7",
+     "tipo": "opcion",
+     "texto": "¿Qué batalla del 7 de agosto de 1819 aseguró la independencia de la Nueva Granada?",
+     "opciones": [
+      "La Batalla de Boyacá",
+      "La Batalla del Pantano de Vargas",
+      "La Batalla de Ayacucho",
+      "La Batalla de Pichincha"
+     ],
+     "correcta": "La Batalla de Boyacá"
+    },
+    {
+     "id": "c8",
+     "tipo": "opcion",
+     "texto": "Una fuente primaria es…",
+     "opciones": [
+      "un documento hecho en la época que se estudia, como un acta o una carta",
+      "un libro escrito hoy que explica el pasado",
+      "un resumen de internet sobre el tema",
+      "la explicación que da el profesor en clase"
+     ],
+     "correcta": "un documento hecho en la época que se estudia, como un acta o una carta"
+    },
+    {
+     "id": "c9",
+     "tipo": "opcion",
+     "texto": "Entre 1811 y 1815, centralistas y federalistas se enfrentaron por…",
+     "opciones": [
+      "la forma de organizar el nuevo gobierno",
+      "el precio de la sal y el tabaco",
+      "quién sería el nuevo rey de España",
+      "la construcción de un puerto en el Caribe"
+     ],
+     "correcta": "la forma de organizar el nuevo gobierno"
+    },
+    {
+     "id": "i1",
+     "tipo": "likert",
+     "texto": "Me interesa aprender sobre la historia de Colombia."
+    },
+    {
+     "id": "i2",
+     "tipo": "likert",
+     "texto": "Me cuesta concentrarme en las clases de historia."
+    },
+    {
+     "id": "i3",
+     "tipo": "likert",
+     "texto": "Uso el celular para aprender cosas nuevas."
+    }
+   ]
+  },
+  "entorno": {
+   "titulo": "Evaluación del ambiente",
+   "intro": "Ayúdanos a mejorar el AVA. Marca qué tan de acuerdo estás con cada frase.",
+   "items": [
+    {
+     "id": "e1",
+     "tipo": "likert",
+     "texto": "Fue fácil entender qué tenía que hacer en cada estación."
+    },
+    {
+     "id": "e2",
+     "tipo": "likert",
+     "texto": "Pude usar el AVA en mi celular sin problemas."
+    },
+    {
+     "id": "e3",
+     "tipo": "likert",
+     "texto": "Los textos y botones se veían bien en la pantalla."
+    },
+    {
+     "id": "e4",
+     "tipo": "likert",
+     "texto": "El AVA funcionó bien aunque no tuviera internet."
+    },
+    {
+     "id": "e5",
+     "tipo": "likert",
+     "texto": "Me gustaron los personajes y los colores."
+    },
+    {
+     "id": "e6",
+     "tipo": "likert",
+     "texto": "Los puntos, niveles e insignias me animaron a seguir."
+    },
+    {
+     "id": "e7",
+     "tipo": "likert",
+     "texto": "Quise volver a jugar para mejorar mi puntaje."
+    },
+    {
+     "id": "e8",
+     "tipo": "likert",
+     "texto": "Las lecturas cortas me ayudaron a entender los hechos."
+    },
+    {
+     "id": "e9",
+     "tipo": "likert",
+     "texto": "El Calabozo me ayudó a entender los documentos de la época."
+    },
+    {
+     "id": "e10",
+     "tipo": "likert",
+     "texto": "El Puente del tiempo me ayudó a ordenar los hechos."
+    },
+    {
+     "id": "e12",
+     "tipo": "likert",
+     "texto": "Los juegos de cestas, parejas, verdadero o falso y completar me ayudaron a repasar."
+    },
+    {
+     "id": "e13",
+     "tipo": "likert",
+     "texto": "El material de estudio de cada módulo me sirvió para prepararme."
+    },
+    {
+     "id": "e11",
+     "tipo": "abierta",
+     "texto": "¿Qué cambiarías del AVA?"
+    }
+   ]
+  },
+  "final": {
+   "titulo": "Encuesta de finalización",
+   "intro": "¡Llegaste al final de la ruta! Responde de nuevo para ver cuánto aprendiste.",
+   "items": [
+    {
+     "id": "c1",
+     "tipo": "opcion",
+     "texto": "¿Qué ocurrió en Santafé el 20 de julio de 1810?",
+     "opciones": [
+      "Se formó una Junta de Gobierno",
+      "Se firmó la independencia absoluta de España",
+      "Se ganó la Batalla de Boyacá",
+      "Llegó el general Pablo Morillo"
+     ],
+     "correcta": "Se formó una Junta de Gobierno"
+    },
+    {
+     "id": "c2",
+     "tipo": "opcion",
+     "texto": "En su acta, la Junta de Santafé de 1810 seguía reconociendo como rey a…",
+     "opciones": [
+      "Fernando VII",
+      "José Bonaparte",
+      "Simón Bolívar",
+      "Nadie, porque ya era independiente"
+     ],
+     "correcta": "Fernando VII"
+    },
+    {
+     "id": "c3",
+     "tipo": "opcion",
+     "texto": "¿Qué ciudad declaró su independencia absoluta de España el 11 de noviembre de 1811?",
+     "opciones": [
+      "Cartagena",
+      "Santa Marta",
+      "Popayán",
+      "Pasto"
+     ],
+     "correcta": "Cartagena"
+    },
+    {
+     "id": "c4",
+     "tipo": "opcion",
+     "texto": "Durante la independencia, Santa Marta…",
+     "opciones": [
+      "se mantuvo fiel al rey de España",
+      "fue la primera ciudad en declararse independiente",
+      "fue la capital de la Nueva Granada",
+      "no tuvo ninguna relación con la guerra"
+     ],
+     "correcta": "se mantuvo fiel al rey de España"
+    },
+    {
+     "id": "c5",
+     "tipo": "opcion",
+     "texto": "¿Quién dirigió la Reconquista española que llegó en 1815?",
+     "opciones": [
+      "Pablo Morillo",
+      "Antonio Nariño",
+      "Francisco de Paula Santander",
+      "Camilo Torres"
+     ],
+     "correcta": "Pablo Morillo"
+    },
+    {
+     "id": "c6",
+     "tipo": "opcion",
+     "texto": "¿Cuál de estos hechos ocurrió primero?",
+     "opciones": [
+      "La Junta de Santafé",
+      "El sitio de Cartagena por Morillo",
+      "La Batalla del Pantano de Vargas",
+      "La Batalla del Puente de Boyacá"
+     ],
+     "correcta": "La Junta de Santafé"
+    },
+    {
+     "id": "c7",
+     "tipo": "opcion",
+     "texto": "¿Qué batalla del 7 de agosto de 1819 aseguró la independencia de la Nueva Granada?",
+     "opciones": [
+      "La Batalla de Boyacá",
+      "La Batalla del Pantano de Vargas",
+      "La Batalla de Ayacucho",
+      "La Batalla de Pichincha"
+     ],
+     "correcta": "La Batalla de Boyacá"
+    },
+    {
+     "id": "c8",
+     "tipo": "opcion",
+     "texto": "Una fuente primaria es…",
+     "opciones": [
+      "un documento hecho en la época que se estudia, como un acta o una carta",
+      "un libro escrito hoy que explica el pasado",
+      "un resumen de internet sobre el tema",
+      "la explicación que da el profesor en clase"
+     ],
+     "correcta": "un documento hecho en la época que se estudia, como un acta o una carta"
+    },
+    {
+     "id": "c9",
+     "tipo": "opcion",
+     "texto": "Entre 1811 y 1815, centralistas y federalistas se enfrentaron por…",
+     "opciones": [
+      "la forma de organizar el nuevo gobierno",
+      "el precio de la sal y el tabaco",
+      "quién sería el nuevo rey de España",
+      "la construcción de un puerto en el Caribe"
+     ],
+     "correcta": "la forma de organizar el nuevo gobierno"
+    },
+    {
+     "id": "i1",
+     "tipo": "likert",
+     "texto": "Me interesa aprender sobre la historia de Colombia."
+    },
+    {
+     "id": "i2",
+     "tipo": "likert",
+     "texto": "Me cuesta concentrarme en las clases de historia."
+    },
+    {
+     "id": "i3",
+     "tipo": "likert",
+     "texto": "Uso el celular para aprender cosas nuevas."
+    },
+    {
+     "id": "f1",
+     "tipo": "escala",
+     "texto": "Del 1 al 5, ¿cuánto aprendiste sobre la independencia con el AVA?",
+     "min": 1,
+     "max": 5,
+     "etiquetas": [
+      "Nada",
+      "Muchísimo"
+     ]
+    },
+    {
+     "id": "f2",
+     "tipo": "abierta",
+     "texto": "¿Qué fue lo más importante que aprendiste?"
+    }
+   ]
+  }
+ },
+ "modulos": [
+  {
+   "id": "m1",
+   "titulo": "La crisis de 1808 y el 20 de julio",
+   "objetivo": "Explicar por qué se formaron juntas de gobierno en 1810, distinguir causas externas e internas y usar el acta del 20 de julio como evidencia.",
+   "material": [
+    {
+     "tipo": "texto",
+     "titulo": "¿Qué pasó en España en 1808?",
+     "texto": "En 1808 el ejército de Napoleón invadió España y el rey Fernando VII quedó preso. Sin rey en el trono, en varias ciudades de América se formaron juntas para gobernar mientras él volvía."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Causas externas e internas",
+     "texto": "Las causas externas vinieron de afuera: la invasión de Napoleón, el ejemplo de la independencia de Estados Unidos y las ideas de la Ilustración y de la Revolución francesa.\n\nLas causas internas nacieron en el Virreinato: los criollos eran excluidos de los cargos más altos, el comercio solo podía hacerse con España y la Corona cobraba impuestos. En 1809 Camilo Torres escribió el Memorial de agravios para reclamar porque la Junta Central llamó a nueve representantes de América y a treinta y seis de España."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "El 20 de julio de 1810",
+     "texto": "En Santafé, una pelea por un florero sirvió de chispa y ese mismo día se formó una Junta de Gobierno. En su acta, la Junta todavía reconocía a Fernando VII como rey."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "¿Cómo leer un documento de la época?",
+     "texto": "Una fuente primaria es un documento hecho en la época que se estudia, como un acta o una carta. Al leerla, pregúntate: ¿quién la escribió?, ¿cuándo?, ¿para qué? y ¿qué dice exactamente? Las palabras del documento son la evidencia; lo que contamos después es la interpretación."
+    },
+    {
+     "tipo": "linea",
+     "titulo": "Línea de tiempo: de 1808 a 1810",
+     "texto": "Toca cada fecha para leer qué pasó.",
+     "hitos": [
+      {
+       "fecha": "1808",
+       "titulo": "Napoleón invade España",
+       "texto": "El ejército de Napoleón invadió España y el rey Fernando VII quedó preso."
+      },
+      {
+       "fecha": "1809",
+       "titulo": "Memorial de agravios",
+       "texto": "Camilo Torres reclamó porque América tenía menos representantes que España en la Junta Central."
+      },
+      {
+       "fecha": "20 jul 1810",
+       "titulo": "Junta de Gobierno en Santafé",
+       "texto": "Una pelea por un florero sirvió de chispa y ese mismo día se formó una Junta de Gobierno."
+      }
+     ]
+    },
+    {
+     "tipo": "fuente",
+     "titulo": "Acta de la Junta de Santafé",
+     "referencia": "Acta del 20 de julio de 1810",
+     "texto": "«...se deposite en toda la Junta el Gobierno supremo de este Reino interinamente...»\n\n«...que protesta no abdicar los derechos imprescriptibles de la soberanía del pueblo a otra persona que a la de su augusto y desgraciado monarca don Fernando VII, siempre que venga a reinar entre nosotros...»",
+     "guia": "Mientras lees, busca a quién reconocía todavía la Junta como rey y con qué condición."
+    },
+    {
+     "tipo": "fuente",
+     "titulo": "Memorial de agravios",
+     "referencia": "Camilo Torres, 1809",
+     "texto": "«Las Américas, señor, no están compuestas de extranjeros a la nación española.»\n\n«¡Igualdad! Santo derecho de la igualdad; justicia que estribas en esto y en dar a cada uno lo que es suyo...»",
+     "guia": "Mientras lees, busca qué reclamaba Camilo Torres sobre los americanos."
+    }
+   ],
+   "estaciones": [
+    {
+     "id": "e01",
+     "tipo": "encuesta",
+     "encuesta": "previa",
+     "titulo": "Saberes previos",
+     "insignia": "Recluta de la libertad"
+    },
+    {
+     "id": "e02",
+     "tipo": "lectura",
+     "titulo": "De 1808 al 20 de julio de 1810",
+     "insignia": "Testigo del florero",
+     "parrafos": [
+      "En 1808 el ejército de Napoleón invadió España y el rey Fernando VII quedó preso. Sin rey en el trono, en varias ciudades de América se formaron juntas para gobernar mientras él volvía.",
+      "Los criollos (hijos de españoles nacidos en América) ya tenían reclamos. En 1809 la Junta Central de España llamó a treinta y seis representantes de España y solo a nueve de toda América. Camilo Torres protestó en un escrito que hoy se conoce como Memorial de agravios.",
+      "«Las Américas, señor, no están compuestas de extranjeros a la nación española.»\n— Camilo Torres, Memorial de agravios, 1809\nEn palabras de hoy: los americanos no somos extranjeros; somos parte de la nación y merecemos los mismos derechos que los españoles.",
+      "En Santafé, el 20 de julio de 1810, una pelea por un florero que unos criollos pidieron prestado a un comerciante español sirvió de chispa. Ese mismo día se formó una Junta de Gobierno.",
+      "«...que protesta no abdicar los derechos imprescriptibles de la soberanía del pueblo a otra persona que a la de su augusto y desgraciado monarca don Fernando VII, siempre que venga a reinar entre nosotros...»\n— Acta de la Junta de Santafé, 20 de julio de 1810\nEn palabras de hoy: la Junta solo entregaría el poder a Fernando VII, y únicamente si venía a gobernar aquí.",
+      "Por eso el 20 de julio fue un primer paso: la Junta todavía reconocía al rey, pero ya hablaba de la soberanía del pueblo. La independencia absoluta llegaría después."
+     ],
+     "preguntas": [
+      {
+       "nivel": "literal",
+       "tag": "HECHOS",
+       "q": "Según la lectura, ¿qué ocurrió en España en 1808?",
+       "ok": "Napoleón invadió España y Fernando VII quedó preso",
+       "bad": [
+        "España declaró libre a toda América",
+        "Fernando VII viajó a vivir a Santafé",
+        "Simón Bolívar fue nombrado rey de España por las Cortes"
+       ],
+       "ex": "La invasión de Napoleón dejó a España sin rey. Ese vacío de poder es el punto de partida de todo lo que pasó después en América."
+      },
+      {
+       "nivel": "literal",
+       "tag": "HECHOS",
+       "q": "Según la lectura, ¿cuántos representantes llamó la Junta Central para toda América, frente a treinta y seis de España?",
+       "ok": "Nueve",
+       "bad": [
+        "Treinta y seis",
+        "Ninguno",
+        "Cien"
+       ],
+       "ex": "Nueve para América y treinta y seis para España: esa diferencia es el «agravio» del que se queja Camilo Torres."
+      },
+      {
+       "nivel": "inferencial",
+       "tag": "CAUSA → CONSECUENCIA",
+       "q": "¿Por qué se formaron juntas de gobierno en América en 1810?",
+       "ok": "Porque el rey estaba preso y nadie gobernaba en su nombre",
+       "bad": [
+        "Porque Simón Bolívar ordenó crearlas en cada ciudad del Virreinato",
+        "Porque España ya había reconocido la independencia",
+        "Porque el florero de Santafé se rompió en 1808"
+       ],
+       "ex": "La causa es la ausencia del rey. El florero fue la chispa en Santafé, pero ocurrió en 1810, no en 1808."
+      },
+      {
+       "nivel": "critico",
+       "tag": "FUENTES COMO EVIDENCIA",
+       "q": "Lee el fragmento del acta. ¿Qué frase prueba que el 20 de julio todavía no hubo independencia absoluta?",
+       "ok": "La Junta solo entregaría el poder a Fernando VII si venía a reinar",
+       "bad": [
+        "Unos criollos pidieron prestado un florero",
+        "La Junta se formó el mismo día de la pelea",
+        "La Junta se formó el mismo día de la pelea por el florero en la plaza"
+       ],
+       "ex": "El florero cuenta cómo empezó el día; el acta dice qué se decidió. Para saber qué se decidió, la mejor prueba es el documento firmado ese día."
+      },
+      {
+       "nivel": "critico",
+       "tag": "PERSPECTIVA HISTÓRICA",
+       "q": "Camilo Torres escribió: «Las Américas no están compuestas de extranjeros». ¿Qué sentía un criollo de 1809 al leer esa frase?",
+       "ok": "Que lo trataban como menos aunque era parte de la nación",
+       "bad": [
+        "Que quería dejar de ser americano e irse a vivir a otro país",
+        "Que estaba contento con el trato de España",
+        "Que quería que Napoleón gobernara América"
+       ],
+       "ex": "Para entender a las personas del pasado hay que ponerse en su lugar: los criollos no pedían separarse todavía, pedían igualdad de trato."
+      },
+      {
+       "nivel": "critico",
+       "tag": "RELEVANCIA HISTÓRICA",
+       "q": "Si la Junta todavía reconocía al rey, ¿por qué el 20 de julio es hoy la fiesta nacional?",
+       "ok": "Porque empezó el proceso que llevó a la independencia",
+       "bad": [
+        "Porque ese día se ganó la guerra contra España en Santafé",
+        "Porque ese día Fernando VII renunció al trono",
+        "Porque el florero de la pelea era muy valioso"
+       ],
+       "ex": "Un hecho es relevante por lo que desencadena. El 20 de julio no terminó nada, pero abrió el camino."
+      }
+     ]
+    },
+    {
+     "id": "e11",
+     "tipo": "cestas",
+     "titulo": "Las causas de la independencia",
+     "insignia": "Detective de causas",
+     "instruccion": "Lleva cada causa a su cesta: ¿vino de afuera o nació dentro del Virreinato?",
+     "cestas": [
+      {
+       "nombre": "Causas externas",
+       "color": "#7DD3FC"
+      },
+      {
+       "nombre": "Causas internas",
+       "color": "#FDBA74"
+      }
+     ],
+     "items": [
+      {
+       "t": "Napoleón invadió España en 1808",
+       "c": 0,
+       "ex": "Fue un hecho ocurrido en Europa que dejó a España sin rey."
+      },
+      {
+       "t": "El rey Fernando VII quedó preso",
+       "c": 0,
+       "ex": "Ocurrió en Europa, como consecuencia de la invasión de Napoleón."
+      },
+      {
+       "t": "El ejemplo de la independencia de Estados Unidos",
+       "c": 0,
+       "ex": "Fue un ejemplo que llegó de otro país de América del Norte."
+      },
+      {
+       "t": "Las ideas de la Ilustración y de la Revolución francesa",
+       "c": 0,
+       "ex": "Eran ideas nacidas en Europa que circulaban en libros y periódicos."
+      },
+      {
+       "t": "Los criollos eran excluidos de los cargos más altos",
+       "c": 1,
+       "ex": "Era un malestar de la sociedad del propio Virreinato."
+      },
+      {
+       "t": "El comercio solo podía hacerse con España",
+       "c": 1,
+       "ex": "Era una regla que afectaba a los comerciantes del Virreinato."
+      },
+      {
+       "t": "Los impuestos que cobraba la Corona",
+       "c": 1,
+       "ex": "Los pagaban las personas que vivían en el Virreinato."
+      },
+      {
+       "t": "El reclamo de Camilo Torres en el Memorial de agravios (1809)",
+       "c": 1,
+       "ex": "Camilo Torres reclamó porque América tenía menos representantes que España en la Junta Central."
+      }
+     ]
+    },
+    {
+     "id": "e03",
+     "tipo": "carrera",
+     "titulo": "Carrera por colores",
+     "insignia": "Corredor de 1810",
+     "tiempo": 15,
+     "preguntas": [
+      {
+       "tag": "HECHOS",
+       "q": "¿Qué se formó en Santafé el 20 de julio de 1810?",
+       "ok": "Una Junta de Gobierno",
+       "bad": [
+        "La Gran Colombia",
+        "El Congreso de Angostura",
+        "Un ejército realista"
+       ],
+       "ex": "La Junta gobernó en lugar de las autoridades del rey, aunque todavía reconocía a Fernando VII."
+      },
+      {
+       "tag": "PERSONAJES",
+       "q": "¿Quién escribió el Memorial de agravios en 1809?",
+       "ok": "Camilo Torres",
+       "bad": [
+        "Antonio Nariño",
+        "Pablo Morillo",
+        "Simón Bolívar"
+       ],
+       "ex": "Camilo Torres, abogado nacido en Popayán, reclamó por la poca representación de América."
+      },
+      {
+       "tag": "LÍNEA DE TIEMPO",
+       "q": "¿Cuál de estos hechos ocurrió primero?",
+       "ok": "Napoleón invade España",
+       "bad": [
+        "El Memorial de agravios",
+        "La pelea por el florero",
+        "La Junta de Santafé"
+       ],
+       "ex": "Orden: invasión de Napoleón (1808), Memorial (1809) y florero y Junta (20 de julio de 1810)."
+      },
+      {
+       "tag": "CAUSA → CONSECUENCIA",
+       "q": "Fernando VII quedó preso en 1808. ¿Qué pasó en América como consecuencia?",
+       "ok": "Se formaron juntas para gobernar",
+       "bad": [
+        "Bolívar se coronó como rey",
+        "Se abolió la esclavitud",
+        "Llegó Morillo con su ejército"
+       ],
+       "ex": "Sin rey, varias ciudades formaron juntas para gobernar mientras él volvía."
+      },
+      {
+       "tag": "CAMBIO Y CONTINUIDAD",
+       "q": "Después del 20 de julio de 1810, ¿qué siguió igual?",
+       "ok": "Se reconocía a Fernando VII como rey",
+       "bad": [
+        "Santafé ya no tenía ningún rey",
+        "Santafé pasó a obedecer a Francia",
+        "Todas las provincias se unieron"
+       ],
+       "ex": "Cambió quién gobernaba (la Junta), pero siguió el reconocimiento al rey. Por eso fue solo un primer paso."
+      },
+      {
+       "tag": "FUENTES COMO EVIDENCIA",
+       "q": "Para saber qué decidió de verdad la Junta el 20 de julio, ¿qué fuente es la mejor?",
+       "ok": "El acta firmada ese mismo día",
+       "bad": [
+        "Una película actual sobre el florero",
+        "Un meme sobre el 20 de julio",
+        "Lo que recuerda un compañero"
+       ],
+       "ex": "Un documento de la época es una fuente primaria: es la mejor evidencia de lo que se decidió."
+      }
+     ],
+     "fuentes": [
+      {
+       "src": "Acta de la Junta de Santafé, 20 de julio de 1810",
+       "fragmento": "...que protesta no abdicar los derechos imprescriptibles de la soberanía del pueblo a otra persona que a la de su augusto y desgraciado monarca don Fernando VII, siempre que venga a reinar entre nosotros...",
+       "q": "Según el fragmento, ¿a quién entregaría la Junta el gobierno?",
+       "ok": "A Fernando VII, si venía a reinar aquí",
+       "bad": [
+        "A Napoleón Bonaparte",
+        "A Simón Bolívar",
+        "A nadie: ya era independiente"
+       ],
+       "ex": "El acta solo reconoce a Fernando VII, y con una condición: que viniera a reinar entre ellos."
+      },
+      {
+       "src": "Acta de la Junta de Santafé, 20 de julio de 1810",
+       "fragmento": "...se deposite en toda la Junta el Gobierno supremo de este Reino interinamente...",
+       "q": "¿Qué significa que el gobierno quedara en la Junta «interinamente»?",
+       "ok": "Por un tiempo, mientras se resolvía la situación",
+       "bad": [
+        "Para siempre",
+        "Solo por un día",
+        "En nombre de Napoleón"
+       ],
+       "ex": "«Interinamente» quiere decir de forma temporal, no definitiva."
+      },
+      {
+       "src": "Camilo Torres, Memorial de agravios, 1809",
+       "fragmento": "Las Américas, señor, no están compuestas de extranjeros a la nación española.",
+       "q": "¿Qué reclamaba Camilo Torres con esta frase?",
+       "ok": "Que los americanos fueran tratados como iguales",
+       "bad": [
+        "Que América se separara de inmediato",
+        "Que llegaran más extranjeros",
+        "Que se nombrara un rey americano"
+       ],
+       "ex": "Torres no pedía todavía la independencia: pedía el mismo trato que recibían los españoles."
+      },
+      {
+       "src": "Camilo Torres, Memorial de agravios, 1809",
+       "fragmento": "¡Igualdad! Santo derecho de la igualdad; justicia que estribas en esto y en dar a cada uno lo que es suyo...",
+       "q": "¿Qué valor defiende el Memorial en este fragmento?",
+       "ok": "La igualdad",
+       "bad": [
+        "La obediencia",
+        "La riqueza",
+        "La guerra"
+       ],
+       "ex": "Torres llama «santo derecho» a la igualdad: es el centro de su reclamo."
+      }
+     ]
+    },
+    {
+     "id": "e15",
+     "tipo": "cierre",
+     "titulo": "Cierre: la crisis de 1808 y el 20 de julio",
+     "insignia": "Guardián del 20 de julio",
+     "video": "capsula:m1",
+     "diapositivas": [
+      {
+       "titulo": "España sin rey",
+       "texto": "En 1808 Napoleón invadió España y Fernando VII quedó preso."
+      },
+      {
+       "titulo": "Las juntas",
+       "texto": "Sin rey, en América se formaron juntas para gobernar mientras él volvía."
+      },
+      {
+       "titulo": "El reclamo criollo",
+       "texto": "En 1809 Camilo Torres protestó porque América tenía nueve representantes y España treinta y seis."
+      },
+      {
+       "titulo": "20 de julio de 1810",
+       "texto": "En Santafé, la pelea por un florero fue la chispa y se formó una Junta de Gobierno."
+      },
+      {
+       "titulo": "Un primer paso",
+       "texto": "El acta todavía reconocía a Fernando VII. La independencia absoluta llegaría después."
+      }
+     ],
+     "ideas": [
+      {
+       "t": "Causa",
+       "d": "La ausencia del rey abrió la puerta a las juntas; el florero fue solo la chispa."
+      },
+      {
+       "t": "Evidencia",
+       "d": "El acta del 20 de julio es la mejor prueba de lo que se decidió: seguía reconociendo al rey."
+      },
+      {
+       "t": "Perspectiva",
+       "d": "Los criollos de 1809 no pedían separarse: pedían igualdad con los españoles."
+      }
+     ],
+     "pensar": "¿Por qué crees que los criollos de 1810 todavía reconocían al rey? Escribe tu idea en una o dos frases."
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "titulo": "Patria Boba, Cartagena y Reconquista",
+   "objetivo": "Comparar las posturas de centralistas y federalistas, contrastar las actas de 1810 y 1811 y reconocer las consecuencias de la Reconquista.",
+   "material": [
+    {
+     "tipo": "texto",
+     "titulo": "Centralistas y federalistas",
+     "texto": "Entre 1811 y 1815 las provincias no se pusieron de acuerdo. Los centralistas, como Antonio Nariño, querían un gobierno fuerte en Santafé. Los federalistas, como Camilo Torres, querían provincias con más autonomía."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cartagena, 11 de noviembre de 1811",
+     "texto": "Cartagena declaró su independencia absoluta. Una multitud del barrio de Getsemaní, de artesanos y trabajadores, presionó a la Junta para que firmara la declaración."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "La Reconquista",
+     "texto": "En 1815 llegó desde España el general Pablo Morillo con un gran ejército. Sitió Cartagena y recuperó el territorio para el rey. Muchos líderes criollos fueron fusilados, entre ellos el sabio Francisco José de Caldas."
+    },
+    {
+     "tipo": "linea",
+     "titulo": "Línea de tiempo: de 1811 a 1816",
+     "texto": "Toca cada fecha para leer qué pasó.",
+     "hitos": [
+      {
+       "fecha": "11 nov 1811",
+       "titulo": "Independencia absoluta de Cartagena",
+       "texto": "Cartagena se declaró Estado libre, soberano e independiente."
+      },
+      {
+       "fecha": "1815",
+       "titulo": "Sitio de Cartagena",
+       "texto": "El general Pablo Morillo sitió Cartagena al frente de la Reconquista española."
+      },
+      {
+       "fecha": "1816",
+       "titulo": "Fusilamiento de Caldas",
+       "texto": "El sabio Francisco José de Caldas fue fusilado durante la Reconquista."
+      }
+     ]
+    },
+    {
+     "tipo": "fuente",
+     "titulo": "Acta de independencia de Cartagena",
+     "referencia": "Acta del 11 de noviembre de 1811",
+     "texto": "«...la provincia de Cartagena de Indias es desde hoy, de hecho y por derecho, Estado libre, soberano e independiente...»\n\n«...se halla absuelta de toda sumisión, vasallaje, obediencia...»",
+     "guia": "Compárala con el acta de Santafé de 1810: ¿qué cambió en un año?"
+    }
+   ],
+   "estaciones": [
+    {
+     "id": "e04",
+     "tipo": "lectura",
+     "titulo": "Patria Boba, Cartagena y Reconquista",
+     "insignia": "Lector de la Patria Boba",
+     "parrafos": [
+      "Después de 1810, cada provincia tenía su propia junta. Entre 1811 y 1815 no se pusieron de acuerdo: los centralistas, como Antonio Nariño, querían un gobierno fuerte en Santafé; los federalistas, como Camilo Torres, querían provincias con más autonomía. Llegaron a enfrentarse en guerras entre ellas.",
+      "El 11 de noviembre de 1811, Cartagena fue más lejos que Santafé: declaró su independencia absoluta de España.",
+      "«...la provincia de Cartagena de Indias es desde hoy, de hecho y por derecho, Estado libre, soberano e independiente...»\n— Acta de independencia de Cartagena, 11 de noviembre de 1811\nEn palabras de hoy: desde ese día Cartagena ya no obedece al rey: se gobierna a sí misma.",
+      "Ese día no decidieron solo los miembros de la Junta. Una multitud del barrio de Getsemaní, donde vivían artesanos y trabajadores, se reunió y presionó para que se firmara la declaración.",
+      "En 1815 llegó desde España el general Pablo Morillo con un gran ejército. Sitió Cartagena y después recuperó el territorio para el rey. Muchos líderes criollos fueron fusilados, entre ellos el sabio Francisco José de Caldas, en 1816. A esta etapa se le llama la Reconquista."
+     ],
+     "preguntas": [
+      {
+       "nivel": "literal",
+       "tag": "HECHOS",
+       "q": "¿Qué querían los federalistas?",
+       "ok": "Provincias con más autonomía",
+       "bad": [
+        "Un gobierno fuerte en Santafé",
+        "Volver a obedecer al rey",
+        "Unirse de inmediato a Francia"
+       ],
+       "ex": "Federalistas como Camilo Torres querían que cada provincia decidiera más cosas por sí misma. El gobierno fuerte en Santafé era la idea de los centralistas."
+      },
+      {
+       "nivel": "literal",
+       "tag": "HECHOS",
+       "q": "¿Qué declaró Cartagena el 11 de noviembre de 1811?",
+       "ok": "Su independencia absoluta de España",
+       "bad": [
+        "Su lealtad eterna al rey Fernando VII",
+        "Su unión con Santa Marta",
+        "Su rendición ante Morillo"
+       ],
+       "ex": "Fue la primera provincia de la Nueva Granada en declarar la independencia absoluta."
+      },
+      {
+       "nivel": "inferencial",
+       "tag": "FUENTES COMO EVIDENCIA",
+       "q": "Compara el acta de Santafé (1810) con el acta de Cartagena (1811). ¿Cuál es la diferencia más importante?",
+       "ok": "Santafé reconocía al rey y Cartagena se declaró independiente",
+       "bad": [
+        "Santafé se declaró independiente y Cartagena siguió con el rey",
+        "Las dos actas reconocían a Napoleón como rey",
+        "Las dos actas dicen exactamente lo mismo"
+       ],
+       "ex": "Comparar fuentes muestra el cambio: en un año se pasó de reconocer al rey a declararse «Estado libre, soberano e independiente»."
+      },
+      {
+       "nivel": "inferencial",
+       "tag": "CAUSA → CONSECUENCIA",
+       "q": "¿Qué relación puede haber entre la desunión de las provincias y lo que pasó en 1815?",
+       "ok": "La desunión pudo debilitarlas frente a Morillo",
+       "bad": [
+        "La desunión hizo que España las reconociera",
+        "La desunión evitó que hubiera fusilamientos",
+        "No puede haber relación entre los dos hechos"
+       ],
+       "ex": "Es una relación de causa probable: unas provincias que peleaban entre sí tenían menos fuerza para resistir al ejército de Morillo."
+      },
+      {
+       "nivel": "critico",
+       "tag": "PERSPECTIVA HISTÓRICA",
+       "q": "La declaración de Cartagena se firmó con una multitud de Getsemaní presionando. ¿Qué nos dice ese detalle?",
+       "ok": "Que en la independencia también participó gente del pueblo",
+       "bad": [
+        "Que la gente de Getsemaní apoyaba al rey",
+        "Que la Junta decidió sola y en secreto",
+        "Que la gente de Getsemaní quería que llegara pronto Morillo"
+       ],
+       "ex": "La independencia no fue solo obra de los líderes que firmaron: artesanos y trabajadores también influyeron."
+      },
+      {
+       "nivel": "critico",
+       "tag": "DIMENSIÓN ÉTICA",
+       "q": "Durante la Reconquista se fusiló a muchos líderes criollos. ¿Cuál es la mejor manera de juzgar hoy esos hechos?",
+       "ok": "Explicar por qué ocurrieron sin olvidar el sufrimiento que causaron",
+       "bad": [
+        "Pensar que esos hechos no importan porque pasaron hace mucho tiempo",
+        "Decir que merecían morir por desobedecer al rey",
+        "Ignorarlos porque no aparecen en los exámenes"
+       ],
+       "ex": "La dimensión ética pide entender el contexto de la época y, a la vez, reconocer el daño causado."
+      }
+     ]
+    },
+    {
+     "id": "e12",
+     "tipo": "vf",
+     "titulo": "¿Verdadero o falso?",
+     "insignia": "Cazador de mitos",
+     "tiempo": 15,
+     "afirmaciones": [
+      {
+       "t": "Entre 1811 y 1815 todas las provincias estuvieron de acuerdo en cómo gobernar.",
+       "v": false,
+       "ex": "Centralistas y federalistas no se pusieron de acuerdo y llegaron a enfrentarse."
+      },
+      {
+       "t": "Cartagena declaró su independencia absoluta el 11 de noviembre de 1811.",
+       "v": true,
+       "ex": "Su acta la declara «Estado libre, soberano e independiente»."
+      },
+      {
+       "t": "Los federalistas querían un gobierno fuerte en Santafé.",
+       "v": false,
+       "ex": "Eso querían los centralistas, como Antonio Nariño. Los federalistas, como Camilo Torres, querían provincias con más autonomía."
+      },
+      {
+       "t": "Una multitud de Getsemaní presionó para que Cartagena declarara la independencia.",
+       "v": true,
+       "ex": "Artesanos y trabajadores del barrio se reunieron y presionaron a la Junta."
+      },
+      {
+       "t": "Pablo Morillo llegó en 1815 al frente de la Reconquista española.",
+       "v": true,
+       "ex": "Sitió Cartagena y recuperó el territorio para el rey."
+      },
+      {
+       "t": "Francisco José de Caldas fue fusilado por los patriotas.",
+       "v": false,
+       "ex": "Caldas era patriota y fue fusilado en 1816, durante la Reconquista española."
+      }
+     ]
+    },
+    {
+     "id": "e13",
+     "tipo": "parejas",
+     "titulo": "Personajes, lugares y hechos",
+     "insignia": "Amigo de los próceres",
+     "modo": "unir",
+     "pares": [
+      {
+       "a": "Camilo Torres",
+       "b": "Federalista, autor del Memorial de agravios"
+      },
+      {
+       "a": "Antonio Nariño",
+       "b": "Centralista: gobierno fuerte en Santafé"
+      },
+      {
+       "a": "Pablo Morillo",
+       "b": "Dirigió la Reconquista y el sitio de Cartagena"
+      },
+      {
+       "a": "Francisco José de Caldas",
+       "b": "Sabio fusilado durante la Reconquista"
+      },
+      {
+       "a": "Cartagena",
+       "b": "Independencia absoluta el 11 de noviembre de 1811"
+      },
+      {
+       "a": "Getsemaní",
+       "b": "Barrio de artesanos que presionó a la Junta"
+      }
+     ]
+    },
+    {
+     "id": "e16",
+     "tipo": "carrera",
+     "titulo": "Carrera de la Patria Boba",
+     "insignia": "Corredor de 1811",
+     "tiempo": 15,
+     "preguntas": [
+      {
+       "tag": "HECHOS",
+       "q": "¿Qué ciudad declaró su independencia absoluta el 11 de noviembre de 1811?",
+       "ok": "Cartagena",
+       "bad": [
+        "Santa Marta",
+        "Santafé",
+        "Popayán"
+       ],
+       "ex": "Cartagena fue la primera provincia en declarar la independencia absoluta."
+      },
+      {
+       "tag": "PERSONAJES",
+       "q": "¿Qué militar español dirigió la Reconquista en 1815?",
+       "ok": "Pablo Morillo",
+       "bad": [
+        "Antonio Nariño",
+        "Camilo Torres",
+        "Francisco José de Caldas"
+       ],
+       "ex": "Morillo llegó con un gran ejército, sitió Cartagena y recuperó el territorio para el rey."
+      },
+      {
+       "tag": "PERSONAJES",
+       "q": "¿Qué líder defendía un gobierno central fuerte en Santafé?",
+       "ok": "Antonio Nariño",
+       "bad": [
+        "Camilo Torres",
+        "Pablo Morillo",
+        "Fernando VII"
+       ],
+       "ex": "Nariño era centralista; Camilo Torres, federalista."
+      },
+      {
+       "tag": "LÍNEA DE TIEMPO",
+       "q": "¿Cuál de estos hechos ocurrió primero?",
+       "ok": "Independencia de Cartagena",
+       "bad": [
+        "Sitio de Cartagena por Morillo",
+        "Fusilamiento de Caldas",
+        "Batalla del Puente de Boyacá"
+       ],
+       "ex": "Orden: Cartagena independiente (1811), sitio de Morillo (1815), fusilamiento de Caldas (1816) y Boyacá (1819)."
+      },
+      {
+       "tag": "CAMBIO Y CONTINUIDAD",
+       "q": "Comparada con la Junta de Santafé de 1810, ¿qué fue nuevo en Cartagena en 1811?",
+       "ok": "Ya no reconocía al rey",
+       "bad": [
+        "Formó una Junta de Gobierno",
+        "Pidió ayuda a Napoleón",
+        "Reconoció a Fernando VII"
+       ],
+       "ex": "En 1810 se reconocía al rey; en 1811 Cartagena se declaró libre e independiente. Eso es un cambio."
+      },
+      {
+       "tag": "CAUSA → CONSECUENCIA",
+       "q": "¿Cuál fue una consecuencia de la Reconquista española?",
+       "ok": "El fusilamiento de líderes criollos",
+       "bad": [
+        "La creación de la Gran Colombia",
+        "La pelea por el florero",
+        "La independencia de Cartagena"
+       ],
+       "ex": "Con la Reconquista se persiguió y fusiló a muchos líderes criollos, como Caldas."
+      }
+     ],
+     "fuentes": [
+      {
+       "src": "Acta de independencia de Cartagena, 11 de noviembre de 1811",
+       "fragmento": "...la provincia de Cartagena de Indias es desde hoy, de hecho y por derecho, Estado libre, soberano e independiente...",
+       "q": "Según el fragmento, ¿qué es Cartagena «desde hoy»?",
+       "ok": "Un Estado libre, soberano e independiente",
+       "bad": [
+        "Una provincia fiel al rey",
+        "Una ciudad de Francia",
+        "Parte de Santa Marta"
+       ],
+       "ex": "La frase «de hecho y por derecho» refuerza que la independencia es completa."
+      },
+      {
+       "src": "Acta de independencia de Cartagena, 11 de noviembre de 1811",
+       "fragmento": "...se halla absuelta de toda sumisión, vasallaje, obediencia...",
+       "q": "¿Qué significa estar «absuelta de toda sumisión, vasallaje, obediencia»?",
+       "ok": "Que ya no tenía que obedecer al rey",
+       "bad": [
+        "Que debía obedecer más al rey",
+        "Que pagaría más impuestos",
+        "Que se uniría a Napoleón"
+       ],
+       "ex": "«Vasallaje» era la obediencia de los súbditos a su rey. Quedar absuelta es quedar libre de ella."
+      }
+     ]
+    },
+    {
+     "id": "e17",
+     "tipo": "cierre",
+     "titulo": "Cierre: Patria Boba, Cartagena y Reconquista",
+     "insignia": "Guardián de 1811",
+     "video": "capsula:m2",
+     "diapositivas": [
+      {
+       "titulo": "Provincias divididas",
+       "texto": "Entre 1811 y 1815 centralistas y federalistas no se pusieron de acuerdo y llegaron a enfrentarse."
+      },
+      {
+       "titulo": "Cartagena, 1811",
+       "texto": "El 11 de noviembre Cartagena se declaró Estado libre, soberano e independiente."
+      },
+      {
+       "titulo": "El pueblo también",
+       "texto": "Una multitud de Getsemaní presionó a la Junta para que firmara la declaración."
+      },
+      {
+       "titulo": "La Reconquista",
+       "texto": "En 1815 llegó Pablo Morillo, sitió Cartagena y recuperó el territorio para el rey."
+      },
+      {
+       "titulo": "Fusilamientos",
+       "texto": "Muchos líderes criollos fueron fusilados, como Francisco José de Caldas en 1816."
+      }
+     ],
+     "ideas": [
+      {
+       "t": "Cambio",
+       "d": "De 1810 a 1811 se pasó de reconocer al rey a declarar la independencia absoluta en Cartagena."
+      },
+      {
+       "t": "Causa probable",
+       "d": "La desunión de las provincias pudo debilitarlas frente al ejército de Morillo."
+      },
+      {
+       "t": "Otras voces",
+       "d": "La independencia no la hicieron solo los firmantes: también la gente de los barrios populares."
+      }
+     ],
+     "pensar": "Si hubieras vivido en 1812, ¿habrías sido centralista o federalista? ¿Por qué?"
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "titulo": "La Campaña Libertadora de 1819",
+   "objetivo": "Ordenar en el tiempo los hechos de 1810 a 1819 y explicar cómo se logró la victoria de Boyacá.",
+   "material": [
+    {
+     "tipo": "texto",
+     "titulo": "Del páramo a Boyacá",
+     "texto": "En 1819, Simón Bolívar y Francisco de Paula Santander salieron de los Llanos con un ejército en el que había muchos llaneros. Cruzaron la cordillera por el páramo de Pisba.\n\nEl 25 de julio vencieron en el Pantano de Vargas y el 7 de agosto, en el Puente de Boyacá, derrotaron al ejército realista de José María Barreiro."
+    },
+    {
+     "tipo": "linea",
+     "titulo": "Línea de tiempo: 1819",
+     "texto": "Toca cada fecha para leer qué pasó.",
+     "hitos": [
+      {
+       "fecha": "25 jul 1819",
+       "titulo": "Batalla del Pantano de Vargas",
+       "texto": "Se recuerda la carga de los lanceros dirigida por Juan José Rondón."
+      },
+      {
+       "fecha": "7 ago 1819",
+       "titulo": "Batalla del Puente de Boyacá",
+       "texto": "El ejército patriota derrotó al ejército realista de José María Barreiro."
+      },
+      {
+       "fecha": "10 ago 1819",
+       "titulo": "Bolívar entra a Santafé",
+       "texto": "Tres días después de la Batalla de Boyacá, Bolívar entró a Santafé."
+      }
+     ]
+    }
+   ],
+   "estaciones": [
+    {
+     "id": "e05",
+     "tipo": "lectura",
+     "titulo": "La Campaña Libertadora de 1819",
+     "insignia": "Explorador del páramo",
+     "parrafos": [
+      "En 1819, Simón Bolívar y Francisco de Paula Santander salieron de los Llanos con un ejército en el que había muchos llaneros. Cruzaron la cordillera por el páramo de Pisba, con frío y lluvia.",
+      "El 25 de julio de 1819 vencieron en el Pantano de Vargas, donde se recuerda la carga de los lanceros dirigida por Juan José Rondón.",
+      "El 7 de agosto, en el Puente de Boyacá, derrotaron al ejército realista de José María Barreiro. Tres días después, Bolívar entró a Santafé."
+     ],
+     "preguntas": [
+      {
+       "nivel": "literal",
+       "tag": "HECHOS",
+       "q": "¿Por qué páramo cruzó la cordillera el ejército de Bolívar y Santander?",
+       "ok": "El páramo de Pisba",
+       "bad": [
+        "El páramo de Sumapaz",
+        "El páramo de Santurbán",
+        "El páramo de Chingaza"
+       ],
+       "ex": "Salieron de los Llanos y subieron la cordillera Oriental por el páramo de Pisba."
+      },
+      {
+       "nivel": "literal",
+       "tag": "LÍNEA DE TIEMPO",
+       "q": "Según las fechas de la lectura, ¿qué pasó primero en 1819?",
+       "ok": "La batalla del Pantano de Vargas",
+       "bad": [
+        "La batalla del Puente de Boyacá",
+        "La entrada de Bolívar a Santafé",
+        "El cruce de Santa Marta"
+       ],
+       "ex": "Pantano de Vargas (25 de julio), Boyacá (7 de agosto) y entrada a Santafé (tres días después)."
+      },
+      {
+       "nivel": "inferencial",
+       "tag": "CAUSA → CONSECUENCIA",
+       "q": "Según la lectura, ¿qué permitió que Bolívar entrara a Santafé?",
+       "ok": "La victoria sobre Barreiro en Boyacá",
+       "bad": [
+        "La rendición de Cartagena en 1811",
+        "Un acuerdo de paz con Napoleón",
+        "La llegada de Pablo Morillo"
+       ],
+       "ex": "Tres días después de derrotar a Barreiro en Boyacá, el camino a Santafé quedó abierto."
+      },
+      {
+       "nivel": "critico",
+       "tag": "PERSPECTIVA HISTÓRICA",
+       "q": "La lectura menciona el frío y la lluvia del páramo. ¿Qué muestra ese detalle?",
+       "ok": "Que la victoria exigió gran esfuerzo a los soldados",
+       "bad": [
+        "Que la campaña fue fácil y muy rápida",
+        "Que el ejército viajó cómodo en barco por el río Magdalena",
+        "Que los realistas no quisieron pelear"
+       ],
+       "ex": "Imaginar lo que vivieron los soldados ayuda a entender el costo humano de la campaña."
+      },
+      {
+       "nivel": "critico",
+       "tag": "RELEVANCIA HISTÓRICA",
+       "q": "El ejército tenía muchos llaneros. ¿Por qué es importante recordarlos, y no solo a Bolívar y Santander?",
+       "ok": "Porque la victoria fue obra de muchas personas",
+       "bad": [
+        "Porque los llaneros dirigieron todo el ejército",
+        "Porque Bolívar y Santander no estuvieron allí",
+        "Porque los llaneros eran soldados del rey"
+       ],
+       "ex": "Los jefes planean, pero las batallas las ganan muchas personas cuyos nombres casi no conocemos."
+      }
+     ]
+    },
+    {
+     "id": "e14",
+     "tipo": "completar",
+     "titulo": "Completa la Campaña Libertadora",
+     "insignia": "Cronista de 1819",
+     "texto": "En 1819, [Bolívar] y [Santander] salieron de los Llanos y cruzaron la cordillera por el páramo de [Pisba]. El 25 de julio vencieron en el [Pantano de Vargas] y el 7 de agosto en el Puente de [Boyacá].",
+     "extras": [
+      "Morillo",
+      "Cartagena",
+      "Nariño"
+     ],
+     "ex": "Tres días después de la Batalla de Boyacá, Bolívar entró a Santafé."
+    },
+    {
+     "id": "e06",
+     "tipo": "puente",
+     "titulo": "Puente del tiempo",
+     "insignia": "Constructor del tiempo",
+     "hechos": [
+      {
+       "n": "Junta de Santafé",
+       "f": "20 jul 1810"
+      },
+      {
+       "n": "Independencia de Cartagena",
+       "f": "11 nov 1811"
+      },
+      {
+       "n": "Sitio de Cartagena por Morillo",
+       "f": "1815"
+      },
+      {
+       "n": "Batalla del Pantano de Vargas",
+       "f": "25 jul 1819"
+      },
+      {
+       "n": "Batalla del Puente de Boyacá",
+       "f": "7 ago 1819"
+      }
+     ]
+    },
+    {
+     "id": "e08",
+     "tipo": "museo",
+     "titulo": "Museo de la Independencia",
+     "insignia": "Visitante del museo"
+    },
+    {
+     "id": "e18",
+     "tipo": "cierre",
+     "titulo": "Cierre: la Campaña Libertadora",
+     "insignia": "Guardián de Boyacá",
+     "video": "capsula:m3",
+     "diapositivas": [
+      {
+       "titulo": "Desde los Llanos",
+       "texto": "En 1819 Bolívar y Santander salieron de los Llanos con un ejército de muchos llaneros."
+      },
+      {
+       "titulo": "El páramo de Pisba",
+       "texto": "Cruzaron la cordillera con frío y lluvia: la campaña exigió un gran esfuerzo."
+      },
+      {
+       "titulo": "Pantano de Vargas",
+       "texto": "El 25 de julio vencieron; se recuerda la carga de los lanceros de Juan José Rondón."
+      },
+      {
+       "titulo": "Puente de Boyacá",
+       "texto": "El 7 de agosto derrotaron al ejército realista de José María Barreiro."
+      },
+      {
+       "titulo": "Santafé",
+       "texto": "Tres días después, Bolívar entró a Santafé."
+      }
+     ],
+     "ideas": [
+      {
+       "t": "Orden",
+       "d": "Pantano de Vargas (25 de julio) va antes que Boyacá (7 de agosto de 1819)."
+      },
+      {
+       "t": "Causa",
+       "d": "La victoria en Boyacá abrió el camino a Santafé."
+      },
+      {
+       "t": "Relevancia",
+       "d": "La victoria fue obra de muchas personas, no solo de los jefes."
+      }
+     ],
+     "pensar": "¿Qué crees que pensaba un soldado llanero al cruzar el páramo de Pisba? Escríbelo como si fueras él o ella."
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "titulo": "Otras voces de la independencia",
+   "objetivo": "Reconocer la participación de grupos poco nombrados (indígenas, artesanos, mujeres), comprender sus razones y distinguir hechos de opiniones.",
+   "material": [
+    {
+     "tipo": "texto",
+     "titulo": "Santa Marta y los indígenas de Mamatoco",
+     "texto": "Santa Marta se mantuvo fiel al rey. En 1813, unos doscientos indígenas dirigidos por el cacique Antonio Núñez, de Mamatoco, recuperaron la ciudad para el rey. Buscaban defender su autonomía y obtener privilegios."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Pedro Romero",
+     "texto": "Herrero y mulato de Getsemaní. El 11 de noviembre de 1811 encabezó a los lanceros que presionaron a la Junta de Cartagena para que declarara la independencia absoluta."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Policarpa Salavarrieta y Antonia Santos",
+     "texto": "Policarpa fue espía y mensajera de los patriotas; la fusilaron en Santafé el 14 de noviembre de 1817. Antonia Santos apoyó a la guerrilla de Coromoro; la fusilaron en el Socorro el 28 de julio de 1819, y su muerte provocó la Batalla de Pienta."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Hecho u opinión",
+     "texto": "Un hecho se puede comprobar con fuentes: «Cartagena declaró su independencia el 11 de noviembre de 1811». Una opinión o interpretación es lo que alguien piensa: «fue el día más importante de la historia». Ambas son útiles, pero hay que saber distinguirlas."
+    },
+    {
+     "tipo": "linea",
+     "titulo": "Línea de tiempo: otras voces",
+     "texto": "Toca cada fecha para leer qué pasó.",
+     "hitos": [
+      {
+       "fecha": "11 nov 1811",
+       "titulo": "Los lanceros de Getsemaní",
+       "texto": "Pedro Romero encabezó a los lanceros que presionaron a la Junta de Cartagena."
+      },
+      {
+       "fecha": "5 mar 1813",
+       "titulo": "Indígenas recuperan Santa Marta",
+       "texto": "Unos doscientos indígenas dirigidos por el cacique Antonio Núñez recuperaron la ciudad para el rey."
+      },
+      {
+       "fecha": "14 nov 1817",
+       "titulo": "Fusilamiento de Policarpa",
+       "texto": "Fue fusilada en la Plaza Mayor de Santafé."
+      },
+      {
+       "fecha": "28 jul 1819",
+       "titulo": "Fusilamiento de Antonia Santos",
+       "texto": "Fue fusilada en el Socorro."
+      },
+      {
+       "fecha": "4 ago 1819",
+       "titulo": "Batalla de Pienta",
+       "texto": "En Charalá se retrasó a cerca de 800 soldados realistas."
+      }
+     ]
+    }
+   ],
+   "estaciones": [
+    {
+     "id": "e07",
+     "tipo": "lectura",
+     "titulo": "Santa Marta y los indígenas de Mamatoco",
+     "insignia": "Cronista samario",
+     "parrafos": [
+      "Mientras Cartagena se declaraba independiente, Santa Marta se mantuvo fiel al rey de España. También formó una junta, el 10 de agosto de 1810, pero fue disuelta en diciembre de ese mismo año y la ciudad siguió del lado realista.",
+      "El 6 de enero de 1813, tropas enviadas desde Cartagena al mando de Pedro Labatut tomaron Santa Marta. Pero el 5 de marzo de 1813, unos doscientos indígenas dirigidos por el cacique Antonio Núñez, de Mamatoco, recuperaron la ciudad para el rey. Participaron comunidades de Mamatoco, Bonda, Ciénaga, Taganga y Gaira.",
+      "¿Por qué apoyaron al rey? Historiadores como Steinar Sæther explican que estas comunidades buscaban defender su autonomía y obtener privilegios. Después de esa acción, el tributo que pagaban bajó de 4 a 2 pesos.",
+      "Santa Marta pasó a manos de los patriotas en noviembre de 1820, después de la Batalla de Ciénaga. Años después, Simón Bolívar murió allí, en la Quinta de San Pedro Alejandrino, el 17 de diciembre de 1830.",
+      "En la independencia no todas las ciudades ni todas las personas querían lo mismo. Cada grupo tenía sus propias razones."
+     ],
+     "preguntas": [
+      {
+       "nivel": "literal",
+       "tag": "HECHOS",
+       "q": "¿Qué hizo Santa Marta mientras Cartagena se declaraba independiente?",
+       "ok": "Se mantuvo fiel al rey de España",
+       "bad": [
+        "Se declaró independiente primero",
+        "Se volvió la capital de la república",
+        "Se unió a Francia y a Napoleón"
+       ],
+       "ex": "Santa Marta fue un apoyo de los realistas en el Caribe hasta 1820."
+      },
+      {
+       "nivel": "literal",
+       "tag": "PERSONAJES",
+       "q": "¿Quién dirigió a los indígenas que recuperaron Santa Marta para el rey en 1813?",
+       "ok": "El cacique Antonio Núñez",
+       "bad": [
+        "Pedro Labatut",
+        "Pablo Morillo",
+        "Camilo Torres"
+       ],
+       "ex": "Antonio Núñez era cacique de Mamatoco. Labatut, en cambio, mandaba las tropas de Cartagena que habían tomado la ciudad."
+      },
+      {
+       "nivel": "inferencial",
+       "tag": "CAUSA → CONSECUENCIA",
+       "q": "Según la lectura, ¿por qué estas comunidades indígenas apoyaron al rey?",
+       "ok": "Para defender su autonomía y obtener privilegios",
+       "bad": [
+        "Porque Bolívar se lo ordenó",
+        "Porque no sabían que en el Virreinato había una guerra",
+        "Porque habían nacido en España"
+       ],
+       "ex": "Tenían intereses propios: conservar su autonomía y mejorar sus condiciones, como pagar menos tributo."
+      },
+      {
+       "nivel": "critico",
+       "tag": "PERSPECTIVA HISTÓRICA",
+       "q": "¿Qué error cometemos si llamamos «traidores» a los indígenas de Mamatoco?",
+       "ok": "Juzgarlos solo desde los patriotas, sin ver sus intereses",
+       "bad": [
+        "Ninguno: es la palabra exacta para ellos",
+        "Confundir el año en que ocurrió la acción",
+        "Olvidar que Santa Marta queda en la costa del mar Caribe"
+       ],
+       "ex": "La perspectiva histórica pide entender a cada grupo desde sus propias razones y su época."
+      },
+      {
+       "nivel": "critico",
+       "tag": "RELEVANCIA HISTÓRICA",
+       "q": "¿Por qué vale la pena estudiar también la historia de las ciudades que apoyaron al rey?",
+       "ok": "Porque muestra que hubo distintos puntos de vista",
+       "bad": [
+        "Porque demuestra que el rey ganó la guerra",
+        "Porque Santa Marta fue la capital de Colombia",
+        "Porque lo de otras ciudades no tiene importancia"
+       ],
+       "ex": "La independencia no fue una sola historia: hubo grupos con intereses diferentes."
+      }
+     ]
+    },
+    {
+     "id": "e19",
+     "tipo": "lectura",
+     "titulo": "Pedro Romero y los lanceros de Getsemaní",
+     "insignia": "Lancero de Getsemaní",
+     "parrafos": [
+      "Pedro Romero era herrero y mulato. Trabajaba como maestro en la Maestranza del Arsenal de Cartagena y vivía en Getsemaní, un barrio de artesanos y trabajadores.",
+      "El 11 de noviembre de 1811 una multitud se reunió frente a su casa, en la Calle Larga. Romero encabezó a los lanceros de Getsemaní, hombres de los sectores populares que se armaron en la Aduana y presionaron a la Junta para que declarara la independencia absoluta.",
+      "Romero no firmó el acta de independencia, y no se conoce ningún retrato verificado de él.",
+      "Durante mucho tiempo se dijo que había nacido en Matanzas, Cuba. Una investigación de 2016 encontró una carta de 1810 que lo llama «natural de Cartagena de Indias». Cuando las fuentes no coinciden, los historiadores las comparan y buscan más pruebas."
+     ],
+     "preguntas": [
+      {
+       "nivel": "literal",
+       "tag": "PERSONAJES",
+       "q": "¿Cuál era el oficio de Pedro Romero?",
+       "ok": "Herrero",
+       "bad": [
+        "Abogado",
+        "Sacerdote",
+        "Virrey"
+       ],
+       "ex": "Era herrero y maestro en la Maestranza del Arsenal de Cartagena."
+      },
+      {
+       "nivel": "literal",
+       "tag": "HECHOS",
+       "q": "¿Qué hicieron los lanceros de Getsemaní el 11 de noviembre de 1811?",
+       "ok": "Se armaron y presionaron a la Junta",
+       "bad": [
+        "Defendieron al rey contra la Junta",
+        "Huyeron de Cartagena por el mar",
+        "Firmaron el acta de independencia"
+       ],
+       "ex": "Se armaron en la Aduana y presionaron para que se declarara la independencia absoluta. Romero no firmó el acta."
+      },
+      {
+       "nivel": "inferencial",
+       "tag": "FUENTES COMO EVIDENCIA",
+       "q": "Sobre el lugar de nacimiento de Romero, ¿qué prueba es más fuerte?",
+       "ok": "Una carta escrita en 1810, cuando él vivía",
+       "bad": [
+        "Un rumor que circula hoy en las redes sociales",
+        "Una pintura hecha en este siglo",
+        "Lo que dice una telenovela"
+       ],
+       "ex": "Un documento de la época es una fuente primaria. Aun así, los historiadores lo comparan con otras pruebas."
+      },
+      {
+       "nivel": "critico",
+       "tag": "RELEVANCIA HISTÓRICA",
+       "q": "Romero no firmó el acta. ¿Por qué es importante estudiarlo?",
+       "ok": "Porque muestra que el pueblo influyó en la independencia",
+       "bad": [
+        "Porque fue el primer presidente de la república de Colombia",
+        "Porque dirigió la Batalla de Boyacá",
+        "Porque escribió el Memorial de agravios"
+       ],
+       "ex": "La relevancia no depende solo de firmar documentos: Romero y los lanceros cambiaron lo que pasó ese día."
+      },
+      {
+       "nivel": "critico",
+       "tag": "PERSPECTIVA HISTÓRICA",
+       "q": "¿Qué pudo motivar a artesanos y trabajadores de Getsemaní a apoyar la independencia?",
+       "ok": "Pudieron ver una oportunidad de tener más voz",
+       "bad": [
+        "Querían que Morillo llegara pronto",
+        "El rey de España les ordenó hacerlo para defender la ciudad",
+        "No tenían ningún interés en el tema"
+       ],
+       "ex": "Es una hipótesis razonable, no un dato seguro: los historiadores siguen estudiando sus motivos."
+      }
+     ]
+    },
+    {
+     "id": "e20",
+     "tipo": "lectura",
+     "titulo": "Policarpa Salavarrieta y Antonia Santos",
+     "insignia": "Mensajera de la libertad",
+     "parrafos": [
+      "Policarpa Salavarrieta trabajaba en Santafé como espía y mensajera de los patriotas: llevaba información a quienes luchaban desde los Llanos.",
+      "Fue capturada y el 14 de noviembre de 1817 fue fusilada en la Plaza Mayor de Santafé. Se le atribuye esta frase:",
+      "«Muero por defender los derechos de mi patria.»\n— Frase atribuida a Policarpa Salavarrieta, 1817\nEn palabras de hoy: dio su vida por los derechos de su tierra.",
+      "Antonia Santos nació en Pinchote en 1782. Apoyó a la guerrilla de Coromoro, que luchaba contra los realistas en la provincia del Socorro.",
+      "Fue capturada el 12 de julio de 1819 y fusilada en el Socorro el 28 de julio. Su muerte provocó un levantamiento: el 4 de agosto de 1819, en la Batalla de Pienta, en Charalá, la gente de la región retrasó a cerca de 800 soldados realistas al mando de Lucas González. Tres días después se libró la Batalla de Boyacá.",
+      "Estas historias muestran que las mujeres también participaron en la independencia."
+     ],
+     "preguntas": [
+      {
+       "nivel": "literal",
+       "tag": "PERSONAJES",
+       "q": "¿Qué hacía Policarpa Salavarrieta para los patriotas?",
+       "ok": "Era espía y mensajera",
+       "bad": [
+        "Dirigía el ejército del Llano",
+        "Escribía las actas de la Junta",
+        "Era la virreina de Santafé"
+       ],
+       "ex": "Llevaba información a los patriotas que luchaban desde los Llanos."
+      },
+      {
+       "nivel": "literal",
+       "tag": "LÍNEA DE TIEMPO",
+       "q": "¿Cuál de estos hechos ocurrió primero?",
+       "ok": "El fusilamiento de Policarpa",
+       "bad": [
+        "El fusilamiento de Antonia Santos",
+        "La Batalla de Pienta",
+        "La Batalla de Boyacá"
+       ],
+       "ex": "Policarpa (1817), Antonia Santos (28 de julio de 1819), Pienta (4 de agosto) y Boyacá (7 de agosto)."
+      },
+      {
+       "nivel": "inferencial",
+       "tag": "CAUSA → CONSECUENCIA",
+       "q": "¿Qué consecuencia tuvo el fusilamiento de Antonia Santos?",
+       "ok": "Un levantamiento que llevó a la Batalla de Pienta",
+       "bad": [
+        "El fin inmediato de toda la guerra",
+        "La llegada de Pablo Morillo y su ejército a Cartagena",
+        "La firma del acta de Cartagena"
+       ],
+       "ex": "Su muerte provocó la reacción de la gente de la región, que combatió en Pienta."
+      },
+      {
+       "nivel": "inferencial",
+       "tag": "FUENTES COMO EVIDENCIA",
+       "q": "La lectura dice que a Policarpa «se le atribuye» la frase. ¿Por qué usar esas palabras?",
+       "ok": "Porque no hay total certeza de que la dijera así",
+       "bad": [
+        "Porque la frase la escribió Bolívar",
+        "Porque es una frase de una película",
+        "Porque así se dice siempre que algo es mentira o inventado"
+       ],
+       "ex": "«Se le atribuye» indica que la tradición la asigna a ella, aunque no tengamos una prueba completa. Un buen lector nota esas palabras."
+      },
+      {
+       "nivel": "critico",
+       "tag": "RELEVANCIA HISTÓRICA",
+       "q": "¿Por qué la Batalla de Pienta sirve para entender la de Boyacá?",
+       "ok": "Porque retrasó soldados realistas días antes",
+       "bad": [
+        "Porque fue la misma batalla con otro nombre",
+        "Porque ocurrió muchos años después",
+        "Porque en ella murió José María Barreiro"
+       ],
+       "ex": "Tres días antes de Boyacá, en Pienta se retrasó a cerca de 800 soldados realistas."
+      },
+      {
+       "nivel": "critico",
+       "tag": "DIMENSIÓN ÉTICA",
+       "q": "Policarpa y Antonia Santos fueron fusiladas por ayudar a los patriotas. ¿Qué reflexión es más adecuada?",
+       "ok": "Reconocer su valor y pensar en el costo de la guerra",
+       "bad": [
+        "Pensar que fue justo porque desobedecieron",
+        "Creer que su historia no importa porque eran mujeres y no soldados",
+        "Olvidarlas porque no eran militares"
+       ],
+       "ex": "La dimensión ética pide valorar sus acciones y reflexionar sobre la violencia de la época."
+      }
+     ]
+    },
+    {
+     "id": "e21",
+     "tipo": "cestas",
+     "titulo": "¿Hecho u opinión?",
+     "insignia": "Lector crítico",
+     "instruccion": "Un hecho se puede comprobar con fuentes. Una opinión o interpretación es lo que alguien piensa. Lleva cada frase a su cesta.",
+     "cestas": [
+      {
+       "nombre": "Hecho comprobable",
+       "color": "#86EFAC"
+      },
+      {
+       "nombre": "Opinión o interpretación",
+       "color": "#F9A8D4"
+      }
+     ],
+     "items": [
+      {
+       "t": "Cartagena declaró su independencia absoluta el 11 de noviembre de 1811",
+       "c": 0,
+       "ex": "Se comprueba con el acta firmada ese día."
+      },
+      {
+       "t": "Policarpa Salavarrieta fue fusilada en Santafé en 1817",
+       "c": 0,
+       "ex": "Hay registros de la época que lo confirman."
+      },
+      {
+       "t": "En 1813 indígenas de Mamatoco ayudaron a recuperar Santa Marta para el rey",
+       "c": 0,
+       "ex": "Los historiadores lo documentan con fuentes de la época."
+      },
+      {
+       "t": "Antonia Santos nació en Pinchote",
+       "c": 0,
+       "ex": "Es un dato que se puede comprobar en los registros."
+      },
+      {
+       "t": "Pedro Romero fue el prócer más valiente de todos",
+       "c": 1,
+       "ex": "«El más valiente» es un juicio: depende de quién lo diga."
+      },
+      {
+       "t": "Los indígenas de Santa Marta se equivocaron al apoyar al rey",
+       "c": 1,
+       "ex": "Es una opinión. Ellos tenían sus propias razones."
+      },
+      {
+       "t": "Sin la Batalla de Pienta no se habría ganado en Boyacá",
+       "c": 1,
+       "ex": "Es una hipótesis: no se puede comprobar qué habría pasado."
+      },
+      {
+       "t": "Las mujeres de la independencia merecen más monumentos",
+       "c": 1,
+       "ex": "Es una opinión sobre lo que debería hacerse hoy."
+      }
+     ]
+    },
+    {
+     "id": "e22",
+     "tipo": "carrera",
+     "titulo": "Carrera de las otras voces",
+     "insignia": "Corredor de las otras voces",
+     "tiempo": 15,
+     "preguntas": [
+      {
+       "tag": "PERSONAJES",
+       "q": "¿Quién encabezó a los lanceros de Getsemaní en 1811?",
+       "ok": "Pedro Romero",
+       "bad": [
+        "Pablo Morillo",
+        "Antonio Nariño",
+        "Pedro Labatut"
+       ],
+       "ex": "Pedro Romero, herrero de Getsemaní."
+      },
+      {
+       "tag": "PERSONAJES",
+       "q": "¿Quién fue fusilada en el Socorro en julio de 1819?",
+       "ok": "Antonia Santos",
+       "bad": [
+        "Policarpa Salavarrieta",
+        "Manuela Beltrán",
+        "Mercedes Ábrego"
+       ],
+       "ex": "Antonia Santos fue fusilada el 28 de julio de 1819. Policarpa fue fusilada en Santafé en 1817."
+      },
+      {
+       "tag": "HECHOS",
+       "q": "¿Qué comunidades ayudaron a recuperar Santa Marta para el rey en 1813?",
+       "ok": "Indígenas de Mamatoco y otros pueblos",
+       "bad": [
+        "Los lanceros de Getsemaní de Cartagena",
+        "Llaneros de Bolívar",
+        "Soldados de Napoleón"
+       ],
+       "ex": "Unos doscientos indígenas dirigidos por el cacique Antonio Núñez."
+      },
+      {
+       "tag": "PERSPECTIVA HISTÓRICA",
+       "q": "¿Qué tienen en común Pedro Romero, Policarpa y los indígenas de Mamatoco?",
+       "ok": "No eran los jefes más conocidos, pero influyeron",
+       "bad": [
+        "Todos apoyaron al rey de España",
+        "Todos firmaron actas de independencia en sus ciudades",
+        "Todos nacieron en Santa Marta"
+       ],
+       "ex": "Las «otras voces» muestran que la independencia la vivieron y la influyeron muchas personas."
+      },
+      {
+       "tag": "FUENTES COMO EVIDENCIA",
+       "q": "Si dos fuentes dicen cosas distintas, ¿qué debe hacer un historiador?",
+       "ok": "Compararlas y buscar más pruebas",
+       "bad": [
+        "Creerle a la primera que lea",
+        "Inventar lo que falta",
+        "Descartar las dos sin leerlas"
+       ],
+       "ex": "Así se resolvió la duda sobre el lugar de nacimiento de Pedro Romero."
+      },
+      {
+       "tag": "DIMENSIÓN ÉTICA",
+       "q": "Hoy, ¿cómo deberíamos recordar a personas como Antonia Santos?",
+       "ok": "Valorando su papel con base en fuentes",
+       "bad": [
+        "Olvidándolas porque no eran jefes",
+        "Inventándoles hazañas para admirarlas",
+        "Recordando solo a los generales"
+       ],
+       "ex": "Recordar con justicia es reconocer su papel sin exagerar ni inventar."
+      }
+     ],
+     "fuentes": [
+      {
+       "src": "Frase atribuida a Policarpa Salavarrieta, 1817",
+       "fragmento": "Muero por defender los derechos de mi patria.",
+       "q": "Según esta frase, ¿por qué moría Policarpa?",
+       "ok": "Por defender los derechos de su patria",
+       "bad": [
+        "Por defender al rey",
+        "Por una enfermedad",
+        "Por un accidente"
+       ],
+       "ex": "La frase, atribuida a ella, explica su muerte como un sacrificio por la patria."
+      },
+      {
+       "src": "Acta de independencia de Cartagena, 11 de noviembre de 1811",
+       "fragmento": "...la provincia de Cartagena de Indias es desde hoy, de hecho y por derecho, Estado libre, soberano e independiente...",
+       "q": "Los lanceros de Getsemaní presionaron para que se firmara este documento. ¿Qué declaraba?",
+       "ok": "Que Cartagena era un Estado libre e independiente",
+       "bad": [
+        "Que Cartagena obedecía al rey",
+        "Que Getsemaní era una ciudad aparte",
+        "Que Pedro Romero sería el gobernador"
+       ],
+       "ex": "Es el acta de independencia absoluta de Cartagena."
+      }
+     ]
+    },
+    {
+     "id": "e23",
+     "tipo": "cierre",
+     "titulo": "Cierre: otras voces de la independencia",
+     "insignia": "Guardián de las otras voces",
+     "video": "capsula:m4",
+     "diapositivas": [
+      {
+       "titulo": "Santa Marta realista",
+       "texto": "Santa Marta se mantuvo fiel al rey y solo pasó a los patriotas en noviembre de 1820."
+      },
+      {
+       "titulo": "Los indígenas de Mamatoco",
+       "texto": "En 1813, dirigidos por el cacique Antonio Núñez, recuperaron Santa Marta para el rey."
+      },
+      {
+       "titulo": "Pedro Romero",
+       "texto": "Herrero de Getsemaní: encabezó a los lanceros que presionaron a la Junta de Cartagena en 1811."
+      },
+      {
+       "titulo": "Policarpa Salavarrieta",
+       "texto": "Espía y mensajera de los patriotas, fusilada en Santafé en 1817."
+      },
+      {
+       "titulo": "Antonia Santos",
+       "texto": "Apoyó a la guerrilla de Coromoro. Su fusilamiento en 1819 provocó la Batalla de Pienta."
+      }
+     ],
+     "ideas": [
+      {
+       "t": "Perspectiva",
+       "d": "Cada grupo tenía sus razones: los indígenas de Mamatoco buscaban defender su autonomía."
+      },
+      {
+       "t": "Evidencia",
+       "d": "Cuando las fuentes no coinciden, se comparan y se buscan más pruebas."
+      },
+      {
+       "t": "Hecho u opinión",
+       "d": "Un hecho se comprueba con fuentes; una opinión es lo que alguien piensa."
+      }
+     ],
+     "pensar": "¿De cuál de estas personas te gustaría que se hablara más en tu colegio? ¿Por qué?"
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "titulo": "Después de Boyacá: qué cambió y qué siguió igual",
+   "objetivo": "Identificar cambios y continuidades después de 1819 y reflexionar sobre quiénes recibieron la libertad y cuándo.",
+   "material": [
+    {
+     "tipo": "texto",
+     "titulo": "Nace la República de Colombia",
+     "texto": "El 17 de diciembre de 1819 la Ley Fundamental de Angostura unió a Venezuela y la Nueva Granada. El 30 de agosto de 1821 se firmó la Constitución de Cúcuta. La Gran Colombia se disolvió a finales de 1830."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "¿Quién podía votar?",
+     "texto": "Según la Constitución de Cúcuta, para votar en la parroquia había que estar casado o tener más de 21 años, tener una propiedad de al menos 100 pesos o un oficio útil y, desde 1840, saber leer y escribir. Las mujeres votaron por primera vez en todo el país en 1957."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "¿Libres todos?",
+     "texto": "En julio de 1821 la Ley de libertad de partos declaró libres a los hijos de las mujeres esclavizadas, aunque debían trabajar para el dueño hasta los 18 años. La libertad de todas las personas esclavizadas llegó el 1 de enero de 1852, por una ley de 1851 que pagó compensación a los dueños."
+    },
+    {
+     "tipo": "texto",
+     "titulo": "Cambio y continuidad",
+     "texto": "Un cambio es algo que se transforma; una continuidad es algo que sigue igual. Después de la independencia cambió el gobierno, pero siguieron la esclavitud y muchas desigualdades."
+    },
+    {
+     "tipo": "linea",
+     "titulo": "Línea de tiempo: de 1819 a 1852",
+     "texto": "Toca cada fecha para leer qué pasó.",
+     "hitos": [
+      {
+       "fecha": "17 dic 1819",
+       "titulo": "Ley Fundamental de Angostura",
+       "texto": "Unió a Venezuela y la Nueva Granada en la república de Colombia."
+      },
+      {
+       "fecha": "jul 1821",
+       "titulo": "Ley de libertad de partos",
+       "texto": "Los hijos de mujeres esclavizadas nacerían libres, con la obligación de trabajar hasta los 18 años."
+      },
+      {
+       "fecha": "30 ago 1821",
+       "titulo": "Constitución de Cúcuta",
+       "texto": "Fijó los requisitos para votar, entre ellos propiedad u oficio útil."
+      },
+      {
+       "fecha": "17 dic 1830",
+       "titulo": "Muerte de Bolívar",
+       "texto": "Murió en Santa Marta. La Gran Colombia se disolvió a finales de ese año."
+      },
+      {
+       "fecha": "1 ene 1852",
+       "titulo": "Libertad de todas las personas esclavizadas",
+       "texto": "Empezó a regir la ley del 21 de mayo de 1851."
+      }
+     ]
+    }
+   ],
+   "estaciones": [
+    {
+     "id": "e24",
+     "tipo": "lectura",
+     "titulo": "Nace la República de Colombia",
+     "insignia": "Constituyente de Cúcuta",
+     "parrafos": [
+      "Después de Boyacá la guerra no terminó de inmediato. El Congreso de Angostura, reunido desde el 15 de febrero de 1819, aprobó el 17 de diciembre de 1819 la Ley Fundamental que unió a Venezuela y la Nueva Granada en una sola república, Colombia. Los historiadores la llaman Gran Colombia.",
+      "El 30 de agosto de 1821 se firmó en Cúcuta la Constitución de la nueva república.",
+      "En el Caribe la guerra siguió. Santa Marta pasó a los patriotas en noviembre de 1820, después de la Batalla de Ciénaga, y los patriotas entraron a Cartagena el 10 de octubre de 1821.",
+      "No todo cambió. Según la Constitución de Cúcuta, para votar en las elecciones de la parroquia había que estar casado o tener más de 21 años, tener una propiedad de al menos 100 pesos o un oficio útil y, desde 1840, saber leer y escribir. Las mujeres votaron por primera vez en todo el país mucho después, en 1957.",
+      "La Gran Colombia se disolvió a finales de 1830. Ese mismo año, el 17 de diciembre, murió Bolívar en Santa Marta."
+     ],
+     "preguntas": [
+      {
+       "nivel": "literal",
+       "tag": "HECHOS",
+       "q": "¿Qué unió la Ley Fundamental de diciembre de 1819?",
+       "ok": "Venezuela y la Nueva Granada",
+       "bad": [
+        "Cartagena, Santa Marta y Santafé",
+        "España y Francia",
+        "Perú y Bolivia"
+       ],
+       "ex": "Así nació la república de Colombia, que los historiadores llaman Gran Colombia."
+      },
+      {
+       "nivel": "literal",
+       "tag": "LÍNEA DE TIEMPO",
+       "q": "¿Cuál de estos hechos ocurrió primero?",
+       "ok": "La Ley Fundamental de Angostura",
+       "bad": [
+        "La Constitución de Cúcuta",
+        "La entrada patriota a Cartagena",
+        "La disolución de la Gran Colombia"
+       ],
+       "ex": "Ley Fundamental (diciembre de 1819), Constitución de Cúcuta (agosto de 1821), Cartagena (octubre de 1821) y disolución (1830)."
+      },
+      {
+       "nivel": "inferencial",
+       "tag": "CAUSA → CONSECUENCIA",
+       "q": "¿Por qué Santa Marta y Cartagena pasaron a los patriotas solo en 1820 y 1821?",
+       "ok": "Porque la guerra siguió en el Caribe después de Boyacá",
+       "bad": [
+        "Porque esas ciudades no existían antes de 1820 en el mapa",
+        "Porque Bolívar se olvidó de ellas",
+        "Porque Boyacá ocurrió en 1821"
+       ],
+       "ex": "Boyacá liberó el centro del país, pero en otras regiones los realistas siguieron resistiendo."
+      },
+      {
+       "nivel": "inferencial",
+       "tag": "CAMBIO Y CONTINUIDAD",
+       "q": "Después de la independencia, ¿qué SIGUIÓ IGUAL según la lectura?",
+       "ok": "No todas las personas podían votar",
+       "bad": [
+        "Se seguía obedeciendo al rey de España",
+        "Seguía gobernando la Junta de 1810",
+        "Santa Marta siguió siendo realista para siempre"
+       ],
+       "ex": "Cambió el gobierno, pero para votar había que tener propiedad u oficio útil, y las mujeres no votaron hasta 1957."
+      },
+      {
+       "nivel": "critico",
+       "tag": "PERSPECTIVA HISTÓRICA",
+       "q": "Un campesino de 1821, soltero, de 18 años y sin propiedad ni oficio reconocido, ¿podía votar?",
+       "ok": "No: no cumplía los requisitos de la Constitución",
+       "bad": [
+        "Sí: la independencia dio el voto a todos",
+        "Sí, pero solo si vivía en Santafé",
+        "No, porque las elecciones eran solo en España"
+       ],
+       "ex": "No estaba casado, no tenía más de 21 años y no tenía propiedad ni oficio útil. Mirar los requisitos ayuda a ver quién quedaba por fuera."
+      },
+      {
+       "nivel": "critico",
+       "tag": "RELEVANCIA HISTÓRICA",
+       "q": "¿Por qué conviene estudiar lo que pasó después de 1819 para entender la independencia?",
+       "ok": "Porque muestra qué cambió y qué no para las personas",
+       "bad": [
+        "Porque la guerra terminó justo el 7 de agosto",
+        "Porque después de 1819 no pasó nada importante en el país",
+        "Porque Boyacá fue la última batalla de América"
+       ],
+       "ex": "Las consecuencias de un hecho ayudan a medir su importancia real."
+      }
+     ]
+    },
+    {
+     "id": "e25",
+     "tipo": "lectura",
+     "titulo": "¿Libres todos?",
+     "insignia": "Defensor de la libertad",
+     "parrafos": [
+      "La independencia hablaba de libertad, pero en la nueva república seguía existiendo la esclavitud de personas africanas y de sus descendientes.",
+      "En julio de 1821 el Congreso de Cúcuta aprobó la Ley de libertad de partos: los hijos de las mujeres esclavizadas nacerían libres, pero debían trabajar para el dueño de su madre hasta los 18 años. Se crearon juntas de manumisión para ir pagando la libertad de algunas personas.",
+      "La abolición total llegó tres décadas después: la ley del 21 de mayo de 1851 ordenó que, desde el 1 de enero de 1852, todas las personas esclavizadas fueran libres. La ley pagó una compensación a los dueños.",
+      "Por eso los historiadores dicen que la independencia trajo cambios, pero también continuidades: algunas desigualdades de la Colonia siguieron por muchos años."
+     ],
+     "preguntas": [
+      {
+       "nivel": "literal",
+       "tag": "HECHOS",
+       "q": "¿Qué estableció la Ley de libertad de partos de 1821?",
+       "ok": "Los hijos de esclavizadas nacían libres, con condiciones",
+       "bad": [
+        "Todas las personas esclavizadas quedaron libres de inmediato",
+        "Se prohibió tener hijos a las esclavizadas",
+        "Los dueños debían salir del país"
+       ],
+       "ex": "Nacían libres, pero debían trabajar para el dueño de su madre hasta los 18 años."
+      },
+      {
+       "nivel": "literal",
+       "tag": "LÍNEA DE TIEMPO",
+       "q": "¿Desde qué fecha fueron libres todas las personas esclavizadas?",
+       "ok": "Desde el 1 de enero de 1852",
+       "bad": [
+        "Desde el 20 de julio de 1810",
+        "Desde el 7 de agosto de 1819",
+        "Desde el 30 de agosto de 1821"
+       ],
+       "ex": "La ley es del 21 de mayo de 1851 y la libertad empezó a regir el 1 de enero de 1852."
+      },
+      {
+       "nivel": "inferencial",
+       "tag": "CAMBIO Y CONTINUIDAD",
+       "q": "Un niño nacido en 1822, hijo de una mujer esclavizada, ¿era completamente libre?",
+       "ok": "Nacía libre, pero trabajaba para el dueño hasta los 18",
+       "bad": [
+        "Sí: no tenía ninguna obligación",
+        "No: seguía esclavizado toda su vida, como su madre y su abuela",
+        "Sí, y además recibía tierras"
+       ],
+       "ex": "La ley cambió su condición, pero mantuvo una obligación con el dueño: cambio y continuidad al mismo tiempo."
+      },
+      {
+       "nivel": "inferencial",
+       "tag": "LÍNEA DE TIEMPO",
+       "q": "¿Cuántos años pasaron entre la Batalla de Boyacá (1819) y la libertad de todas las personas esclavizadas (1852)?",
+       "ok": "Unos 33 años",
+       "bad": [
+        "Unos 3 años",
+        "Unos 100 años",
+        "Ninguno: fue el mismo año"
+       ],
+       "ex": "1852 menos 1819 da 33 años: más de una generación vivió esclavizada en la república independiente."
+      },
+      {
+       "nivel": "critico",
+       "tag": "DIMENSIÓN ÉTICA",
+       "q": "La ley de 1851 pagó una compensación a los dueños. ¿Qué pregunta ética plantea eso?",
+       "ok": "¿Era justo pagar por liberar a quien nunca debió ser propiedad?",
+       "bad": [
+        "¿Cuánto dinero recibieron los dueños con esa ley de 1851?",
+        "¿Por qué la ley se firmó en el mes de mayo?",
+        "¿Quién escribió a mano la ley de 1851?"
+       ],
+       "ex": "La dimensión ética invita a preguntarse por la justicia de las decisiones del pasado, entendiendo su contexto."
+      },
+      {
+       "nivel": "critico",
+       "tag": "RELEVANCIA HISTÓRICA",
+       "q": "¿Por qué es importante estudiar estas leyes al hablar de independencia?",
+       "ok": "Porque la libertad no llegó a todos al mismo tiempo",
+       "bad": [
+        "Porque la independencia acabó la esclavitud en 1810",
+        "Porque no tienen relación con la independencia",
+        "Porque solo afectaron a los españoles"
+       ],
+       "ex": "Hablar de independencia sin esta historia deja por fuera a miles de personas que siguieron esclavizadas."
+      }
+     ]
+    },
+    {
+     "id": "e26",
+     "tipo": "cestas",
+     "titulo": "¿Qué cambió y qué siguió igual?",
+     "insignia": "Medidor del cambio",
+     "instruccion": "Después de 1819, ¿qué cambió y qué siguió igual por un tiempo? Lleva cada frase a su cesta.",
+     "cestas": [
+      {
+       "nombre": "Cambió",
+       "color": "#86EFAC"
+      },
+      {
+       "nombre": "Siguió igual por un tiempo",
+       "color": "#FDBA74"
+      }
+     ],
+     "items": [
+      {
+       "t": "Ya no se obedecía al rey de España",
+       "c": 0,
+       "ex": "El gobierno pasó a la nueva república."
+      },
+      {
+       "t": "Hubo una Constitución propia (Cúcuta, 1821)",
+       "c": 0,
+       "ex": "Se firmó el 30 de agosto de 1821."
+      },
+      {
+       "t": "Venezuela y la Nueva Granada formaron una sola república",
+       "c": 0,
+       "ex": "Lo estableció la Ley Fundamental de diciembre de 1819."
+      },
+      {
+       "t": "Los hijos de mujeres esclavizadas nacían libres (desde 1821)",
+       "c": 0,
+       "ex": "Fue un cambio, aunque con la obligación de trabajar hasta los 18 años."
+      },
+      {
+       "t": "Existía la esclavitud",
+       "c": 1,
+       "ex": "Siguió hasta el 1 de enero de 1852."
+      },
+      {
+       "t": "Para votar había que tener propiedad o un oficio útil",
+       "c": 1,
+       "ex": "Muchas personas quedaban por fuera de las elecciones."
+      },
+      {
+       "t": "Las mujeres no votaban",
+       "c": 1,
+       "ex": "Votaron por primera vez en todo el país en 1957."
+      },
+      {
+       "t": "La guerra continuaba en el Caribe",
+       "c": 1,
+       "ex": "Santa Marta pasó a los patriotas en 1820 y Cartagena en 1821."
+      }
+     ]
+    },
+    {
+     "id": "e27",
+     "tipo": "puente",
+     "titulo": "Puente del tiempo: después de Boyacá",
+     "insignia": "Constructor de la república",
+     "hechos": [
+      {
+       "n": "Batalla del Puente de Boyacá",
+       "f": "7 ago 1819"
+      },
+      {
+       "n": "Ley Fundamental de Angostura",
+       "f": "17 dic 1819"
+      },
+      {
+       "n": "Constitución de Cúcuta",
+       "f": "30 ago 1821"
+      },
+      {
+       "n": "Muerte de Bolívar en Santa Marta",
+       "f": "17 dic 1830"
+      },
+      {
+       "n": "Libertad de todas las personas esclavizadas",
+       "f": "1 ene 1852"
+      }
+     ]
+    },
+    {
+     "id": "e28",
+     "tipo": "vf",
+     "titulo": "Detecta el error",
+     "insignia": "Detective de errores",
+     "tiempo": 15,
+     "afirmaciones": [
+      {
+       "t": "Después de la Batalla de Boyacá terminó la guerra en todo el territorio.",
+       "v": false,
+       "ex": "Error: la guerra siguió en el Caribe. Santa Marta pasó a los patriotas en 1820 y Cartagena en 1821."
+      },
+      {
+       "t": "La Ley Fundamental de 1819 unió a Venezuela y la Nueva Granada.",
+       "v": true,
+       "ex": "Así nació la república de Colombia, la Gran Colombia."
+      },
+      {
+       "t": "Con la ley de 1821 quedaron libres todas las personas esclavizadas.",
+       "v": false,
+       "ex": "Error: solo nacían libres los hijos de mujeres esclavizadas, y con condiciones. La libertad de todos llegó en 1852."
+      },
+      {
+       "t": "Según la Constitución de Cúcuta, cualquier persona podía votar.",
+       "v": false,
+       "ex": "Error: había que estar casado o ser mayor de 21 años y tener propiedad u oficio útil."
+      },
+      {
+       "t": "La esclavitud se abolió con una ley de 1851 que rigió desde 1852.",
+       "v": true,
+       "ex": "Ley del 21 de mayo de 1851; libertad desde el 1 de enero de 1852."
+      },
+      {
+       "t": "Simón Bolívar murió en Santafé en 1830.",
+       "v": false,
+       "ex": "Error de lugar: murió en Santa Marta, en la Quinta de San Pedro Alejandrino, el 17 de diciembre de 1830."
+      }
+     ]
+    },
+    {
+     "id": "e29",
+     "tipo": "cierre",
+     "titulo": "Cierre: después de Boyacá",
+     "insignia": "Guardián de la república",
+     "video": "capsula:m5",
+     "diapositivas": [
+      {
+       "titulo": "Nace Colombia",
+       "texto": "El 17 de diciembre de 1819 la Ley Fundamental unió a Venezuela y la Nueva Granada."
+      },
+      {
+       "titulo": "Una Constitución",
+       "texto": "El 30 de agosto de 1821 se firmó en Cúcuta la Constitución de la república."
+      },
+      {
+       "titulo": "La guerra sigue",
+       "texto": "Santa Marta pasó a los patriotas en 1820 y Cartagena en 1821."
+      },
+      {
+       "titulo": "¿Libres todos?",
+       "texto": "En 1821 los hijos de mujeres esclavizadas nacían libres, con condiciones. La libertad de todos llegó en 1852."
+      },
+      {
+       "titulo": "Votar",
+       "texto": "Para votar había que tener propiedad u oficio útil. Las mujeres votaron por primera vez en 1957."
+      }
+     ],
+     "ideas": [
+      {
+       "t": "Cambio",
+       "d": "Se dejó de obedecer al rey y hubo una Constitución propia."
+      },
+      {
+       "t": "Continuidad",
+       "d": "La esclavitud y muchas desigualdades siguieron por años."
+      },
+      {
+       "t": "Ética",
+       "d": "Vale preguntarse si era justo compensar a los dueños y no a las personas esclavizadas."
+      }
+     ],
+     "pensar": "Para ti, ¿la independencia significó libertad para todas las personas? Explica tu respuesta con un ejemplo."
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "titulo": "Cierre de la ruta",
+   "objetivo": "Evaluar el ambiente y medir lo aprendido.",
+   "material": [],
+   "estaciones": [
+    {
+     "id": "e09",
+     "tipo": "encuesta",
+     "encuesta": "entorno",
+     "titulo": "Evalúa el ambiente",
+     "insignia": "Consejero del AVA"
+    },
+    {
+     "id": "e10",
+     "tipo": "encuesta",
+     "encuesta": "final",
+     "titulo": "Encuesta final",
+     "insignia": "Prócer de la ruta"
+    }
+   ]
+  }
+ ]
+}
