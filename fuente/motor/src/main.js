@@ -1302,7 +1302,7 @@ function museoLibre(h) {
 }
 function plegarMuseo(v) {
   MV.plegada = !!v; const ci = $('mInfo'), b = $('mFold'); if (!ci || !b) return;
-  ci.classList.toggle('plegada', MV.plegada); b.textContent = MV.plegada ? 'Mostrar texto ▴' : 'Ver el modelo ▾';
+  ci.classList.toggle('plegada', MV.plegada); b.textContent = MV.plegada ? 'Mostrar ▴' : 'Ocultar ▾'; b.setAttribute('aria-label', MV.plegada ? 'Mostrar el texto de la sala' : 'Ocultar el texto para ver el modelo');
   b.setAttribute('aria-expanded', MV.plegada ? 'false' : 'true'); medirMuseoLibre();
 }
 if ($('mFold')) $('mFold').onclick = () => plegarMuseo(!MV.plegada);

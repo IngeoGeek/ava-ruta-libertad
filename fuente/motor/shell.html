@@ -113,7 +113,8 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 #mInfo{position:absolute;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));padding:14px}
 #mDots{display:flex;gap:6px;flex-wrap:wrap}
 #mHead{display:flex;align-items:center;gap:8px;justify-content:space-between}
-#mFold{flex:none}
+#mFold{flex:none;min-height:44px;padding:0 10px}
+@media (max-width:380px){#mDots{gap:5px}#mDots button{width:34px;height:40px}}
 #mInfo.plegada #mDate,#mInfo.plegada #mText,#mInfo.plegada #mPager,#mInfo.plegada #mThinkBox,#mInfo.plegada #arBtn,#mInfo.plegada #arMode{display:none}
 #mInfo.plegada #mTitle{font-size:20px}
 @media (min-aspect-ratio:1/1){#mFold{display:none}}
@@ -521,7 +522,7 @@ html,body{background:var(--cielo)}
   <button id="mPrev" class="arrow left" type="button" aria-label="Sala anterior">‹</button>
   <button id="mNext" class="arrow right" type="button" aria-label="Sala siguiente">›</button>
   <div id="mInfo" class="card">
-    <div id="mHead"><div id="mDots"></div><button id="mFold" class="pbtn" type="button" aria-controls="mInfo" aria-expanded="true">Ver el modelo ▾</button></div>
+    <div id="mHead"><div id="mDots"></div><button id="mFold" class="pbtn" type="button" aria-controls="mInfo" aria-expanded="true" aria-label="Ocultar el texto para ver el modelo">Ocultar ▾</button></div>
     <div id="mDate" class="hint"></div>
     <div id="mTitle" class="baloo"></div>
     <div id="mText"></div>
