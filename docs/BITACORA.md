@@ -119,3 +119,18 @@ Qué se probó y cómo:
 4. La estación queda «Incompleto · 1/9 respondidas», sin porcentaje, y ya se abre «Estudiar».
 5. Panel docente (PIN 2027 de la plantilla): la columna «Prueba inicial» dice lo mismo; «Descargar progreso por estudiante (CSV)» trae `previa_estado=Incompleto` y `previa_pct` vacío.
 6. Autorizar un nuevo intento para T01 y volver a entrar: la estación ofrece «Nuevo intento» y el primero sigue igual.
+
+## 10. Auditoría crítica (12 dic. 2026)
+
+A pedido de Osney se auditó todo lo hecho. El detalle y la matriz de verificación están en `docs/AUDITORIA_ENTREGA1.md`.
+
+- Pruebas nuevas: `fuente/pruebas/auditoria_creador.cjs` (42 comprobaciones) y `fuente/pruebas/auditoria_motor.cjs` (50).
+- Corregido en el creador:
+  - guardado al cerrar la pestaña;
+  - la cabecera ya no dice «guardado» cuando el guardado falla, y queda un aviso fijo;
+  - confirmación, copia y recuperación del proyecto anterior al reemplazarlo;
+  - flechas de los extremos desactivadas y con nombre;
+  - aviso de tamaño del proyecto;
+  - foco visible, avisos para lector de pantalla y «reducir movimiento».
+- Corregido en el juego: el botón del modo ligero tiene nombre y el PIN docente tiene etiqueta.
+- Sigue sin probar: 3D, Museo con realidad aumentada, audio, celulares reales, lector de pantalla, contraste y hoja real. No hay navegador real en este entorno.

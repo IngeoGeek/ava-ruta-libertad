@@ -99,8 +99,25 @@ function todas() { const r = []; let g = 0; P.modulos.forEach((m, mi) => m.estac
 function numGlobal(mi, si) { let g = 0; for (let k = 0; k < mi; k++) g += P.modulos[k].estaciones.length; return g + si + 1; }
 let P = normalizar(store.get('creador:proyecto', null) || PLANTILLA);
 let TAB = store.get('creador:tab', 'guia'), MSEL = 0, SEL = -1, PJSEL = 0, ENCSEL = 'previa';
-function guardarLocal() { P.revision = (P.revision || 0) + 1; if (!store.set('creador:proyecto', P)) toast('No se pudo guardar en este navegador. Use «Guardar proyecto».'); $('hProj').textContent = (P.titulo || 'Sin título') + ' · guardado en este navegador'; }
-let saveT = 0; function cambio(sinVista) { clearTimeout(saveT); saveT = setTimeout(() => { guardarLocal(); if (!sinVista) refrescarVista(); }, 700); }
+// Guarda el proyecto en el navegador. Si no cabe (cuota llena), lo dice en la cabecera y deja un aviso fijo.
+function avisoGuardado(txt) { let a = $('avisoGuardado'); if (!a) { a = el('div', 'aviso-fijo'); a.id = 'avisoGuardado'; a.setAttribute('role', 'alert'); $('editCol').prepend(a); } a.hidden = !txt; a.textContent = txt || ''; if (txt) { const b = boton('Guardar proyecto ahora', () => guardarArchivo(), 'hb acc'); a.append(' ', b); } }
+function guardarLocal() {
+  P.revision = (P.revision || 0) + 1; let ok = store.set('creador:proyecto', P);
+  if (!ok && store.get('creador:anterior', null)) { try { localStorage.removeItem('creador:anterior'); } catch (e) { } ok = store.set('creador:proyecto', P); if (ok) toast('Se borró la copia del proyecto anterior para hacer espacio.', 3500); }
+  const mb = (JSON.stringify(P).length / 1e6).toFixed(1).replace('.', ',');
+  $('hProj').textContent = (P.titulo || 'Sin título') + (ok ? ' · guardado en este navegador' : ' · SIN GUARDAR en este navegador');
+  avisoGuardado(ok ? '' : `Los últimos cambios no se guardaron en este navegador: el proyecto (${mb} MB, sobre todo por los videos subidos) no cabe. No cierre esta pestaña sin usar «Guardar proyecto», y prefiera enlaces https para los videos.`);
+  return ok;
+}
+let saveT = 0; function cambio(sinVista) { clearTimeout(saveT); saveT = setTimeout(() => { saveT = 0; guardarLocal(); if (!sinVista) refrescarVista(); }, 700); }
+function guardarPendiente() { if (saveT) { clearTimeout(saveT); saveT = 0; guardarLocal(); } }
+addEventListener('pagehide', guardarPendiente); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') guardarPendiente(); });
+// Antes de reemplazar el proyecto se deja una copia para recuperarlo; si no cabe, se descarga como archivo.
+function reemplazarProyecto(nuevo) {
+  guardarPendiente(); const actual = JSON.stringify(P);
+  if (!store.set('creador:anterior', JSON.parse(actual))) { descargar(slug(P.titulo) + '-copia.proyecto-ava.json', actual, 'application/json'); toast('Se descargó una copia del proyecto anterior, porque no cabía en el navegador.', 4000); }
+  P = normalizar(nuevo); MSEL = PJSEL = 0; SEL = -1;
+}
 
 // --------- armar el AVA ---------
 function configJSON(cfg) { return JSON.stringify(cfg).replace(/<\//g, '<\\/').replace(/<!--/g, '<\\!--'); }
@@ -369,7 +386,8 @@ function preguntaEditor(q, titulo, opt = {}) {
   box.append(el('p', 'hint', 'En el juego las respuestas se barajan cada vez. Evite que la correcta sea siempre la más larga.'));
   return box;
 }
-function filaAcciones(arr, i, extra) { return [boton('↑', () => { if (mover(arr, i, -1)) { cambio(); pintar(); } }), boton('↓', () => { if (mover(arr, i, 1)) { cambio(); pintar(); } }), boton('Eliminar', () => { arr.splice(i, 1); if (extra) extra(); cambio(); pintar(); }, 'sb del')]; }
+function flecha(txt, fn, off) { const b = boton(txt, fn); b.setAttribute('aria-label', txt === '↑' ? 'Subir' : 'Bajar'); b.title = b.getAttribute('aria-label'); if (off) b.disabled = true; return b; }
+function filaAcciones(arr, i, extra) { return [flecha('↑', () => { if (mover(arr, i, -1)) { cambio(); pintar(); } }, i === 0), flecha('↓', () => { if (mover(arr, i, 1)) { cambio(); pintar(); } }, i === arr.length - 1), boton('Eliminar', () => { arr.splice(i, 1); if (extra) extra(); cambio(); pintar(); }, 'sb del')]; }
 function itemBox(titulo, acciones) { const it = el('div', 'item'); const ih = el('div', 'ih'); ih.append(el('b', '', titulo)); acciones.forEach((b) => ih.append(b)); it.append(ih); return it; }
 function agregarEstacion(tipo) {
   if (todas().length >= MAX_EST) { toast(`Máximo ${MAX_EST} estaciones en total`); return; }
@@ -387,12 +405,12 @@ VIEWS.ruta = (p) => {
   P.modulos.forEach((m, mi) => {
     const box = el('div', 'mod'); const h = el('div', 'mh' + (mi === MSEL && SEL < 0 ? ' on' : ''));
     h.append(el('span', 'n', 'M' + (mi + 1)), el('span', 't', m.titulo || '(módulo sin título)'), el('span', 'cnt', `${m.estaciones.length} est. · ${m.material.length} mat.`));
-    h.append(boton('↑', (e) => { e.stopPropagation(); if (mover(P.modulos, mi, -1)) { MSEL = mi - 1; SEL = -1; cambio(); pintar(); } }), boton('↓', (e) => { e.stopPropagation(); if (mover(P.modulos, mi, 1)) { MSEL = mi + 1; SEL = -1; cambio(); pintar(); } }));
+    h.append(flecha('↑', (e) => { e.stopPropagation(); if (mover(P.modulos, mi, -1)) { MSEL = mi - 1; SEL = -1; cambio(); pintar(); } }, mi === 0), flecha('↓', (e) => { e.stopPropagation(); if (mover(P.modulos, mi, 1)) { MSEL = mi + 1; SEL = -1; cambio(); pintar(); } }, mi === P.modulos.length - 1));
     h.onclick = () => { MSEL = mi; SEL = -1; pintar(); }; box.append(h);
     m.estaciones.forEach((s, i) => {
       const r = el('div', 'st' + (mi === MSEL && i === SEL ? ' on' : '')); r.append(el('span', 'n', String(numGlobal(mi, i))));
       const pl = el('span', 'pill', TIPOS[s.tipo] ? TIPOS[s.tipo].n : s.tipo); pl.style.background = (TIPOS[s.tipo] || {}).c || '#888'; r.append(pl, el('span', 't', s.titulo || '(sin título)'));
-      r.append(boton('↑', (e) => { e.stopPropagation(); moverEstacion(mi, i, -1); }), boton('↓', (e) => { e.stopPropagation(); moverEstacion(mi, i, 1); }));
+      r.append(flecha('↑', (e) => { e.stopPropagation(); moverEstacion(mi, i, -1); }, mi === 0 && i === 0), flecha('↓', (e) => { e.stopPropagation(); moverEstacion(mi, i, 1); }, mi === P.modulos.length - 1 && i === m.estaciones.length - 1));
       r.onclick = () => { MSEL = mi; SEL = i; pintar(); }; box.append(r);
     });
     if (!m.estaciones.length) box.append(el('p', 'hint', 'Este módulo todavía no tiene estaciones.'));
@@ -556,7 +574,7 @@ VIEWS.guia = (p) => {
 // --------- asistente para un ambiente nuevo ---------
 function asistente() {
   modal('Crear un ambiente nuevo', (b, close) => {
-    b.append(el('p', 'hint', 'El proyecto actual se reemplaza. Si lo necesita, use antes «Guardar proyecto».'));
+    b.append(el('p', 'hint', 'El proyecto actual se reemplaza. Queda una copia que puede recuperar en Empaquetar; para conservarlo aparte, use antes «Guardar proyecto».'));
     const o = { titulo: 'Mi ambiente de aprendizaje', etiqueta: '', docente: '', institucion: '', curso: '', nmod: 3, previa: true, cierre: true, pjs: 'regiones' };
     const J = { lectura: true, carrera: true, cestas: true, vf: true, parejas: false, completar: false, puente: false, cierre: true };
     const g = el('div', 'grid'); g.append(campo('Título', o, 'titulo', { max_len: 60, local: true }), campo('Área y grado', o, 'etiqueta', { max_len: 60, ph: 'CIENCIAS NATURALES · GRADO 6.°', local: true }), campo('Docente', o, 'docente', { max_len: 80, local: true }), campo('Institución', o, 'institucion', { max_len: 80, local: true }), campo('Curso', o, 'curso', { max_len: 20, local: true }), campo('¿Cuántos módulos (temas o niveles)?', o, 'nmod', { tipo: 'number', min: 1, max: 8, local: true }), campo('Personajes', o, 'pjs', { tipo: 'select', opciones: { regiones: 'Regiones de Colombia', escuela: 'Escuela y oficios', independencia: 'Independencia (los del ejemplo)', azar: 'Seis al azar' }, local: true }));
@@ -570,8 +588,8 @@ function asistente() {
       const p = proyectoVacio(); Object.assign(p, { titulo: o.titulo || 'Mi ambiente de aprendizaje', etiqueta: o.etiqueta, docente: o.docente, institucion: o.institucion, curso: o.curso }); p.id = slug(p.titulo) + '-' + Math.random().toString(36).slice(2, 6);
       p.personajes = o.pjs === 'independencia' ? clone(PLANTILLA.personajes) : (o.pjs === 'azar' ? Array.from({ length: 6 }, () => pjAzar()) : PJ_GRUPOS[o.pjs].l.map(pjNuevo));
       p.modulos = []; for (let k = 0; k < n; k++) { const e = []; if (k === 0 && o.previa) e.push(nuevaEstacion('encuesta', 'previa')); juegos.forEach((t) => e.push(nuevaEstacion(t))); if (k === n - 1 && o.cierre) e.push(nuevaEstacion('encuesta', 'entorno'), nuevaEstacion('encuesta', 'final')); p.modulos.push(moduloNuevo(k + 1, e)); }
-      P = normalizar(p); MSEL = 0; SEL = -1; PJSEL = 0; TAB = 'ruta'; store.set('creador:tab', TAB); guardarLocal(); close(); pintar(); refrescarVista(); toast('Ambiente creado: ahora llene cada módulo');
-    }, 'hb acc'), boton('Usar el ejemplo de la Independencia', () => { P = normalizar(PLANTILLA); MSEL = 0; SEL = -1; PJSEL = 0; TAB = 'ruta'; guardarLocal(); close(); pintar(); refrescarVista(); }, 'hb'), boton('Ambiente casi vacío', () => { P = normalizar(proyectoVacio()); MSEL = 0; SEL = -1; PJSEL = 0; TAB = 'general'; guardarLocal(); close(); pintar(); refrescarVista(); }, 'hb'));
+      reemplazarProyecto(p); TAB = 'ruta'; store.set('creador:tab', TAB); guardarLocal(); close(); pintar(); refrescarVista(); toast('Ambiente creado: ahora llene cada módulo');
+    }, 'hb acc'), boton('Usar el ejemplo de la Independencia', () => { reemplazarProyecto(PLANTILLA); TAB = 'ruta'; guardarLocal(); close(); pintar(); refrescarVista(); }, 'hb'), boton('Ambiente casi vacío', () => { reemplazarProyecto(proyectoVacio()); TAB = 'general'; guardarLocal(); close(); pintar(); refrescarVista(); }, 'hb'));
     b.append(r);
   });
 }
@@ -587,7 +605,7 @@ VIEWS.encuestas = (p) => {
   E.items.forEach((it, i) => {
     const box = el('div', 'item'); const ih = el('div', 'ih'); ih.append(el('b', '', `Ítem ${i + 1}`));
     const ts = el('select'); for (const [v, t] of Object.entries(ITEM_TIPOS)) { const o = el('option', '', t); o.value = v; ts.append(o); } ts.value = it.tipo; ts.onchange = () => { it.tipo = ts.value; if (it.tipo === 'opcion' && !Array.isArray(it.opciones)) it.opciones = ['', '']; if (it.tipo === 'escala') { it.min = it.min ?? 1; it.max = it.max ?? 5; } cambio(); pintar(); };
-    ih.append(ts, boton('↑', () => { if (mover(E.items, i, -1)) { cambio(); pintar(); } }), boton('↓', () => { if (mover(E.items, i, 1)) { cambio(); pintar(); } }), boton('Eliminar', () => { E.items.splice(i, 1); cambio(); pintar(); }, 'sb del'));
+    ih.append(ts, flecha('↑', () => { if (mover(E.items, i, -1)) { cambio(); pintar(); } }, i === 0), flecha('↓', () => { if (mover(E.items, i, 1)) { cambio(); pintar(); } }, i === E.items.length - 1), boton('Eliminar', () => { E.items.splice(i, 1); cambio(); pintar(); }, 'sb del'));
     box.append(ih, campo('Enunciado', it, 'texto', { tipo: 'area', filas: 2, max_len: 300 }));
     if (it.tipo === 'opcion') {
       const op = { t: (it.opciones || []).join('\n') }; box.append(campo('Opciones (una por línea)', op, 't', { tipo: 'area', filas: 4, on: (v) => { it.opciones = String(v).split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 6); if (it.correcta && !it.opciones.includes(it.correcta)) it.correcta = ''; } }));
@@ -655,6 +673,7 @@ function validar() {
   if (!P.registro.url) av.push('Sin hoja en la nube: los registros quedan en cada celular y se descargan en CSV desde el panel docente.');
   if (P.modalidad === 'investigacion' && !T.some(({ s }) => s.tipo === 'encuesta' && (((P.encuestas || {})[s.encuesta] || {}).items || []).some((it) => it && it.tipo === 'opcion' && it.correcta)))
     av.push('Modalidad Investigación sin prueba inicial: ninguna encuesta de la ruta tiene preguntas con respuesta correcta, así que nada se bloquea.');
+  const tam = JSON.stringify(P).length; if (tam > 3.5e6) av.push(`El proyecto pesa ${(tam / 1e6).toFixed(1).replace('.', ',')} MB. El navegador guarda hasta unos 5 MB, compartidos con otras páginas del mismo sitio: use enlaces https para los videos y «Guardar proyecto» con frecuencia.`);
   if (!String(P.pinDocente || '').trim()) av.push('El panel docente no tiene PIN: cualquiera podría verlo o borrar los datos del celular.');
   const ul = P.gamificacion.niveles.map((n) => +n.xp || 0); if (Math.max(...ul) > xpMax()) av.push(`El último nivel (${Math.max(...ul)} XP) supera la XP máxima aproximada (${xpMax()}).`);
   return { err, av };
@@ -708,6 +727,8 @@ VIEWS.empaquetar = (p) => {
   if (!err.length) c.append(el('p', 'ok', '✓ Listo para empaquetar.')); else { c.append(el('p', 'bad', `Hay ${err.length} cosas por corregir:`)); const u = el('ul', 'val'); err.forEach((t) => u.append(el('li', 'bad', t))); c.append(u); }
   if (av.length) { c.append(el('p', 'warn', 'Avisos:')); const u = el('ul', 'val'); av.forEach((t) => u.append(el('li', 'warn', t))); c.append(u); }
   c.append(el('p', 'hint', 'Recuerde: las preguntas y distractores deben revisarse con la licenciada del área antes de usarlos con estudiantes.'));
+  const ant = store.get('creador:anterior', null);
+  if (ant && ant.modulos) c.append(el('p', 'hint', `Hay una copia del proyecto que se reemplazó por última vez: «${ant.titulo || 'sin título'}».`), boton('Recuperar el proyecto anterior', () => { const act = clone(P); P = normalizar(ant); MSEL = PJSEL = 0; SEL = -1; store.set('creador:anterior', act); guardarLocal(); pintar(); refrescarVista(); toast('Proyecto recuperado. El que tenía abierto quedó como copia.', 3500); }, 'hb'));
   p.append(c);
   const nombre = slug(P.titulo);
   const c1 = card('Compartir con los estudiantes (un solo paso)');
@@ -733,7 +754,7 @@ VIEWS.empaquetar = (p) => {
 function guardarArchivo() { descargar(slug(P.titulo) + '.proyecto-ava.json', JSON.stringify(P, null, 1), 'application/json'); toast('Proyecto guardado en Descargas'); }
 $('guardarBtn').onclick = guardarArchivo;
 $('abrirBtn').onclick = () => $('abrirFile').click();
-$('abrirFile').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const d = JSON.parse(await f.text()); if (!d || (d.formato && d.formato !== 'ava-gamificado') || !Array.isArray(d.estaciones) && !Array.isArray(d.modulos)) throw new Error('No es un proyecto del creador'); P = normalizar(d); MSEL = PJSEL = 0; SEL = -1; guardarLocal(); pintar(); refrescarVista(); toast('Proyecto abierto: ' + P.titulo); } catch (err) { toast('No se pudo abrir: ' + err.message, 3500); } };
+$('abrirFile').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const d = JSON.parse(await f.text()); if (!d || (d.formato && d.formato !== 'ava-gamificado') || !Array.isArray(d.estaciones) && !Array.isArray(d.modulos)) throw new Error('No es un proyecto del creador'); if (!confirm(`Abrir «${d.titulo || f.name}» reemplaza el proyecto actual («${P.titulo || 'sin título'}»). Queda una copia que puede recuperar en Empaquetar. ¿Continuar?`)) return; reemplazarProyecto(d); guardarLocal(); pintar(); refrescarVista(); toast('Proyecto abierto: ' + P.titulo); } catch (err) { toast('No se pudo abrir: ' + err.message, 3500); } };
 $('nuevoBtn').onclick = asistente;
 
 pintar(); refrescarVista();

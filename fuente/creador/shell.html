@@ -46,6 +46,10 @@ label.chk input{width:22px;height:22px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sb{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:5px 10px;min-height:36px;cursor:pointer}
 .sb.del{color:var(--bad)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.sb:disabled{opacity:.35;cursor:default}
+.aviso-fijo{background:#FEE2E2;border:3px solid var(--bad);color:#7F1D1D;border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:700}
 .sb.add{background:#DCFCE7}
 .item{border:2px solid var(--ink);border-radius:12px;padding:10px;margin:8px 0;background:#FAFBFF}
 .item .ih{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
@@ -66,7 +70,7 @@ label.chk input{width:22px;height:22px}
 .pjed .big svg{width:100%;background:#8FD0FF;border:3px solid var(--ink);border-radius:14px}
 .ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:#B45309}
 ul.val{margin:6px 0;padding-left:20px} ul.val li{margin:3px 0}
-.phone{border:6px solid var(--ink);border-radius:30px;overflow:hidden;background:#000;box-shadow:0 6px 0 var(--ink);aspect-ratio:9/18.5;width:100%;max-height:calc(100vh - 150px);margin:0 auto}
+.phone{border:6px solid var(--ink);border-radius:30px;overflow:hidden;background:#000;box-shadow:0 6px 0 var(--ink);aspect-ratio:9/18.5;width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);margin:0 auto}
 .phone iframe{width:100%;height:100%;border:0;display:block;background:#8FD0FF}
 #prevBar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
 #prevBar .hint{margin:0;flex:1;min-width:120px}
@@ -116,7 +120,7 @@ ol.steps{padding-left:22px;margin:6px 0} ol.steps li{margin:6px 0}
     <div class="phone"><iframe id="prev" title="Vista previa del AVA"></iframe></div>
   </aside>
 </main>
-<div id="toast" hidden></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
 <div class="foot">Funciona sin internet. Los datos del proyecto se guardan en este navegador; use «Guardar proyecto» para tener una copia.</div>
 <script id="motor" type="text/plain">__MOTOR__</script>
 <script id="plantilla" type="application/json">__PLANTILLA__</script>
