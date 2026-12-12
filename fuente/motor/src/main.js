@@ -330,12 +330,38 @@ setInterval(() => { if (USER && !document.hidden) tiempoReg(); }, 180000);
 
 // ================== aviso de modo ligero ==================
 // Si el celular dibuja muy pocos cuadros por segundo en 3D, se ofrece el modo ligero una sola vez.
+// Solo cuentan los cuadros de la ruta con la pestaña visible y enfocada. Las pausas largas (pestaña en
+// segundo plano, ventana tapada, carga de una estación) no se cuentan como lentitud: se descarta el
+// cuadro y se reinicia la ventana de medición. Se necesitan 3 ventanas lentas seguidas.
+function crearMedidorFps(op = {}) {
+  const VENT = op.ventana || 4000, MIN = op.minFps || 18, PAUSA = op.pausa || 400, CALENT = op.calentamiento || 3000, SEGUIDAS = op.seguidas || 3;
+  let prev = 0, inicioActivo = 0, n = 0, acum = 0, malas = 0;
+  const reiniciar = () => { prev = 0; n = 0; acum = 0; };
+  return {
+    reiniciar() { reiniciar(); inicioActivo = 0; malas = 0; },
+    // t: hora del cuadro en ms; activo: la ruta está a la vista y la página tiene el foco
+    cuadro(t, activo) {
+      if (!activo) { reiniciar(); inicioActivo = 0; return false; }
+      if (!inicioActivo) inicioActivo = t;
+      if (t - inicioActivo < CALENT) { prev = t; return false; }
+      if (!prev) { prev = t; return false; }
+      const dt = t - prev; prev = t;
+      if (dt > PAUSA) { n = 0; acum = 0; return false; }
+      n++; acum += dt;
+      if (acum >= VENT) { const fps = n * 1000 / acum; n = 0; acum = 0;
+        if (fps < MIN) malas++; else malas = 0;
+        if (malas >= SEGUIDAS) { malas = 0; return true; } }
+      return false;
+    },
+  };
+}
 (function vigilarFps() {
-  if (USE2D || DB.get('ligero_preguntado', false)) return; let n = 0, t0 = 0, malas = 0;
-  function f(t) { if (document.hidden || !USER || S.mode !== 'ruta') { t0 = 0; n = 0; requestAnimationFrame(f); return; }
-    if (!t0) { t0 = t; n = 0; } n++; const dt = t - t0;
-    if (dt > 4000) { const fps = n * 1000 / dt; t0 = 0; if (fps < 18) malas++; else malas = Math.max(0, malas - 1);
-      if (malas >= 2) { const b = $('lowfps'); if (b) b.hidden = false; return; } }
+  if (USE2D || DB.get('ligero_preguntado', false)) return; const med = crearMedidorFps();
+  const foco = () => { try { return document.hasFocus(); } catch (e) { return true; } };
+  window.addEventListener('blur', () => med.reiniciar()); document.addEventListener('visibilitychange', () => med.reiniciar());
+  function f(t) {
+    const activo = !document.hidden && foco() && !!USER && S.mode === 'ruta';
+    if (med.cuadro(t, activo)) { const b = $('lowfps'); if (b && !DB.get('ligero_preguntado', false)) b.hidden = false; return; }
     requestAnimationFrame(f); }
   requestAnimationFrame(f);
 })();
@@ -1258,6 +1284,31 @@ function startCierre(st) {
   draw();
 }
 
+// ================== museo: espacio libre para el modelo en pantallas verticales ==================
+// La tarjeta del museo ocupa la parte baja de la pantalla. El modelo se centra en el espacio que queda
+// entre la barra superior y la tarjeta, y se aleja la cámara si ese espacio es pequeño. La tarjeta se
+// puede plegar para ver el modelo más grande.
+const MV = { top: 0, bot: 0, h: 0, plegada: false };
+function medirMuseoLibre() {
+  const h = window.innerHeight; MV.h = h; const tb = $('mTop'), ci = $('mInfo');
+  const rt = tb ? tb.getBoundingClientRect() : null; MV.top = rt && rt.height ? rt.bottom + 6 : 56;
+  const ri = ci ? ci.getBoundingClientRect() : null; MV.bot = ri && ri.height ? ri.top - 6 : h * 0.6;
+  if (MV.bot - MV.top < h * 0.18) MV.bot = MV.top + h * 0.18;
+}
+function museoLibre(h) {
+  if (!MV.h || MV.h !== h) medirMuseoLibre();
+  const libre = MV.bot - MV.top, centro = (MV.top + MV.bot) / 2;
+  return { off: h / 2 - centro, k: clamp((h * 0.46) / libre, 0.9, 2.0) };
+}
+function plegarMuseo(v) {
+  MV.plegada = !!v; const ci = $('mInfo'), b = $('mFold'); if (!ci || !b) return;
+  ci.classList.toggle('plegada', MV.plegada); b.textContent = MV.plegada ? 'Mostrar texto ▴' : 'Ver el modelo ▾';
+  b.setAttribute('aria-expanded', MV.plegada ? 'false' : 'true'); medirMuseoLibre();
+}
+if ($('mFold')) $('mFold').onclick = () => plegarMuseo(!MV.plegada);
+if (typeof ResizeObserver !== 'undefined' && $('mInfo')) { try { new ResizeObserver(() => medirMuseoLibre()).observe($('mInfo')); } catch (e) { /* sin observador */ } }
+window.addEventListener('resize', () => { MV.h = 0; });
+
 // ================== museo de la independencia + realidad aumentada ==================
 const SITIOS = [
   { id: 'florero', nombre: 'Casa del Florero', lugar: 'Santafé (hoy Bogotá)', fecha: '20 de julio de 1810',
@@ -1374,7 +1425,7 @@ M.quick = !inFrame && (() => { try { const a = document.createElement('a'); retu
 try { if (!inFrame && navigator.xr && navigator.xr.isSessionSupported) navigator.xr.isSessionSupported('immersive-ar').then((v) => { M.xr = !!v; arHint(); }).catch(() => { }); } catch (e) { }
 function arHint() { const h = $('arMode'); if (!h) return; if (inFrame) { h.textContent = 'Aquí verás el modelo en 3D. La realidad aumentada se activa al abrir el juego desde su página web en el celular.'; return; } h.textContent = M.xr ? 'Tu celular puede poner el modelo sobre el piso o la mesa.' : (M.quick ? 'Se abrirá la vista de realidad aumentada de tu iPhone o iPad.' : 'En este equipo no hay anclaje al piso: lo verás sobre la cámara o en 3D.'); }
 
-function openMuseo() { M.seen = new Set(); S.mode = 'museo'; showPanel(['museo']); M.camX = M.cur * GAP; showSitio(M.cur, true); arHint(); }
+function openMuseo() { M.seen = new Set(); S.mode = 'museo'; showPanel(['museo']); plegarMuseo(false); M.camX = M.cur * GAP; showSitio(M.cur, true); arHint(); }
 function showSitio(i, instant) { M.cur = (i + SITIOS.length) % SITIOS.length; const s = SITIOS[M.cur];
   $('mCount').textContent = `${M.cur + 1}/${SITIOS.length}`; $('mDate').textContent = `${s.lugar} · ${s.fecha}`; $('mTitle').textContent = s.nombre;
   M.part = 0; drawPart(); $('mThink').textContent = s.piensa;
@@ -1435,9 +1486,9 @@ $('arRot').onclick = () => { if (S.mode === 'xr' && XR) XR.model.rotation.y += M
 
 function updateMuseo(dt) { const tx = M.cur * GAP; M.camX = lerp(M.camX, tx, 1 - Math.exp(-4 * dt));
   vitrinas.forEach((v, k) => { if (!M.drag || k !== M.cur) M.rotY[k] += dt * 0.25; v.model.rotation.y = M.rotY[k]; });
-  const a = cam.aspect; cam.fov = a < 1 ? 60 : 45; cam.updateProjectionMatrix(); const d = a < 1 ? 15 : 11.5;
+  const a = cam.aspect; cam.fov = a < 1 ? 60 : 45; cam.updateProjectionMatrix(); const lib = a < 1 ? museoLibre(window.innerHeight) : null; const d = lib ? 15 * lib.k : 11.5;
   cam.position.set(M.camX, a < 1 ? 6 : 5.4, d); cam.lookAt(M.camX, a < 1 ? 2.6 : 3.1, 0); const w = window.innerWidth, h = window.innerHeight; cam.clearViewOffset();
-  if (a < 1) cam.setViewOffset(w, h, 0, h * 0.24, w, h); else cam.setViewOffset(w, h, w * 0.2, 0, w, h); }
+  if (a < 1) cam.setViewOffset(w, h, 0, lib.off, w, h); else cam.setViewOffset(w, h, w * 0.2, 0, w, h); }
 function updateCamAR(dt) { if (!camModel) return; if (!M.drag) M.rotY[M.cur] += dt * 0.3; camModel.rotation.y = M.rotY[M.cur]; cam.fov = 50; cam.updateProjectionMatrix(); cam.clearViewOffset(); const a = cam.aspect; cam.position.set(0, 4.2, a < 1 ? 12 : 9); cam.lookAt(0, 1.4, 0); }
 // ================== museo como estación ==================
 function salirMuseo() {

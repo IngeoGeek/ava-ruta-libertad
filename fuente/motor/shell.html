@@ -111,7 +111,12 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .arrow{position:absolute;top:26vh;width:52px;height:52px;border-radius:50%;border:3px solid #111536;background:#FFC83D;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:30px;line-height:1;box-shadow:0 4px 0 #111536}
 .arrow.left{left:10px}.arrow.right{right:10px}
 #mInfo{position:absolute;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));padding:14px}
-#mDots{display:flex;gap:6px}
+#mDots{display:flex;gap:6px;flex-wrap:wrap}
+#mHead{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#mFold{flex:none}
+#mInfo.plegada #mDate,#mInfo.plegada #mText,#mInfo.plegada #mPager,#mInfo.plegada #mThinkBox,#mInfo.plegada #arBtn,#mInfo.plegada #arMode{display:none}
+#mInfo.plegada #mTitle{font-size:20px}
+@media (min-aspect-ratio:1/1){#mFold{display:none}}
 #mDots button{width:36px;height:36px;border-radius:10px;border:2px solid #111536;background:#F4F6FF;font-weight:800}
 #mDots button.on{background:#7A1F2B;color:#fff}
 #mDate{margin-top:10px;color:#7A1F2B}
@@ -516,7 +521,7 @@ html,body{background:var(--cielo)}
   <button id="mPrev" class="arrow left" type="button" aria-label="Sala anterior">‹</button>
   <button id="mNext" class="arrow right" type="button" aria-label="Sala siguiente">›</button>
   <div id="mInfo" class="card">
-    <div id="mDots"></div>
+    <div id="mHead"><div id="mDots"></div><button id="mFold" class="pbtn" type="button" aria-controls="mInfo" aria-expanded="true">Ver el modelo ▾</button></div>
     <div id="mDate" class="hint"></div>
     <div id="mTitle" class="baloo"></div>
     <div id="mText"></div>

@@ -77,12 +77,38 @@ setInterval(() => { if (USER && !document.hidden) tiempoReg(); }, 180000);
 
 // ================== aviso de modo ligero ==================
 // Si el celular dibuja muy pocos cuadros por segundo en 3D, se ofrece el modo ligero una sola vez.
+// Solo cuentan los cuadros de la ruta con la pestaña visible y enfocada. Las pausas largas (pestaña en
+// segundo plano, ventana tapada, carga de una estación) no se cuentan como lentitud: se descarta el
+// cuadro y se reinicia la ventana de medición. Se necesitan 3 ventanas lentas seguidas.
+function crearMedidorFps(op = {}) {
+  const VENT = op.ventana || 4000, MIN = op.minFps || 18, PAUSA = op.pausa || 400, CALENT = op.calentamiento || 3000, SEGUIDAS = op.seguidas || 3;
+  let prev = 0, inicioActivo = 0, n = 0, acum = 0, malas = 0;
+  const reiniciar = () => { prev = 0; n = 0; acum = 0; };
+  return {
+    reiniciar() { reiniciar(); inicioActivo = 0; malas = 0; },
+    // t: hora del cuadro en ms; activo: la ruta está a la vista y la página tiene el foco
+    cuadro(t, activo) {
+      if (!activo) { reiniciar(); inicioActivo = 0; return false; }
+      if (!inicioActivo) inicioActivo = t;
+      if (t - inicioActivo < CALENT) { prev = t; return false; }
+      if (!prev) { prev = t; return false; }
+      const dt = t - prev; prev = t;
+      if (dt > PAUSA) { n = 0; acum = 0; return false; }
+      n++; acum += dt;
+      if (acum >= VENT) { const fps = n * 1000 / acum; n = 0; acum = 0;
+        if (fps < MIN) malas++; else malas = 0;
+        if (malas >= SEGUIDAS) { malas = 0; return true; } }
+      return false;
+    },
+  };
+}
 (function vigilarFps() {
-  if (USE2D || DB.get('ligero_preguntado', false)) return; let n = 0, t0 = 0, malas = 0;
-  function f(t) { if (document.hidden || !USER || S.mode !== 'ruta') { t0 = 0; n = 0; requestAnimationFrame(f); return; }
-    if (!t0) { t0 = t; n = 0; } n++; const dt = t - t0;
-    if (dt > 4000) { const fps = n * 1000 / dt; t0 = 0; if (fps < 18) malas++; else malas = Math.max(0, malas - 1);
-      if (malas >= 2) { const b = $('lowfps'); if (b) b.hidden = false; return; } }
+  if (USE2D || DB.get('ligero_preguntado', false)) return; const med = crearMedidorFps();
+  const foco = () => { try { return document.hasFocus(); } catch (e) { return true; } };
+  window.addEventListener('blur', () => med.reiniciar()); document.addEventListener('visibilitychange', () => med.reiniciar());
+  function f(t) {
+    const activo = !document.hidden && foco() && !!USER && S.mode === 'ruta';
+    if (med.cuadro(t, activo)) { const b = $('lowfps'); if (b && !DB.get('ligero_preguntado', false)) b.hidden = false; return; }
     requestAnimationFrame(f); }
   requestAnimationFrame(f);
 })();

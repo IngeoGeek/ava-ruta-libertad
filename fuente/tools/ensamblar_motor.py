@@ -65,11 +65,14 @@ mus = re.sub(r"function plaqueTex\(s\) \{ const cv = document.createElement\('ca
              "function plaqueTex(s) { const [cv, g] = cv2d(512, 128); if (!g) return null;", mus)
 mus = re.sub(r"function bannerTex\(s, i\) \{ const cv = document.createElement\('canvas'\); cv.width = 1024; cv.height = 264; const g = cv.getContext\('2d'\);",
              "function bannerTex(s, i) { const [cv, g] = cv2d(1024, 264); if (!g) return null;", mus)
+mus = rep(mus, "const d = a < 1 ? 15 : 11.5;", "const lib = a < 1 ? museoLibre(window.innerHeight) : null; const d = lib ? 15 * lib.k : 11.5;")
+mus = rep(mus, "if (a < 1) cam.setViewOffset(w, h, 0, h * 0.24, w, h);", "if (a < 1) cam.setViewOffset(w, h, 0, lib.off, w, h);")
+mus = rep(mus, "function openMuseo() { M.seen = new Set(); S.mode = 'museo'; showPanel(['museo']);", "function openMuseo() { M.seen = new Set(); S.mode = 'museo'; showPanel(['museo']); plegarMuseo(false);")
 assert mus.count('cv2d(') == 2, 'texturas del museo sin proteger'
 if 'getContext' in mus: print('AVISO: queda getContext en el museo:', [l[:90] for l in mus.split('\n') if 'getContext' in l])
 
 out = '\n'.join([p1, part('p2_config.js'), colores, pjm, part('p3_base.js'), p4, part('p4b_pjextra.js'), race, part('p5_puente.js'), part('p6_ruta.js'),
-                 part('p7a_estado.js'), part('p7c_menu.js'), part('p7b_ruta.js'), part('p8_juegos.js'), part('p9_minijuegos.js'), part('p9b_cierre.js'), mus, part('p10_loop.js')])
+                 part('p7a_estado.js'), part('p7c_menu.js'), part('p7b_ruta.js'), part('p8_juegos.js'), part('p9_minijuegos.js'), part('p9b_cierre.js'), part('p9c_museo_vista.js'), mus, part('p10_loop.js')])
 os.makedirs(os.path.join(AVA, 'src'), exist_ok=True)
 open(os.path.join(AVA, 'src', 'main.js'), 'w', encoding='utf-8').write(out)
 print('main.js', len(out), 'bytes')
