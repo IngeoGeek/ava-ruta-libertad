@@ -76,7 +76,7 @@ function pintarRuta() {
   const s = ESTACIONES[CUR]; if (!s) { $('sTitle').textContent = 'Este ambiente todavía no tiene estaciones'; $('sGo').hidden = true; return; }
   const md = MODS[s._mod]; const conMod = MODS.length > 1 || (md && (md.titulo || md.material.length)); $('sModRow').hidden = !conMod;
   if (conMod) { $('sMod').textContent = `Módulo ${md.n}${md.titulo ? ' · ' + md.titulo : ''}`; $('sStudy').hidden = !(md.material.length || md.objetivo) || bloqueoMedicion(); }
-  $('sKind').textContent = `${CUR + 1} · ${KIND[s.tipo].n}`; $('sKind').style.background = KIND[s.tipo].css; $('sTitle').textContent = s.titulo || TIPO_TXT[s.tipo];
+  $('sKind').textContent = `${CUR + 1} · ${KIND[s.tipo].n}`; $('sKind').style.background = KIND[s.tipo].css; $('sKind').style.color = tintaSobre(KIND[s.tipo].css); $('sTitle').textContent = s.titulo || TIPO_TXT[s.tipo];
   const d = PROG.done[s.id]; const go = $('sGo'); go.hidden = false; go.disabled = false; go.classList.toggle('done', !!d);
   const bq = estacionBloqueo(); const bor = s.tipo === 'encuesta' ? borradorDe(PROG, s.encuesta) : null; const reab = s.tipo === 'encuesta' && PROG.reabrir && PROG.reabrir[s.encuesta];
   if (!abierta(CUR)) { $('sInfo').textContent = bq ? `Primero termina «${bq.titulo || 'la prueba inicial'}». Después se abre el resto de la ruta.` : 'Completa las estaciones anteriores para abrir esta.'; go.textContent = 'Bloqueada'; go.disabled = true; }

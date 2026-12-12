@@ -16,6 +16,8 @@ const MOTOR = $('motor').textContent.split('<%/script').join('</script').split('
 const PLANTILLA = JSON.parse($('plantilla').textContent);
 const CODIGO_GS = $('codigogs').textContent.split('<%/').join('</');
 const ENC_KEYS = { previa: 'Saberes previos', entorno: 'Evaluación del ambiente', final: 'Finalización' };
+// Color de texto (blanco o tinta oscura) con mejor contraste WCAG sobre un fondo de color.
+function tintaSobre(fondo) { const m = /^#?([0-9a-f]{6})$/i.exec(String(fondo || '').trim()); if (!m) return '#FFFFFF'; const n = parseInt(m[1], 16); const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; const lum = (x) => 0.2126 * lin((x >> 16) & 255) + 0.7152 * lin((x >> 8) & 255) + 0.0722 * lin(x & 255); const lf = lum(n), lb = 1, lo = lum(0x111536); const cb = (lb + 0.05) / (lf + 0.05), co = (lf + 0.05) / (lo + 0.05); if (Math.max(cb, co) < 4.5 && (lf + 0.05) / 0.05 > Math.max(cb, co)) return '#000000'; return cb >= co ? '#FFFFFF' : '#111536'; }
 const TIPOS = {
   encuesta: { n: 'Encuesta', c: '#2F6BFF', d: 'Saberes previos, evaluación del ambiente o finalización.' },
   lectura: { n: 'Lectura', c: '#22A35A', d: 'Texto corto con botón «Escuchar» y preguntas de comprensión por niveles (literal, inferencial y crítico).' },
@@ -409,7 +411,7 @@ VIEWS.ruta = (p) => {
     h.onclick = () => { MSEL = mi; SEL = -1; pintar(); }; box.append(h);
     m.estaciones.forEach((s, i) => {
       const r = el('div', 'st' + (mi === MSEL && i === SEL ? ' on' : '')); r.append(el('span', 'n', String(numGlobal(mi, i))));
-      const pl = el('span', 'pill', TIPOS[s.tipo] ? TIPOS[s.tipo].n : s.tipo); pl.style.background = (TIPOS[s.tipo] || {}).c || '#888'; r.append(pl, el('span', 't', s.titulo || '(sin título)'));
+      const pl = el('span', 'pill', TIPOS[s.tipo] ? TIPOS[s.tipo].n : s.tipo); const fondoPl = (TIPOS[s.tipo] || {}).c || '#888888'; pl.style.background = fondoPl; pl.style.color = tintaSobre(fondoPl); r.append(pl, el('span', 't', s.titulo || '(sin título)'));
       r.append(flecha('↑', (e) => { e.stopPropagation(); moverEstacion(mi, i, -1); }, mi === 0 && i === 0), flecha('↓', (e) => { e.stopPropagation(); moverEstacion(mi, i, 1); }, mi === P.modulos.length - 1 && i === m.estaciones.length - 1));
       r.onclick = () => { MSEL = mi; SEL = i; pintar(); }; box.append(r);
     });

@@ -227,6 +227,8 @@ function buildBridge(hechos) {
 const splP = makeSplash(sceneP);
 
 // ---------- mundo de la ruta: una plataforma por estación ----------
+// Color de texto (blanco o tinta oscura) con mejor contraste WCAG sobre un fondo de color.
+function tintaSobre(fondo) { const m = /^#?([0-9a-f]{6})$/i.exec(String(fondo || '').trim()); if (!m) return '#FFFFFF'; const n = parseInt(m[1], 16); const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; const lum = (x) => 0.2126 * lin((x >> 16) & 255) + 0.7152 * lin((x >> 8) & 255) + 0.0722 * lin(x & 255); const lf = lum(n), lb = 1, lo = lum(0x111536); const cb = (lb + 0.05) / (lf + 0.05), co = (lf + 0.05) / (lo + 0.05); if (Math.max(cb, co) < 4.5 && (lf + 0.05) / 0.05 > Math.max(cb, co)) return '#000000'; return cb >= co ? '#FFFFFF' : '#111536'; }
 const KIND = { encuesta: { n: 'ENCUESTA', c: 0x2F6BFF, css: '#2F6BFF' }, lectura: { n: 'LECTURA', c: 0x22A35A, css: '#22A35A' }, carrera: { n: 'CARRERA', c: PISTA1, css: '#' + PISTA1.toString(16).padStart(6, '0') }, puente: { n: 'PUENTE DEL TIEMPO', c: 0xC08A4E, css: '#C08A4E' }, museo: { n: 'MUSEO', c: 0x7A1F2B, css: '#7A1F2B' }, cestas: { n: 'CESTAS', c: 0xF97316, css: '#F97316' }, parejas: { n: 'PAREJAS', c: 0x0EA5E9, css: '#0EA5E9' }, vf: { n: 'VERDADERO O FALSO', c: 0xDB2777, css: '#DB2777' }, completar: { n: 'COMPLETAR', c: 0x65A30D, css: '#65A30D' }, cierre: { n: 'CIERRE DEL MÓDULO', c: 0x7C3AED, css: '#7C3AED' } };
 const sceneM = new THREE.Scene(); lights(sceneM, SKY, 45); sceneM.fog = new THREE.Fog(SKY, 70, 190);
 { const w = mesh(new THREE.PlaneGeometry(600, 600), WATER, sceneM, 0, -3, 0); w.rotation.x = -Math.PI / 2; w.castShadow = false;
@@ -492,7 +494,7 @@ function pintarRuta() {
   const s = ESTACIONES[CUR]; if (!s) { $('sTitle').textContent = 'Este ambiente todavía no tiene estaciones'; $('sGo').hidden = true; return; }
   const md = MODS[s._mod]; const conMod = MODS.length > 1 || (md && (md.titulo || md.material.length)); $('sModRow').hidden = !conMod;
   if (conMod) { $('sMod').textContent = `Módulo ${md.n}${md.titulo ? ' · ' + md.titulo : ''}`; $('sStudy').hidden = !(md.material.length || md.objetivo) || bloqueoMedicion(); }
-  $('sKind').textContent = `${CUR + 1} · ${KIND[s.tipo].n}`; $('sKind').style.background = KIND[s.tipo].css; $('sTitle').textContent = s.titulo || TIPO_TXT[s.tipo];
+  $('sKind').textContent = `${CUR + 1} · ${KIND[s.tipo].n}`; $('sKind').style.background = KIND[s.tipo].css; $('sKind').style.color = tintaSobre(KIND[s.tipo].css); $('sTitle').textContent = s.titulo || TIPO_TXT[s.tipo];
   const d = PROG.done[s.id]; const go = $('sGo'); go.hidden = false; go.disabled = false; go.classList.toggle('done', !!d);
   const bq = estacionBloqueo(); const bor = s.tipo === 'encuesta' ? borradorDe(PROG, s.encuesta) : null; const reab = s.tipo === 'encuesta' && PROG.reabrir && PROG.reabrir[s.encuesta];
   if (!abierta(CUR)) { $('sInfo').textContent = bq ? `Primero termina «${bq.titulo || 'la prueba inicial'}». Después se abre el resto de la ruta.` : 'Completa las estaciones anteriores para abrir esta.'; go.textContent = 'Bloqueada'; go.disabled = true; }
@@ -870,7 +872,7 @@ const MINI = { st: null, t0: 0, puntos: 0, aciertos: 0, total: 0, racha: 0, mejo
 const ICO_CESTA = '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M5 13h22l-3 13H8z" fill="#fff" stroke="#111536" stroke-width="2" stroke-linejoin="round"/><path d="M10 13l5-8M22 13l-5-8" stroke="#111536" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M9 18h14M10 22h12" stroke="#111536" stroke-width="1.6"/></svg>';
 function miniAbrir(st, total) {
   miniStop(); Object.assign(MINI, { st, t0: Date.now(), puntos: 0, aciertos: 0, total: total || 0, racha: 0, mejor: 0, key: null, busy: false });
-  S.mode = 'mini'; showPanel(['mini']); const k = KIND[st.tipo]; $('miniKind').textContent = k.n; $('miniKind').style.background = k.css;
+  S.mode = 'mini'; showPanel(['mini']); const k = KIND[st.tipo]; $('miniKind').textContent = k.n; $('miniKind').style.background = k.css; $('miniKind').style.color = tintaSobre(k.css);
   $('miniTitle').textContent = st.titulo || TIPO_TXT[st.tipo]; $('miniPts').textContent = '0'; $('miniRacha').hidden = true; $('miniBody').innerHTML = ''; $('miniProg').textContent = ''; $('miniTime').hidden = true; miniBar(0);
   $('miniInst').textContent = st.instruccion || INSTR[st.tipo] || ''; $('miniInst').hidden = !$('miniInst').textContent;
 }
