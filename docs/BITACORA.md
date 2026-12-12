@@ -134,3 +134,12 @@ A pedido de Osney se auditó todo lo hecho. El detalle y la matriz de verificaci
   - foco visible, avisos para lector de pantalla y «reducir movimiento».
 - Corregido en el juego: el botón del modo ligero tiene nombre y el PIN docente tiene etiqueta.
 - Sigue sin probar: 3D, Museo con realidad aumentada, audio, celulares reales, lector de pantalla, contraste y hoja real. No hay navegador real en este entorno.
+
+## 11. Pruebas en el navegador real de Osney (12 dic. 2026)
+
+A pedido de Osney se repitieron las pruebas en su navegador de escritorio (Edge en Windows). El detalle está en `docs/AUDITORIA_ENTREGA1.md`, sección «Pruebas en el navegador real de Osney».
+
+- Aprobado en escritorio: 3D a 60 cuadros por segundo, carrera con Calabozo, puente, museo, cierre con video, voz, persistencia, progreso de la v4 en la rama y guardado del creador al cerrar (la v4 publicada pierde el último cambio; la rama no).
+- Corregido: contraste de las etiquetas de tipo de estación en el creador y en el juego (de 2,0–3,3:1 a 4,6–10,2:1). Prueba nueva `fuente/pruebas/contraste_etiquetas.cjs`; todas las suites siguen en verde.
+- Sin probar: celular real, realidad aumentada, hoja real, lector de pantalla y escuchar el sonido.
+- Los datos de prueba se borraron del navegador; no se publicó nada en GitHub Pages ni se tocó `main`.
