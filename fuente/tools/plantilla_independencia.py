@@ -449,6 +449,7 @@ cfg = dict(
   gamificacion=dict(niveles=[dict(n='Recluta', xp=0), dict(n='Explorador', xp=500), dict(n='Cronista', xp=1500), dict(n='Historiador', xp=3000), dict(n='Prócer', xp=4500)],
     puntos=dict(acierto=100, rapidez=4, calabozo=30, puente=150, caida=30, minimoPuente=50, lectura=60, encuesta=50, museo=60, item=20, racha=5, minijuego=40, cierre=60)),
   desbloqueo='secuencial', pinDocente='2027',
+  modalidad='practica', medicion=dict(induccion=''),
   registro=dict(url='', clave=''),
   encuestas=encuestas, modulos=modulos,
 )

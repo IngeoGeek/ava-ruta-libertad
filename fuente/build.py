@@ -32,6 +32,9 @@ plant = json.load(open(os.path.join(ROOT, 'plantillas', 'independencia.json'), e
 # versión de la tesis: misma plantilla con la dirección y la clave de la hoja de la tesis
 plant_tesis = json.loads(json.dumps(plant)); rt = os.path.join(ROOT, 'plantillas', 'registro_tesis.json')
 if os.path.exists(rt): plant_tesis['registro'] = {**{'url': '', 'clave': ''}, **json.load(open(rt, encoding='utf-8'))}
+# la versión publicada para la investigación usa la modalidad Investigación (prueba inicial cerrada antes de estudiar).
+# Se puede volver a 'practica' con AVA_MODALIDAD=practica sin tocar la plantilla.
+plant_tesis['modalidad'] = os.environ.get('AVA_MODALIDAD', 'investigacion')
 # cápsulas de video de resumen: 'capsula:mX' se reemplaza por el MP4 incrustado (si existe) o se deja vacío
 def capsulas(cfg, incrustar):
     for m in cfg.get('modulos', []):

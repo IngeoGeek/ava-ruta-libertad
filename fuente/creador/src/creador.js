@@ -162,7 +162,11 @@ VIEWS.general = (p) => {
   const g3 = el('div', 'grid'); g3.append(campo('Orden de las estaciones', P, 'desbloqueo', { tipo: 'select', opciones: { secuencial: 'En orden (se abren una tras otra)', libre: 'Libre (todas abiertas)' } }),
     campo('PIN del panel docente', P, 'pinDocente', { max_len: 12, ayuda: 'Con este PIN la docente ve los ingresos y descarga el registro en el celular.' }),
     campo('Identificador interno', P, 'id', { max_len: 40, ayuda: 'Separa los datos de este ambiente en el celular. Si lo cambia después de usarlo, el avance guardado no se ve.', on: (v) => { P.id = slug(v); } }));
-  c3.append(g3, check('Usar juegos sin 3D en todos los equipos', P, 'solo2D'), el('p', 'hint', 'Más liviano para computadores o celulares viejos. Si lo deja apagado, el ambiente usa 3D cuando el equipo puede y cambia solo a 2D cuando no.')); p.append(c3);
+  if (!P.medicion || typeof P.medicion !== 'object') P.medicion = { induccion: '' };
+  const gm = el('div', 'grid'); gm.append(campo('Modalidad del ambiente', P, 'modalidad', { tipo: 'select', opciones: { practica: 'Práctica (estudiar y repetir con libertad)', investigacion: 'Investigación (prueba inicial cerrada antes de estudiar)' } }));
+  const cm = el('div'); cm.append(gm, el('p', 'hint', 'En Investigación, la primera encuesta con respuestas correctas es la prueba inicial: el estudiante la responde antes de ver los materiales, puede guardarla y seguir después, y si deja preguntas sin responder el resultado queda «Incompleto» (nunca se cuentan como error). Para un nuevo intento, la docente lo autoriza en el panel docente y el primero se conserva.'),
+    campo('Instrucción antes de la prueba inicial (opcional)', P.medicion, 'induccion', { tipo: 'area', filas: 3, max_len: 600, ayuda: 'Si la deja vacía se usa un texto neutral: responder sin ayuda, se puede omitir una pregunta y seguir después.' }));
+  c3.append(g3, cm, check('Usar juegos sin 3D en todos los equipos', P, 'solo2D'), el('p', 'hint', 'Más liviano para computadores o celulares viejos. Si lo deja apagado, el ambiente usa 3D cuando el equipo puede y cambia solo a 2D cuando no.')); p.append(c3);
   const c4 = card('Puntos y niveles', 'Puntos por acierto y nombres de los niveles. La experiencia (XP) solo sube cuando el estudiante mejora su mejor resultado.');
   const g4 = el('div', 'grid'); const PN = { acierto: 'Acierto en la carrera', rapidez: 'Por segundo sobrante', calabozo: 'Calabozo correcto', puente: 'Puente sin caídas', caida: 'Resta por caída', minimoPuente: 'Mínimo del puente', lectura: 'Lectura correcta', encuesta: 'Encuesta respondida', museo: 'Por sala del museo', item: 'Por tarjeta o ítem acertado (juegos nuevos)', racha: 'Bono por racha (desde 3 aciertos seguidos)', minijuego: 'Al terminar un juego nuevo', cierre: 'Al terminar el cierre del módulo' };
   for (const [k, t] of Object.entries(PN)) g4.append(campo(t, P.gamificacion.puntos, k, { tipo: 'number', min: 0, max: 1000 }));
@@ -649,6 +653,8 @@ function validar() {
     if (s.tipo === 'completar') { const h = huecos(s.texto); if (!h.length) err.push(`${n}: el texto no tiene palabras entre corchetes.`); if (h.length > 10) av.push(`${n}: ${h.length} espacios pueden ser muchos para una sola pantalla.`); } });
   if (P.registro.url && !/^https:\/\/script\.google\.com\/.+\/exec$/.test(P.registro.url)) err.push('La URL de la hoja no parece de Apps Script (debe terminar en /exec).');
   if (!P.registro.url) av.push('Sin hoja en la nube: los registros quedan en cada celular y se descargan en CSV desde el panel docente.');
+  if (P.modalidad === 'investigacion' && !T.some(({ s }) => s.tipo === 'encuesta' && (((P.encuestas || {})[s.encuesta] || {}).items || []).some((it) => it && it.tipo === 'opcion' && it.correcta)))
+    av.push('Modalidad Investigación sin prueba inicial: ninguna encuesta de la ruta tiene preguntas con respuesta correcta, así que nada se bloquea.');
   if (!String(P.pinDocente || '').trim()) av.push('El panel docente no tiene PIN: cualquiera podría verlo o borrar los datos del celular.');
   const ul = P.gamificacion.niveles.map((n) => +n.xp || 0); if (Math.max(...ul) > xpMax()) av.push(`El último nivel (${Math.max(...ul)} XP) supera la XP máxima aproximada (${xpMax()}).`);
   return { err, av };

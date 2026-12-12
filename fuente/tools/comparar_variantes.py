@@ -1,12 +1,14 @@
 """Compara la configuración de la Ruta en cada variante publicada con plantillas/independencia.json.
 Uso: python3 tools/comparar_variantes.py [carpeta del repositorio]
-Ignora solo lo que el build cambia a propósito: registro (url y clave) y video de las cápsulas."""
+Ignora solo lo que el build cambia a propósito: registro (url y clave), video de las cápsulas y modalidad
+(la Ruta de la tesis se arma en Investigación; la plantilla, el proyecto y el creador quedan en Práctica). La modalidad
+se informa en cada línea."""
 import json, os, re, sys, html as H
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(ROOT)
 def cfg_html(t, tag='ava-config'):
     m = re.search(r'<script id="%s" type="application/json">(.*?)</script>' % tag, t, re.S); return json.loads(m.group(1).replace('<\\/', '</')) if m else None
 def limpio(c):
-    c = json.loads(json.dumps(c)); c.pop('registro', None)
+    c = json.loads(json.dumps(c)); c.pop('registro', None); c.pop('modalidad', None)
     for m in c.get('modulos', []):
         for e in m.get('estaciones', []):
             e.pop('video', None)  # el video se compara aparte: la Ruta lo lleva incrustado y el creador no
@@ -38,6 +40,6 @@ for n, c in var.items():
     if c is None: print(f'{n}: no se encontró la configuración'); total += 1; continue
     d = dif(base, limpio(c)); total += len(d)
     reg = c.get('registro', {}); vids = sum(1 for m in c.get('modulos', []) for e in m.get('estaciones', []) if str(e.get('video', '')).startswith('data:'))
-    print(f'{n}: {"igual a la plantilla" if not d else str(len(d)) + " diferencias"} · clave de hoja: {"sí" if reg.get("clave") else "no"} · videos incrustados: {vids}')
+    print(f'{n}: {"igual a la plantilla" if not d else str(len(d)) + " diferencias"} · modalidad: {c.get("modalidad", "(sin dato: práctica)")} · clave de hoja: {"sí" if reg.get("clave") else "no"} · videos incrustados: {vids}')
     for x in d[:15]: print('   ', x)
 sys.exit(1 if total else 0)

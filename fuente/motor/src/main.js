@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { USDZExporter } from 'three/examples/jsm/exporters/USDZExporter.js';
 import { createRegistro, makeStore } from './registro.js';
 import { runEncuesta, runLectura, voz, el, speakBtn, preguntasDe } from './ui.js';
+import { REGLA, ESTADO_TXT, clase, esMedible, versionForma, puntuar, resumen, leerResumen, resumenTxt, pctTxt } from './medicion.mjs';
 
 // ================== utilidades ==================
 const $ = (id) => document.getElementById(id);
@@ -442,14 +443,39 @@ function guardarProg() { if (!USER) return; DB.set(progKey(USER), PROG); const u
 function hechas() { return PROG ? ESTACIONES.filter((s) => PROG.done[s.id]).length : 0; }
 function avance() { return ESTACIONES.length ? Math.round(hechas() / ESTACIONES.length * 100) : 0; }
 // Foto del progreso del estudiante: la hoja guarda la última en la pestaña Progreso.
-function enviarProgreso(motivo) { if (!USER || !PROG) return; const enc = PROG.enc || {};
-  reg.add('progreso', { puntos: PROG.xp, nivel: nivel(PROG.xp).n, valor: avance(), completadas: hechas(), total: ESTACIONES.length, segundos: PROG.seg || 0, certificado: PROG.cert ? 1 : 0,
-    previa: enc.previa || '', final: enc.final || '', detalle: `${hechas()}/${ESTACIONES.length} estaciones · ${minTxt(PROG.seg || 0)} · ${motivo}` }); }
+function enviarProgreso(motivo) { if (!USER || !PROG) return;
+  reg.add('progreso', Object.assign({ puntos: PROG.xp, nivel: nivel(PROG.xp).n, valor: avance(), completadas: hechas(), total: ESTACIONES.length, segundos: PROG.seg || 0, certificado: PROG.cert ? 1 : 0 },
+    camposMedicion(PROG), { modalidad: MODALIDAD, regla: REGLA, detalle: `${hechas()}/${ESTACIONES.length} estaciones · ${minTxt(PROG.seg || 0)} · ${motivo}` })); }
+
+// ================== medición: modalidad, intentos y bloqueo ==================
+// Práctica: el estudiante estudia y repite con libertad. Investigación: la prueba inicial (primer instrumento con
+// preguntas calificables) se responde antes de ver materiales; mientras haya un instrumento medido a medio responder,
+// la ruta solo deja abrir ese instrumento. Cada intento se guarda aparte en PROG.intentos[forma]; PROG.enc[forma]
+// conserva siempre el resumen del primer intento cerrado (el comparable).
+const MODALIDAD = CFG.modalidad === 'investigacion' ? 'investigacion' : 'practica';
+const encDe = (s) => (CFG.encuestas || {})[s && s.encuesta];
+const MEDIDAS = ESTACIONES.filter((s) => s.tipo === 'encuesta' && esMedible(encDe(s)));
+const DIAG = MEDIDAS[0] || null;
+function intentosDe(p, forma) { p.intentos = p.intentos || {}; return (p.intentos[forma] = p.intentos[forma] || []); }
+function borradorDe(p, forma) { const l = (p && p.intentos && p.intentos[forma]) || []; const u = l[l.length - 1]; return u && u.estado === 'borrador' ? u : null; }
+const conRespuestas = (it) => !!it && Object.keys(it.ans || {}).length > 0;
+function estacionBloqueo() {
+  if (MODALIDAD !== 'investigacion' || !PROG) return null;
+  const abierto = MEDIDAS.find((s) => conRespuestas(borradorDe(PROG, s.encuesta))); if (abierto) return abierto;
+  if (DIAG && !PROG.done[DIAG.id]) return DIAG; return null;
+}
+const bloqueoMedicion = () => !!estacionBloqueo();
+function camposMedicion(p) { const enc = (p && p.enc) || {}; const o = {};
+  ['previa', 'final'].forEach((f) => { const r = leerResumen(enc[f]); const b = borradorDe(p, f);
+    o[f] = r ? resumenTxt(r) : (b ? ESTADO_TXT.borrador : ''); o[f + '_estado'] = r ? r.estado : (b ? 'borrador' : '');
+    o[f + '_pct'] = r && r.pct != null ? r.pct : ''; o[f + '_respondidas'] = r && r.respondidos != null ? r.respondidos : ''; o[f + '_correctas'] = r && r.correctos != null ? r.correctos : '';
+    o[f + '_previstas'] = r && r.previstos != null ? r.previstos : ''; o[f + '_version'] = r && r.version ? r.version : ''; });
+  return o; }
 
 // ================== progreso y niveles ==================
 const hecha = (i) => !!(PROG && PROG.done[ESTACIONES[i].id]);
-const abierta = (i) => CFG.desbloqueo === 'libre' || ESTACIONES.slice(0, i).every((s) => PROG && PROG.done[s.id]);
-function primeraDisponible() { for (let i = 0; i < ESTACIONES.length; i++) if (!hecha(i) && abierta(i)) return i; return Math.max(0, ESTACIONES.length - 1); }
+const abierta = (i) => { const b = estacionBloqueo(); if (b) return ESTACIONES[i] === b; return CFG.desbloqueo === 'libre' || ESTACIONES.slice(0, i).every((s) => PROG && PROG.done[s.id]); };
+function primeraDisponible() { const b = estacionBloqueo(); if (b) return ESTACIONES.indexOf(b); for (let i = 0; i < ESTACIONES.length; i++) if (!hecha(i) && abierta(i)) return i; return Math.max(0, ESTACIONES.length - 1); }
 function nivel(xp) { let k = 0; NIVELES.forEach((n, i) => { if (xp >= n.xp) k = i; }); return { i: k, n: NIVELES[k].n, sig: NIVELES[k + 1] || null, base: NIVELES[k].xp }; }
 function pintarXP() { const L = nivel(PROG.xp); $('xpLvl').textContent = L.n; $('xpTxt').textContent = L.sig ? `${PROG.xp} / ${L.sig.xp} XP` : `${PROG.xp} XP`; $('xpFill').style.width = (L.sig ? Math.round((PROG.xp - L.base) / (L.sig.xp - L.base) * 100) : 100) + '%'; }
 const TIPO_TXT = { encuesta: 'Encuesta', lectura: 'Lectura', carrera: 'Carrera por colores', puente: 'Puente del tiempo', museo: 'Museo', cestas: 'Cestas', parejas: 'Parejas', vf: 'Verdadero o falso', completar: 'Completar el texto', cierre: 'Cierre del módulo' };
@@ -465,10 +491,13 @@ function pintarRuta() {
   const cur = dots.querySelectorAll('.sdot')[CUR]; if (cur && cur.scrollIntoView) try { cur.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { }
   const s = ESTACIONES[CUR]; if (!s) { $('sTitle').textContent = 'Este ambiente todavía no tiene estaciones'; $('sGo').hidden = true; return; }
   const md = MODS[s._mod]; const conMod = MODS.length > 1 || (md && (md.titulo || md.material.length)); $('sModRow').hidden = !conMod;
-  if (conMod) { $('sMod').textContent = `Módulo ${md.n}${md.titulo ? ' · ' + md.titulo : ''}`; $('sStudy').hidden = !(md.material.length || md.objetivo); }
+  if (conMod) { $('sMod').textContent = `Módulo ${md.n}${md.titulo ? ' · ' + md.titulo : ''}`; $('sStudy').hidden = !(md.material.length || md.objetivo) || bloqueoMedicion(); }
   $('sKind').textContent = `${CUR + 1} · ${KIND[s.tipo].n}`; $('sKind').style.background = KIND[s.tipo].css; $('sTitle').textContent = s.titulo || TIPO_TXT[s.tipo];
   const d = PROG.done[s.id]; const go = $('sGo'); go.hidden = false; go.disabled = false; go.classList.toggle('done', !!d);
-  if (!abierta(CUR)) { $('sInfo').textContent = 'Completa las estaciones anteriores para abrir esta.'; go.textContent = 'Bloqueada'; go.disabled = true; }
+  const bq = estacionBloqueo(); const bor = s.tipo === 'encuesta' ? borradorDe(PROG, s.encuesta) : null; const reab = s.tipo === 'encuesta' && PROG.reabrir && PROG.reabrir[s.encuesta];
+  if (!abierta(CUR)) { $('sInfo').textContent = bq ? `Primero termina «${bq.titulo || 'la prueba inicial'}». Después se abre el resto de la ruta.` : 'Completa las estaciones anteriores para abrir esta.'; go.textContent = 'Bloqueada'; go.disabled = true; }
+  else if (bor && conRespuestas(bor)) { const n = Object.keys(bor.ans).length, t = ((encDe(s) || {}).items || []).length; $('sInfo').textContent = `Tienes ${n} de ${t} respuestas guardadas.`; go.textContent = 'Continuar'; }
+  else if (d && reab) { $('sInfo').textContent = 'Tu docente autorizó un nuevo intento. El primero queda guardado tal como lo enviaste.'; go.textContent = 'Nuevo intento'; }
   else if (d) { $('sInfo').textContent = `Completada: ${estrellasTxt(d.estrellas)} · ${d.puntos} puntos${s.insignia ? ' · Insignia: ' + s.insignia : ''}`; go.textContent = s.tipo === 'encuesta' ? 'Ya respondida' : 'Repetir'; go.disabled = s.tipo === 'encuesta'; }
   else { $('sInfo').textContent = INFO[s.tipo](s) + (s.insignia ? ` · Gana la insignia «${s.insignia}».` : ''); go.textContent = 'Empezar'; }
   plats.forEach((p, i) => { const e = hecha(i) ? 'done' : (abierta(i) ? 'open' : 'lock'); if (p.estado !== e) { p.estado = e; const tx = platTex(i, e); if (tx) { if (p.top.map) p.top.map.dispose(); p.top.map = tx; p.top.needsUpdate = true; } p.side.color.set(e === 'lock' ? 0x9CA3AF : KIND[ESTACIONES[i].tipo].c); p.flag.visible = e === 'done'; } });
@@ -501,18 +530,7 @@ canvas.addEventListener('pointerup', (e) => { if (S.mode !== 'ruta' || !downXY |
 function abrirEstacion(s) {
   tiempoReg('');
   ACTIVE = s; S.stT0 = Date.now(); if (PROG && s.tipo !== 'cierre' && s.tipo !== 'encuesta') { PROG.err = PROG.err || {}; PROG.err[s.id] = []; } reg.add('estacion_inicio', { estacion: s.id, detalle: `${s.tipo}: ${s.titulo || ''}` });
-  if (s.tipo === 'encuesta') {
-    if (PROG.done[s.id]) { toast('Ya respondiste esta encuesta. ¡Gracias!', '#1D4ED8'); ACTIVE = null; return; }
-    const enc = (CFG.encuestas || {})[s.encuesta]; if (!enc || !(enc.items || []).length) { toast('Esta encuesta todavía no tiene preguntas', '#E11D48'); ACTIVE = null; return; }
-    showPanel(['enc']);
-    runEncuesta(enc, { sfx, onClose: () => salirEstacion(s), onDone: (resps, seg) => {
-      resps.forEach((r) => reg.add('respuesta', { estacion: s.id, encuesta: s.encuesta, item: r.item, pregunta: r.texto, respuesta: r.respuesta, valor: r.valor, correcta: r.correcta || '', acierto: r.correcta ? (r.acierto ? 1 : 0) : '' }));
-      const con = resps.filter((r) => r.correcta); const ac = con.filter((r) => r.acierto).length;
-      if (con.length) { PROG.enc = PROG.enc || {}; PROG.enc[s.encuesta] = `${ac}/${con.length}`; }
-      reg.add('encuesta', { estacion: s.id, encuesta: s.encuesta, valor: resps.length, aciertos: con.length ? ac : '', n_items: con.length || '', detalle: `${resps.length} de ${enc.items.length} respondidas` + (con.length ? ` · ${con.filter((r) => r.acierto).length}/${con.length} correctas` : ''), segundos: seg });
-      terminarEstacion(s, { puntos: PTS.encuesta, estrellas: 3, segundos: seg, msg: '¡Gracias por responder!' }); } });
-    return;
-  }
+  if (s.tipo === 'encuesta') { abrirEncuesta(s); return; }
   if (s.tipo === 'lectura') {
     showPanel(['lect']);
     runLectura(s, { sfx, colores: COLORES, shapeSvg: SHAPE_SVG, onClose: () => salirEstacion(s), onDone: ({ aciertos, total, detalles, segundos }) => {
@@ -532,6 +550,38 @@ function abrirEstacion(s) {
   if (s.tipo === 'cierre') { startCierre(s); return; }
   if (s.tipo === 'museo' && USE2D) { startMuseo2D(s); return; }
   if (s.tipo === 'museo') { openMuseo(); return; }
+}
+function abrirEncuesta(s) {
+  const enc = encDe(s); const forma = s.encuesta;
+  if (!enc || !(enc.items || []).length) { toast('Esta encuesta todavía no tiene preguntas', '#E11D48'); ACTIVE = null; return; }
+  const L = intentosDe(PROG, forma); let it = borradorDe(PROG, forma); const reab = PROG.reabrir && PROG.reabrir[forma];
+  if (PROG.done[s.id] && !it && !reab) { toast('Ya respondiste esta encuesta. ¡Gracias!', '#1D4ED8'); ACTIVE = null; return; }
+  const med = esMedible(enc); const version = versionForma(enc);
+  if (!it) { // un intento nuevo; si hubo un resultado de una versión anterior de la app, cuenta como el intento 1
+    const legado = !L.length && PROG.enc && typeof PROG.enc[forma] === 'string' ? 1 : 0;
+    it = { n: L.length + legado + 1, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), forma, version, modalidad: MODALIDAD, estado: 'borrador', inicio: new Date().toISOString(), fin: '', idx: 0, ans: {}, reapertura: reab || null, resultado: null };
+    L.push(it); if (reab) delete PROG.reabrir[forma]; guardarProg();
+    reg.add('intento_inicio', { estacion: s.id, encuesta: forma, valor: it.n, detalle: `intento ${it.n}${it.reapertura ? ' · reapertura autorizada' : ''} · ${MODALIDAD}` });
+  } else if (it.version !== version) reg.add('aviso', { estacion: s.id, encuesta: forma, detalle: `el instrumento cambió durante el intento (${it.version} → ${version})` });
+  showPanel(['enc']);
+  runEncuesta(enc, { sfx, modo: MODALIDAD, medible: med, induccion: (CFG.medicion || {}).induccion, inicial: { ans: it.ans, i: it.idx },
+    onCambio: (ans, i) => { it.ans = ans; it.idx = Math.max(0, i); guardarProg(); },
+    onClose: (info) => {
+      if (!conRespuestas(it)) { L.splice(L.indexOf(it), 1); if (it.reapertura) { PROG.reabrir = PROG.reabrir || {}; PROG.reabrir[forma] = it.reapertura; } }
+      else reg.add('intento_pausa', { estacion: s.id, encuesta: forma, valor: info ? info.respondidas : '', detalle: `intento ${it.n} guardado sin enviar: ${info ? info.respondidas + ' de ' + info.total : ''} respondidas` });
+      guardarProg(); enviarProgreso('pausa ' + forma); salirEstacion(s); },
+    onDone: (resps, seg, ans) => {
+      const r = puntuar(enc, ans, forma); const cl = {}; (enc.items || []).forEach((x) => { cl[x.id] = clase(x); });
+      Object.assign(it, { estado: 'cerrado', fin: new Date().toISOString(), ans, idx: resps.length, segundos: seg, cierre: r.total.respondidos === r.total.previstos ? 'completo' : 'parcial_voluntario', resultado: r });
+      resps.forEach((x) => reg.add('respuesta', { estacion: s.id, encuesta: forma, item: x.item, pregunta: x.texto, respuesta: x.respuesta, valor: x.valor, correcta: x.correcta || '', acierto: x.correcta && !x.omitida ? (x.acierto ? 1 : 0) : '', omitida: x.omitida ? 1 : 0, clase: cl[x.item] || '', intento: it.n, forma_version: r.version }));
+      if (med) { PROG.enc = PROG.enc || {}; if (PROG.enc[forma] == null) PROG.enc[forma] = resumen(r, { intento: it.n, fecha: it.fin, modalidad: MODALIDAD });
+        const pe = PROG.enc[forma]; if (pe && typeof pe === 'object') pe.intentos = L.filter((x) => x.estado === 'cerrado').length; }
+      reg.add('encuesta', { estacion: s.id, encuesta: forma, valor: r.total.respondidos, aciertos: med ? r.correctos : '', n_items: med ? r.previstos : '', respondidos: med ? r.respondidos : '', incorrectos: med ? r.incorrectos : '', omitidos: med ? r.omitidos : r.total.previstos - r.total.respondidos,
+        cobertura: r.cobertura == null ? '' : r.cobertura, estado: r.estado, pct: r.pct == null ? '' : r.pct, forma, forma_version: r.version, intento: it.n, reapertura: it.reapertura ? 1 : 0, cierre: it.cierre, modalidad: MODALIDAD, regla: r.regla,
+        detalle: `${r.total.respondidos} de ${r.total.previstos} respondidas` + (med ? ` · ${ESTADO_TXT[r.estado]} · ${r.correctos}/${r.previstos} correctas` + (r.pct != null ? ' · ' + pctTxt(r.pct) : '') : '') + (it.n > 1 ? ` · intento ${it.n}` : ''), segundos: seg });
+      const abre = MODALIDAD === 'investigacion' && DIAG === s && !PROG.done[s.id];
+      terminarEstacion(s, { puntos: PTS.encuesta, estrellas: 3, segundos: seg, msg: '¡Gracias por responder!' });
+      if (abre && !bloqueoMedicion()) $('dLvl').textContent = 'Ya puedes estudiar los materiales y seguir la ruta.'; } });
 }
 function salirEstacion(s) { tiempoReg(s.id); reg.add('estacion_salida', { estacion: s.id, segundos: Math.round((Date.now() - (S.stT0 || Date.now())) / 1000) }); voz.stop(); irRuta(); }
 $('quit').onclick = () => { if (ACTIVE) salirEstacion(ACTIVE); else irRuta(); };
@@ -559,7 +609,9 @@ const MEDAL = `<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true
 $('dOk').onclick = () => { irRuta(); };
 
 // ================== menú, ranking, certificado ==================
-$('rMenuBtn').onclick = () => { const box = $('rIns'); box.innerHTML = ''; ESTACIONES.filter((s) => s.insignia).forEach((s) => { const sp = document.createElement('span'); sp.className = 'ins' + (PROG.done[s.id] ? '' : ' no'); sp.textContent = s.insignia; box.appendChild(sp); }); $('mLigero').textContent = LIGERO ? 'Usar modo completo (3D)' : 'Modo ligero (para celulares lentos)'; $('mLigero').hidden = NO3D || CFG.solo2D === true; showPanel(['ruta', 'rMenu']); };
+$('rMenuBtn').onclick = () => { const box = $('rIns'); box.innerHTML = ''; ESTACIONES.filter((s) => s.insignia).forEach((s) => { const sp = document.createElement('span'); sp.className = 'ins' + (PROG.done[s.id] ? '' : ' no'); sp.textContent = s.insignia; box.appendChild(sp); }); $('mLigero').textContent = LIGERO ? 'Usar modo completo (3D)' : 'Modo ligero (para celulares lentos)'; $('mLigero').hidden = NO3D || CFG.solo2D === true;
+  const bq = bloqueoMedicion(); ['mProg', 'mRank', 'mCert'].forEach((k) => { $(k).hidden = bq; }); $('rIns').hidden = bq; $('mNota').hidden = !bq;
+  if (bq) $('mNota').textContent = `Primero termina «${estacionBloqueo().titulo || 'la prueba inicial'}». Después se abren los materiales y el resto del menú.`; showPanel(['ruta', 'rMenu']); };
 $('mClose').onclick = () => showPanel(['ruta']);
 $('mExit').onclick = () => { tiempoReg(); reg.detenerTiempo(); enviarProgreso('salida'); reg.add('salida', { segundos: Math.round((Date.now() - sesionT0) / 1000) }); reg.salir(); USER = null; PROG = null; syncTodo(); S.mode = 'login'; showPanel('menu'); $('nick').value = ''; $('code').value = ''; };
 $('mRank').onclick = () => { renderRank($('rankList2')); showPanel(['rankPanel']); };
@@ -590,12 +642,31 @@ function abrirDocente() {
   const q = reg.cola(); $('dEv').textContent = q.length; $('dPend').textContent = reg.pendientes(); const ls = DB.get('ultima_sync', null); $('dLast').textContent = ls ? new Date(ls).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' }) : '—'; $('dDev').textContent = reg.dispositivo;
   $('dNube').textContent = hayUrl() ? 'Los registros se envían a la hoja de cálculo cuando hay internet.' : 'Este ambiente no tiene hoja en la nube: descarga el CSV para guardar los registros.';
   const tb = $('dUsers'); tb.innerHTML = ''; const acc = DB.get('accesos', {});
-  Object.values(DB.get('usuarios', {})).sort((a, b) => (a.codigo + a.seud).localeCompare(b.codigo + b.seud)).forEach((u) => { const tr = document.createElement('tr'); [`${u.codigo ? u.codigo + ' · ' : ''}${u.seud}`, acc[(u.codigo || '') + '|' + u.seud] || 0, `${u.est}/${ESTACIONES.length}`, minTxt(u.seg || 0), u.xp].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); tb.appendChild(tr); });
-  if (!tb.children.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 5; td.textContent = 'Nadie ha entrado todavía en este celular.'; tr.appendChild(td); tb.appendChild(tr); }
+  const lista = Object.values(DB.get('usuarios', {})).sort((a, b) => (a.codigo + a.seud).localeCompare(b.codigo + b.seud));
+  lista.forEach((u) => { const tr = document.createElement('tr'); const pu = DB.get('prog:' + (u.codigo || '') + '|' + u.seud, {});
+    const ini = DIAG ? (leerResumen((pu.enc || {})[DIAG.encuesta]) ? resumenTxt((pu.enc || {})[DIAG.encuesta]) : (borradorDe(pu, DIAG.encuesta) ? ESTADO_TXT.borrador : ESTADO_TXT.sin_intento)) : '—';
+    [`${u.codigo ? u.codigo + ' · ' : ''}${u.seud}`, acc[(u.codigo || '') + '|' + u.seud] || 0, `${u.est}/${ESTACIONES.length}`, minTxt(u.seg || 0), u.xp, ini].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }); tb.appendChild(tr); });
+  if (!tb.children.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 6; td.textContent = 'Nadie ha entrado todavía en este celular.'; tr.appendChild(td); tb.appendChild(tr); }
   const ue = reg.ultimoError; $('dErr').textContent = ue === 'clave' ? 'La hoja rechazó la clave: revisa que la clave del ambiente sea la misma del código de la hoja.' : ue && ue !== 'red' ? 'La hoja respondió: ' + ue : ''; $('dErr').hidden = !$('dErr').textContent;
+  pintarReabrir(lista);
   $('dCsv').hidden = inFrameTop; $('dProgCsv').hidden = inFrameTop; $('dReset').textContent = 'Borrar los datos de este celular'; showPanel(['menu', 'docente']);
 }
 $('dClose').onclick = () => showPanel('menu');
+// Reabrir un instrumento: el intento original no se toca; el siguiente queda como intento n+1 con la marca de reapertura.
+function pintarReabrir(lista) { const box = $('dReab'); const encs = ESTACIONES.filter((s) => s.tipo === 'encuesta');
+  box.hidden = !lista.length || !encs.length; if (box.hidden) return;
+  const su = $('dReabEst'), si = $('dReabEnc'); su.innerHTML = ''; si.innerHTML = '';
+  lista.forEach((u) => { const o = document.createElement('option'); o.value = (u.codigo || '') + '|' + u.seud; o.textContent = `${u.codigo ? u.codigo + ' · ' : ''}${u.seud}`; su.appendChild(o); });
+  encs.forEach((s) => { const o = document.createElement('option'); o.value = s.encuesta; o.textContent = s.titulo || s.encuesta; si.appendChild(o); });
+  $('dReabMsg').textContent = ''; }
+$('dReabOk').onclick = () => { const key = $('dReabEst').value, forma = $('dReabEnc').value; if (!key || !forma) return;
+  const pk = 'prog:' + key; const pu = DB.get(pk, null); const [codigo, ...rs] = key.split('|'); const seud = rs.join('|');
+  const st = ESTACIONES.find((s) => s.encuesta === forma); const cerrado = pu && ((pu.done || {})[st ? st.id : ''] || ((pu.intentos || {})[forma] || []).some((x) => x.estado === 'cerrado'));
+  if (!pu || !cerrado) { $('dReabMsg').textContent = 'Ese estudiante todavía no ha enviado este instrumento.'; return; }
+  if (borradorDe(pu, forma)) { $('dReabMsg').textContent = 'Ese estudiante ya tiene un intento abierto.'; return; }
+  pu.reabrir = pu.reabrir || {}; pu.reabrir[forma] = { fecha: new Date().toISOString(), por: 'docente' }; DB.set(pk, pu);
+  reg.add('reapertura', { codigo, seudonimo: seud, encuesta: forma, estacion: st ? st.id : '', detalle: 'nuevo intento autorizado desde el panel docente; el primero se conserva' });
+  $('dReabMsg').textContent = `Listo: ${seud} puede hacer un nuevo intento. El primero queda guardado.`; };
 $('dSync').onclick = async () => { if (!hayUrl()) { toast('Este ambiente no tiene hoja en la nube', '#E11D48', 2200); return; } if (navigator.onLine === false) { toast('No hay internet en este momento', '#E11D48'); return; } $('dSync').disabled = true; const r = await syncTodo(); $('dSync').disabled = false; toast(r.ok ? `Enviados: ${r.total}` : 'No se pudo enviar. Intenta más tarde.', r.ok ? '#16803C' : '#E11D48', 2200); abrirDocente(); };
 $('dCsv').onclick = () => { if (!reg.cola().length) { toast('Aún no hay registros', '#E11D48'); return; } descargar(`registro_${CFG.id || 'ava'}_${reg.dispositivo}.csv`, reg.csv()); };
 $('dProbar').onclick = async () => { if (!hayUrl()) { toast('Este ambiente no tiene hoja en la nube', '#E11D48', 2200); return; } $('dProbar').disabled = true; const r = await reg.probar(); $('dProbar').disabled = false;
@@ -603,11 +674,12 @@ $('dProbar').onclick = async () => { if (!hayUrl()) { toast('Este ambiente no ti
   else if (r.ok) toast('La hoja responde, pero la clave no coincide', '#E11D48', 3000);
   else toast(r.motivo === 'red' ? 'No se pudo llegar a la hoja (¿hay internet? ¿la URL termina en /exec?)' : 'La hoja no respondió como se esperaba', '#E11D48', 3200); };
 $('dProgCsv').onclick = () => { const us = Object.values(DB.get('usuarios', {})); if (!us.length) { toast('Aún no hay estudiantes', '#E11D48'); return; } const acc = DB.get('accesos', {});
-  const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"'; const cols = ['codigo', 'seudonimo', 'ingresos', 'estaciones', 'total', 'avance_%', 'minutos', 'xp', 'nivel', 'saberes_previos', 'prueba_final', 'certificado', 'ultimo_registro'];
-  const filas = us.map((u) => { const p = DB.get('prog:' + (u.codigo || '') + '|' + u.seud, {}); const e = p.enc || {}; return [u.codigo, u.seud, acc[(u.codigo || '') + '|' + u.seud] || 0, u.est, ESTACIONES.length, ESTACIONES.length ? Math.round(u.est / ESTACIONES.length * 100) : 0, Math.round((u.seg || 0) / 60), u.xp, nivel(u.xp || 0).n, e.previa || '', e.final || '', u.cert ? 'sí' : 'no', u.ult ? new Date(u.ult).toLocaleString('es-CO') : ''].map(esc).join(';'); });
+  const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"'; const cols = ['codigo', 'seudonimo', 'ingresos', 'estaciones', 'total', 'avance_%', 'minutos', 'xp', 'nivel', 'saberes_previos', 'prueba_final', 'certificado', 'ultimo_registro', 'modalidad', 'previa_estado', 'previa_respondidas', 'previa_correctas', 'previa_previstas', 'previa_pct', 'final_estado', 'final_respondidas', 'final_correctas', 'final_previstas', 'final_pct', 'regla'];
+  const filas = us.map((u) => { const p = DB.get('prog:' + (u.codigo || '') + '|' + u.seud, {}); const m = camposMedicion(p); return [u.codigo, u.seud, acc[(u.codigo || '') + '|' + u.seud] || 0, u.est, ESTACIONES.length, ESTACIONES.length ? Math.round(u.est / ESTACIONES.length * 100) : 0, Math.round((u.seg || 0) / 60), u.xp, nivel(u.xp || 0).n, m.previa, m.final, u.cert ? 'sí' : 'no', u.ult ? new Date(u.ult).toLocaleString('es-CO') : '', MODALIDAD,
+    ...['previa', 'final'].flatMap((f) => [ESTADO_TXT[m[f + '_estado']] || '', m[f + '_respondidas'], m[f + '_correctas'], m[f + '_previstas'], m[f + '_pct'] === '' ? '' : String(m[f + '_pct']).replace('.', ',')]), REGLA].map(esc).join(';'); });
   descargar(`progreso_${CFG.id || 'ava'}_${reg.dispositivo}.csv`, '\ufeff' + [cols.join(';'), ...filas].join('\n')); };
 // ================== mi progreso (estudiante) ==================
-$('mProg').onclick = () => { abrirProgreso(); };
+$('mProg').onclick = () => { if (!bloqueoMedicion()) abrirProgreso(); };
 $('mLigero').onclick = () => ponerLigero(!LIGERO);
 function abrirProgreso() { if (!USER || !PROG) return; const L = nivel(PROG.xp); $('pgMin').textContent = minTxt(segTotal()); $('pgEst').textContent = `${hechas()}/${ESTACIONES.length}`; $('pgXp').textContent = PROG.xp; $('pgLvl').textContent = L.n;
   $('pgFill').style.width = avance() + '%'; $('pgPct').textContent = `Llevas el ${avance()} % de la ruta`;
@@ -1007,6 +1079,7 @@ function startPuente2D(st) {
 
 // ---------- material de estudio del módulo ----------
 function abrirEstudio(mi, desde) {
+  if (bloqueoMedicion()) { const b = estacionBloqueo(); toast(`Los materiales se abren cuando termines «${b.titulo || 'la prueba inicial'}»`, '#1D4ED8', 2600); return; }
   const m = MODS[mi]; if (!m) return; voz.stop(); showPanel(['estudio']); $('eTitle').textContent = `Módulo ${m.n}${m.titulo ? ': ' + m.titulo : ''}`;
   const b = $('eBody'); b.innerHTML = ''; if (m.objetivo) { b.append(el('div', 'hint', 'LO QUE VAS A APRENDER'), el('div', 'ltext', m.objetivo)); }
   if (!m.material.length) b.append(el('div', 'hint', 'Tu docente todavía no ha agregado material para este módulo.'));

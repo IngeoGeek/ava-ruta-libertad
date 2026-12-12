@@ -165,6 +165,10 @@
  },
  "desbloqueo": "secuencial",
  "pinDocente": "2027",
+ "modalidad": "practica",
+ "medicion": {
+  "induccion": ""
+ },
  "registro": {
   "url": "",
   "clave": ""

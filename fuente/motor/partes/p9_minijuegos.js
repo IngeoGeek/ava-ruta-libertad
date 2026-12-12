@@ -212,6 +212,7 @@ function startPuente2D(st) {
 
 // ---------- material de estudio del módulo ----------
 function abrirEstudio(mi, desde) {
+  if (bloqueoMedicion()) { const b = estacionBloqueo(); toast(`Los materiales se abren cuando termines «${b.titulo || 'la prueba inicial'}»`, '#1D4ED8', 2600); return; }
   const m = MODS[mi]; if (!m) return; voz.stop(); showPanel(['estudio']); $('eTitle').textContent = `Módulo ${m.n}${m.titulo ? ': ' + m.titulo : ''}`;
   const b = $('eBody'); b.innerHTML = ''; if (m.objetivo) { b.append(el('div', 'hint', 'LO QUE VAS A APRENDER'), el('div', 'ltext', m.objetivo)); }
   if (!m.material.length) b.append(el('div', 'hint', 'Tu docente todavía no ha agregado material para este módulo.'));

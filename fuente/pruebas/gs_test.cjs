@@ -32,3 +32,28 @@ const fA = P.find((r) => r[1] === 'Tigre'); console.log('Tigre:', JSON.stringify
 const fB = P.find((r) => r[1] === 'Puma'); console.log('Puma:', JSON.stringify({ min: fB[5], seg: fB[18], est: fB[7] }));
 console.log('Respuestas nivel:', ss.sheets.Respuestas.rows.filter((r) => r[3] === 'lectura').map((r) => r[13]).join(','), '| Resumen:', Object.keys(ss.sheets.Resumen.f || {}).join(','));
 console.log('doGet:', ctx.doGet({ parameter: { clave: 'k1' } }).t, ctx.doGet({ parameter: { clave: 'mal' } }).t, ctx.doGet({}).t);
+
+// ---- medición (Entrega 1): % solo con instrumento completo, omisión ≠ error, datos antiguos por recalcular ----
+let fallas = 0; const ok = (c, m) => { console.log((c ? 'OK    ' : 'FALLA ') + m); if (!c) fallas++; };
+const H = (n) => ss.sheets[n].rows[0];
+const col = (n, name) => H(n).indexOf(name);
+ok(fA[13] === '' && fA[col('Progreso', 'Saberes previos: estado')] === 'Por recalcular (versión anterior)', 'hoja: «7/10» antiguo queda sin % y marcado Por recalcular');
+const lote3 = [
+  ev('20', 'progreso', { fecha: '2026-12-12T14:00:00.000Z', codigo: 'B01', seudonimo: 'Caimán', completadas: 1, total: 14, previa: 'Incompleto · 1/9 respondidas', previa_estado: 'incompleto', previa_pct: '', previa_respondidas: 1, previa_correctas: 1, previa_previstas: 9, previa_version: 'h1', modalidad: 'investigacion', regla: 'omision-no-es-error-v1' }),
+  ev('21', 'progreso', { fecha: '2026-12-12T14:00:00.000Z', codigo: 'B02', seudonimo: 'Oso', completadas: 1, total: 14, previa: 'Completo · 5/9 correctas · 55,6 %', previa_estado: 'completo', previa_pct: 55.6, previa_respondidas: 9, previa_correctas: 5, previa_previstas: 9, previa_version: 'h1', modalidad: 'investigacion', regla: 'omision-no-es-error-v1' }),
+  ev('22', 'encuesta', { codigo: 'B01', seudonimo: 'Caimán', encuesta: 'previa', forma: 'previa', forma_version: 'h1', intento: 1, reapertura: 0, modalidad: 'investigacion', estado: 'incompleto', cierre: 'parcial_voluntario', n_items: 9, respondidos: 1, aciertos: 1, incorrectos: 0, omitidos: 8, cobertura: 11.1, pct: '', segundos: 40, regla: 'omision-no-es-error-v1' }),
+  ev('23', 'encuesta', { codigo: 'B02', seudonimo: 'Oso', encuesta: 'previa', forma: 'previa', forma_version: 'h1', intento: 1, reapertura: 0, modalidad: 'investigacion', estado: 'completo', cierre: 'completo', n_items: 9, respondidos: 9, aciertos: 5, incorrectos: 4, omitidos: 0, cobertura: 100, pct: 55.6, segundos: 200, regla: 'omision-no-es-error-v1' }),
+  ev('24', 'encuesta', { codigo: 'B03', seudonimo: 'Loro', encuesta: 'entorno', valor: 3, detalle: 'versión anterior sin forma' }),
+  ev('25', 'respuesta', { codigo: 'B01', seudonimo: 'Caimán', encuesta: 'previa', item: 'c2', pregunta: 'q', respuesta: '', correcta: 'x', acierto: '', omitida: 1, clase: 'conocimiento', intento: 1, forma_version: 'h1' }),
+  ev('26', 'reapertura', { codigo: 'B01', seudonimo: 'Caimán', encuesta: 'previa', detalle: 'nuevo intento autorizado' })];
+console.log('envío medición:', post({ clave: 'k1', ava: 'x', eventos: lote3 }));
+const P2 = ss.sheets.Progreso.rows; const fila = (s) => P2.find((r) => r[1] === s);
+const C = fila('Caimán'), O = fila('Oso');
+ok(C[13] === '' && C[col('Progreso', 'Saberes previos: estado')] === 'Incompleto' && C[col('Progreso', 'Saberes previos: respondidas')] === 1 && C[col('Progreso', 'Saberes previos: previstas')] === 9, 'hoja: 1 de 9 → Incompleto, % vacío, 1 respondida de 9');
+ok(O[13] === 55.6 && O[col('Progreso', 'Saberes previos: estado')] === 'Completo' && O[col('Progreso', 'Modalidad')] === 'investigacion', 'hoja: 5/9 completo → 55,6 % y modalidad');
+const I = ss.sheets.Intentos.rows; ok(I.length === 3, 'hoja: Intentos tiene 2 filas (la encuesta antigua sin forma no entra) → ' + (I.length - 1));
+const iC = I.find((r) => r[2] === 'Caimán'); ok(iC && iC[col('Intentos', 'Estado')] === 'Incompleto' && iC[col('Intentos', '% (solo completo)')] === '' && iC[col('Intentos', 'Omitidas')] === 8 && iC[col('Intentos', 'Cierre')] === 'parcial_voluntario', 'hoja: intento incompleto con 8 omitidas, sin %, cierre parcial');
+const e25 = ss.sheets.Encuestas.rows.find((r) => r[4] === 'c2'); ok(e25 && e25[col('Encuestas', 'Omitida')] === 1 && e25[col('Encuestas', 'Acierto')] === '' && e25[col('Encuestas', 'Clase')] === 'conocimiento', 'hoja: la omisión queda Omitida=1 y Acierto vacío (no es error)');
+ok(ss.sheets.Actividad.rows.some((r) => r[5] === 'reapertura'), 'hoja: la reapertura queda en Actividad');
+ok(post({ clave: 'k1', ava: 'x', eventos: lote3 }).nuevos === 0 && ss.sheets.Intentos.rows.length === 3, 'hoja: reenviar no duplica intentos');
+console.log(fallas ? `\n${fallas} FALLAS` : '\nTODO OK (hoja simulada)'); process.exitCode = fallas ? 1 : 0;

@@ -16,46 +16,80 @@ export const LIKERT = ['Muy en desacuerdo', 'En desacuerdo', 'Ni de acuerdo ni e
 const FACE = (k) => { const m = ['M8 17q4-4 8 0', 'M8 16.5q4-2 8 0', 'M8 16h8', 'M8 15.5q4 2 8 0', 'M7.5 14.5q4.5 5 9 0'][k]; const c = ['#E11D48', '#F97316', '#94A3B8', '#22A35A', '#16803C'][k];
   return `<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="${c}" stroke="#111536" stroke-width="1.5"/><circle cx="8.6" cy="9.5" r="1.3" fill="#111536"/><circle cx="15.4" cy="9.5" r="1.3" fill="#111536"/><path d="${m}" stroke="#111536" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`; };
 
-// Encuesta: un ítem por pantalla. onDone(respuestas) con [{item, texto, tipo, respuesta, valor, correcta, acierto}]
-export function runEncuesta(enc, { onDone, onClose, sfx }) {
+// Encuesta: un ítem por pantalla.
+// onDone(lista, segundos, respuestas): la lista trae TODOS los ítems del instrumento, con omitida = true en los que
+// quedaron sin responder (antes se descartaban y el puntaje se calculaba solo sobre lo respondido).
+// onCambio(respuestas, índice) se llama en cada respuesta para guardar el borrador; inicial = { ans, i } lo retoma.
+// modo 'investigacion' + medible: inducción neutral, aviso de omisiones antes de enviar y antes de salir.
+export function runEncuesta(enc, { onDone, onClose, onCambio, sfx, inicial, modo, medible, induccion }) {
   const items = (enc.items || []).filter((it) => it && it.texto);
-  const ans = {}; let i = 0, vivo = true, espera = 0; const t0 = Date.now();
+  const inv = modo === 'investigacion' && !!medible;
+  const ans = Object.assign({}, (inicial && inicial.ans) || {}); let i = 0, vivo = true, espera = 0, confirmar = false; const t0 = Date.now();
+  const retomar = Object.keys(ans).length > 0 || (inicial && inicial.i > 0);
   const P = $('enc'); P.hidden = false; $('encTitle').textContent = enc.titulo || 'Encuesta';
   const order = items.map((it) => (it.tipo === 'opcion' && it.correcta ? shuffle(it.opciones || []) : (it.opciones || [])));
+  const guardar = () => { try { onCambio && onCambio(Object.assign({}, ans), i); } catch (e) { } };
+  const faltan = () => items.map((it, k) => (ans[it.id] ? -1 : k)).filter((k) => k >= 0);
+  const intro = inv ? (induccion || `Vas a responder ${items.length} preguntas sobre lo que sabes ahora. Responde por tu cuenta, sin buscar en libros, internet ni preguntar a otras personas. Si prefieres no responder una pregunta, puedes pasar a la siguiente. Si necesitas parar, tus respuestas quedan guardadas en este celular y puedes seguir después.`) : (enc.intro || 'Responde con calma. No es un examen.');
+  function boton(txt, cls, fn) { const b = el('button', cls, txt); b.type = 'button'; b.onclick = fn; return b; }
   function draw() {
     if (!vivo) return; clearTimeout(espera); espera = 0; voz.stop();
     const body = $('encBody'); body.innerHTML = '';
     if (i === -1) { // portada
       $('encProg').textContent = `${items.length} preguntas`; $('encBar').style.width = '0%';
-      body.append(el('div', 'encq', enc.intro || 'Responde con calma. No es un examen.'), speakBtn(() => enc.intro || ''));
-      const go = el('button', 'big encgo', 'Empezar'); go.type = 'button'; go.onclick = () => { i = 0; draw(); sfx && sfx.tap(); }; body.append(go); $('encBack').hidden = true; return;
+      const n = Object.keys(ans).length;
+      body.append(el('div', 'encq', intro), speakBtn(() => intro));
+      if (retomar) { body.append(el('div', 'hint', `Tienes ${n} ${n === 1 ? 'respuesta guardada' : 'respuestas guardadas'} de ${items.length}.`));
+        body.append(boton('Seguir donde ibas', 'big encgo', () => { i = Math.max(0, Math.min(items.length, (inicial && inicial.i) || 0)); draw(); sfx && sfx.tap(); })); }
+      else body.append(boton('Empezar', 'big encgo', () => { i = 0; guardar(); draw(); sfx && sfx.tap(); }));
+      $('encBack').hidden = true; return;
+    }
+    if (i === -2) { // aviso al salir con preguntas pendientes (modo investigación)
+      $('encProg').textContent = 'Pausa'; const n = Object.keys(ans).length, f = faltan().length;
+      body.append(el('div', 'encq', '¿Quieres salir?'), el('div', 'hint', `Tus ${n} ${n === 1 ? 'respuesta queda guardada' : 'respuestas quedan guardadas'} en este celular. ${f ? `Te ${f === 1 ? 'falta 1 pregunta' : `faltan ${f} preguntas`}. ` : ''}Puedes seguir después desde esta misma estación.`));
+      body.append(boton('Seguir respondiendo', 'big encgo', () => { i = salirDesde; draw(); }), boton('Salir y seguir después', 'pbtn', () => cerrar()));
+      $('encBack').hidden = true; return;
     }
     if (i >= items.length) { // cierre
       $('encProg').textContent = 'Listo'; $('encBar').style.width = '100%';
-      const n = Object.keys(ans).length; body.append(el('div', 'encq', `Respondiste ${n} de ${items.length} preguntas.`), el('div', 'hint', 'Puedes volver atrás para cambiar una respuesta antes de enviar.'));
-      const go = el('button', 'big encgo', 'Enviar respuestas'); go.type = 'button';
-      go.onclick = () => { if (!vivo) return; vivo = false; clearTimeout(espera); voz.stop(); P.hidden = true; const seg = Math.round((Date.now() - t0) / 1000);
-        onDone(items.map((it, k) => { const a = ans[it.id]; if (!a) return null; const out = { item: it.id, n: k + 1, texto: it.texto, tipo: it.tipo, respuesta: a.respuesta, valor: a.valor };
-          if (it.correcta) { out.correcta = it.correcta; out.acierto = a.respuesta === it.correcta; } return out; }).filter(Boolean), seg); };
-      body.append(go); $('encBack').hidden = false; return;
+      const n = Object.keys(ans).length, f = faltan();
+      body.append(el('div', 'encq', `Respondiste ${n} de ${items.length} preguntas.`));
+      if (f.length) body.append(el('div', 'hint', `Te ${f.length === 1 ? 'falta 1 pregunta' : `faltan ${f.length} preguntas`} sin responder.`));
+      else body.append(el('div', 'hint', 'Puedes volver atrás para cambiar una respuesta antes de enviar.'));
+      if (confirmar && f.length) {
+        body.append(el('div', 'encaviso', `Si envías ahora, esta prueba se cierra con ${f.length === 1 ? '1 pregunta' : f.length + ' preguntas'} sin responder. Después no podrás cambiarlas.`));
+        body.append(boton('Sí, enviar así', 'big encgo', enviar), boton('Revisar las que faltan', 'pbtn', () => { confirmar = false; i = f[0]; draw(); }));
+      } else {
+        body.append(boton('Enviar respuestas', 'big encgo', () => { if (inv && f.length) { confirmar = true; draw(); } else enviar(); }));
+        if (f.length) body.append(boton('Revisar las que faltan', 'pbtn', () => { i = f[0]; draw(); }));
+      }
+      $('encBack').hidden = false; return;
     }
+    confirmar = false;
     const it = items[i]; $('encProg').textContent = `Pregunta ${i + 1} de ${items.length}`; $('encBar').style.width = `${Math.round(i / items.length * 100)}%`;
     body.append(el('div', 'encq', it.texto), speakBtn(() => it.texto + '. ' + (order[i].length ? order[i].join('. ') : '')));
     const box = el('div', 'encopts'); body.append(box);
-    const pick = (respuesta, valor) => { if (espera) return; ans[it.id] = { respuesta, valor }; sfx && sfx.tap(); espera = setTimeout(() => { espera = 0; i++; draw(); }, 220); };
+    const pick = (respuesta, valor) => { if (espera) return; ans[it.id] = { respuesta, valor }; sfx && sfx.tap(); espera = setTimeout(() => { espera = 0; i++; guardar(); draw(); }, 220); guardar(); };
     const cur = ans[it.id];
     if (it.tipo === 'likert') { box.classList.add('lik'); LIKERT.forEach((lab, k) => { const b = el('button', 'eopt lk'); b.type = 'button'; b.innerHTML = FACE(k); b.append(el('span', '', lab)); if (cur && cur.valor === k + 1) b.classList.add('on'); b.onclick = () => pick(lab, k + 1); box.append(b); }); }
     else if (it.tipo === 'escala') { box.classList.add('esc'); const mn = it.min ?? 1, mx = it.max ?? 5; for (let v = mn; v <= mx; v++) { const b = el('button', 'eopt num', String(v)); b.type = 'button'; if (cur && cur.valor === v) b.classList.add('on'); b.onclick = () => pick(String(v), v); box.append(b); } if (it.etiquetas) { const lg = el('div', 'esclab'); lg.append(el('span', '', it.etiquetas[0] || ''), el('span', '', it.etiquetas[1] || '')); body.append(lg); } }
     else if (it.tipo === 'si_no') { ['Sí', 'No'].forEach((o, k) => { const b = el('button', 'eopt', o); b.type = 'button'; if (cur && cur.respuesta === o) b.classList.add('on'); b.onclick = () => pick(o, k === 0 ? 1 : 0); box.append(b); }); }
     else if (it.tipo === 'abierta') { const ta = el('textarea', 'eta'); ta.maxLength = 500; ta.rows = 4; ta.placeholder = 'Escribe aquí tu respuesta'; ta.value = cur ? cur.respuesta : ''; box.append(ta);
-      const nx = el('button', 'big encgo', 'Siguiente'); nx.type = 'button'; nx.onclick = () => { const v = ta.value.trim().slice(0, 500); if (v) ans[it.id] = { respuesta: v, valor: '' }; else delete ans[it.id]; i++; draw(); }; box.append(nx); }
+      const nx = el('button', 'big encgo', 'Siguiente'); nx.type = 'button'; nx.onclick = () => { const v = ta.value.trim().slice(0, 500); if (v) ans[it.id] = { respuesta: v, valor: '' }; else delete ans[it.id]; i++; guardar(); draw(); }; box.append(nx); }
     else { order[i].forEach((o, k) => { const b = el('button', 'eopt', o); b.type = 'button'; if (cur && cur.respuesta === o) b.classList.add('on'); b.onclick = () => pick(o, (it.opciones || []).indexOf(o) + 1); box.append(b); }); }
-    if (it.tipo !== 'abierta') { const sk = el('button', 'skip', 'Prefiero no responder'); sk.type = 'button'; sk.onclick = () => { delete ans[it.id]; i++; draw(); }; body.append(sk); }
+    if (it.tipo !== 'abierta') { const sk = el('button', 'skip', 'Prefiero no responder'); sk.type = 'button'; sk.onclick = () => { delete ans[it.id]; i++; guardar(); draw(); }; body.append(sk); }
     $('encBack').hidden = false;
   }
+  function enviar() {
+    if (!vivo) return; vivo = false; clearTimeout(espera); voz.stop(); P.hidden = true; const seg = Math.round((Date.now() - t0) / 1000);
+    onDone(items.map((it, k) => { const a = ans[it.id]; const out = { item: it.id, n: k + 1, texto: it.texto, tipo: it.tipo, omitida: !a, respuesta: a ? a.respuesta : '', valor: a ? a.valor : '' };
+      if (it.correcta) { out.correcta = it.correcta; out.acierto = a ? a.respuesta === it.correcta : null; } return out; }), seg, Object.assign({}, ans));
+  }
+  let salirDesde = 0;
+  function cerrar() { vivo = false; clearTimeout(espera); voz.stop(); P.hidden = true; guardar(); onClose && onClose({ respondidas: Object.keys(ans).length, total: items.length }); }
   $('encBack').onclick = () => { if (i > 0) { i--; draw(); } else { i = -1; draw(); } };
-  $('encClose').onclick = () => { vivo = false; clearTimeout(espera); voz.stop(); P.hidden = true; onClose && onClose(); };
-  i = enc.intro ? -1 : 0; draw();
+  $('encClose').onclick = () => { if (!vivo) return; if (inv && i !== -2 && Object.keys(ans).length && faltan().length) { salirDesde = Math.max(0, i); i = -2; draw(); return; } cerrar(); };
+  i = retomar || enc.intro || inv ? -1 : 0; draw();
 }
 
 // Lectura por partes con pregunta de comprensión al final. onDone({acierto, segundos, elegida})

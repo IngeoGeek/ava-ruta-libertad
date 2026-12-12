@@ -209,6 +209,9 @@ html,body{background:var(--cielo)}
 .esclab{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#4B5280;margin-top:4px}
 .eta{width:100%;border:3px solid #111536;border-radius:14px;padding:10px;font:inherit;font-weight:700;font-size:16px;resize:vertical}
 .encgo{width:100%;margin-top:12px}
+.encaviso{margin:10px 0;padding:10px 12px;border:3px solid #111536;border-radius:14px;background:#FFF4CC;font-weight:800;color:#111536}
+.dreab{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding:10px;border:2px dashed #111536;border-radius:14px}
+.dreab label{display:flex;flex-direction:column;font-weight:800;font-size:14px}.dreab select{min-height:40px;font:inherit;border:2px solid #111536;border-radius:10px;padding:4px 8px}
 .skip{margin-top:10px;background:none;border:0;color:#4B5280;font-weight:800;text-decoration:underline;min-height:40px}
 .spk{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:2px solid #111536;border-radius:999px;background:#fff;font-weight:800;font-size:13px;padding:6px 12px;min-height:40px}
 .ltext{font-size:17px;line-height:1.5;font-weight:700;color:#2E345E;margin-top:12px}
@@ -376,6 +379,7 @@ html,body{background:var(--cielo)}
 <div id="rMenu" class="panel" hidden><div class="card modal">
   <div class="baloo" style="font-size:24px">Menú</div>
   <div id="rIns" class="ilist"></div>
+  <div id="mNota" class="hint" hidden></div>
   <button id="mProg" class="big mbtn" type="button" style="background:#fff">Mi progreso</button>
   <button id="mRank" class="big mbtn" type="button" style="background:#fff">Ranking de este celular</button>
   <button id="mCert" class="big mbtn" type="button" style="background:#fff">Mi certificado</button>
@@ -495,7 +499,10 @@ html,body{background:var(--cielo)}
   <div class="dgrid"><div>Eventos guardados<b id="dEv">0</b></div><div>Por enviar a la nube<b id="dPend">0</b></div><div>Última sincronización<b id="dLast">—</b></div><div>Código de este celular<b id="dDev">—</b></div></div>
   <div id="dNube" class="hint" style="margin-top:8px"></div>
   <div id="dErr" class="msgerr" hidden></div>
-  <table class="dtable"><thead><tr><th>Estudiante</th><th>Ingresos</th><th>Estaciones</th><th>Tiempo</th><th>XP</th></tr></thead><tbody id="dUsers"></tbody></table>
+  <table class="dtable"><thead><tr><th>Estudiante</th><th>Ingresos</th><th>Estaciones</th><th>Tiempo</th><th>XP</th><th>Prueba inicial</th></tr></thead><tbody id="dUsers"></tbody></table>
+  <div id="dReab" class="dreab" hidden><b>Autorizar un nuevo intento</b><span class="hint">El primer intento queda guardado tal como se envió; el nuevo se registra aparte.</span>
+    <label>Estudiante <select id="dReabEst"></select></label><label>Instrumento <select id="dReabEnc"></select></label>
+    <button id="dReabOk" class="pbtn" type="button">Autorizar un nuevo intento</button><div id="dReabMsg" class="hint" role="status"></div></div>
   <button id="dSync" class="big mbtn" type="button">Enviar a la nube ahora</button>
   <button id="dProbar" class="big mbtn" type="button" style="background:#fff">Probar conexión con la hoja</button>
   <button id="dProgCsv" class="big mbtn" type="button" style="background:#fff">Descargar progreso por estudiante (CSV)</button>

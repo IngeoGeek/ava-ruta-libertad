@@ -11,7 +11,7 @@ def rep(txt, old, new, count=1):
 
 p1 = rng(1, 36)
 p1 = rep(p1, "import { USDZExporter } from 'three/examples/jsm/exporters/USDZExporter.js';",
-  "import { USDZExporter } from 'three/examples/jsm/exporters/USDZExporter.js';\nimport { createRegistro, makeStore } from './registro.js';\nimport { runEncuesta, runLectura, voz, el, speakBtn, preguntasDe } from './ui.js';")
+  "import { USDZExporter } from 'three/examples/jsm/exporters/USDZExporter.js';\nimport { createRegistro, makeStore } from './registro.js';\nimport { runEncuesta, runLectura, voz, el, speakBtn, preguntasDe } from './ui.js';\nimport { REGLA, ESTADO_TXT, clase, esMedible, versionForma, puntuar, resumen, leerResumen, resumenTxt, pctTxt } from './medicion.mjs';")
 p1 = rep(p1, "function shuffle(arr)", "export function _noop() {}\nfunction shuffle(arr)")
 p1 = p1.replace("export function _noop() {}\n", "")
 
