@@ -25,7 +25,7 @@ const HOJAS = {
   Respuestas: ['Fecha y hora', 'Código', 'Seudónimo', 'Tipo', 'Estación', 'Ítem', 'Pregunta', 'Respuesta', 'Correcta', 'Acierto', 'Segundos', 'Puntos', 'Detalle', 'Nivel de lectura'],
   Actividad: ['Fecha y hora', 'Fecha', 'Hora', 'Código', 'Seudónimo', 'Tipo', 'N.º de ingreso', 'Estación', 'Encuesta', 'Ítem', 'Pregunta', 'Respuesta', 'Valor', 'Correcta', 'Acierto', 'Segundos', 'Puntos', 'Detalle', 'AVA', 'Dispositivo', 'Id', 'Recibido', 'Nivel de lectura'],
 };
-const JUEGO = ['carrera', 'calabozo', 'puente', 'lectura', 'museo', 'cestas', 'parejas', 'vf', 'completar', 'estacion_fin'];
+const JUEGO = ['carrera', 'calabozo', 'puente', 'lectura', 'museo', 'cestas', 'parejas', 'vf', 'completar', 'repaso', 'reflexion', 'estacion_fin'];
 
 function prepararHoja() {
   const ss = SpreadsheetApp.getActiveSpreadsheet(); ss.setSpreadsheetTimeZone(ZONA);
