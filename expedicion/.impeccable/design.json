@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T12:55:27.306364+00:00",
+  "title": "Ruta de la Libertad · Expedición",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "canonical": "#102e4c",
+        "role": "primary",
+        "displayName": "Azul de navegación",
+        "tonalRamp": [
+          "#182635",
+          "#244261",
+          "#2b6197",
+          "#2c7dcd",
+          "#639cd4",
+          "#95b8da",
+          "#c6d6e6",
+          "#eef2f6"
+        ]
+      },
+      "ink": {
+        "canonical": "#132f4b",
+        "role": "neutral",
+        "displayName": "Tinta",
+        "tonalRamp": [
+          "#192633",
+          "#26425e",
+          "#2f6192",
+          "#337dc6",
+          "#689ccf",
+          "#98b8d7",
+          "#c8d6e5",
+          "#eff2f6"
+        ]
+      },
+      "gold": {
+        "canonical": "#ffca39",
+        "role": "secondary",
+        "displayName": "Dorado",
+        "tonalRamp": [
+          "#3c3110",
+          "#725813",
+          "#b4870e",
+          "#f8b601",
+          "#f2c445",
+          "#ecd083",
+          "#eee1be",
+          "#f8f5ec"
+        ]
+      },
+      "paper": {
+        "canonical": "#fffdf7",
+        "role": "neutral",
+        "displayName": "Papel",
+        "tonalRamp": [
+          "#3c3110",
+          "#725a13",
+          "#b48a0e",
+          "#f8bb01",
+          "#f2c745",
+          "#ecd283",
+          "#eee2be",
+          "#f8f5ec"
+        ]
+      },
+      "sky": {
+        "canonical": "#e6f3ff",
+        "role": "secondary",
+        "displayName": "Azul de selección",
+        "tonalRamp": [
+          "#10273c",
+          "#134472",
+          "#0e64b4",
+          "#0182f8",
+          "#459ff2",
+          "#83baec",
+          "#bed7ee",
+          "#ecf2f8"
+        ]
+      },
+      "green": {
+        "canonical": "#0b8757",
+        "role": "tertiary",
+        "displayName": "Verde de avance",
+        "tonalRamp": [
+          "#13392b",
+          "#1a6a4b",
+          "#1aa771",
+          "#14e695",
+          "#52e5ac",
+          "#8be4c2",
+          "#c2ebdb",
+          "#edf7f3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Título",
+        "purpose": "Misiones y diálogos"
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Fuentes y opciones"
+      }
+    },
+    "breakpoints": [
+      {
+        "name": "Herramientas",
+        "value": "750px"
+      },
+      {
+        "name": "Mapa compacto",
+        "value": "790px"
+      },
+      {
+        "name": "Ficha inferior",
+        "value": "900px"
+      },
+      {
+        "name": "Vista previa",
+        "value": "980px"
+      }
+    ],
+    "motion": [
+      {
+        "name": "seek",
+        "value": "1.6s ease-in-out infinite",
+        "purpose": "Flecha de la misión elegida"
+      }
+    ],
+    "shadows": [
+      {
+        "name": "navigation",
+        "value": "0 3px 12px #04213a36",
+        "purpose": "Separar la navegación del paisaje"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Avance",
+      "kind": "button",
+      "refersTo": "action",
+      "description": "Iniciar misión",
+      "html": "<button class=\"ds-action\">Iniciar misión</button>",
+      "css": ".ds-action{border:none;padding:10px 15px 12px;border-radius:15px;background:linear-gradient(#ffda49,#ffc032);font:800 22px \"Baloo 2\",sans-serif;color:#1b2f45}.ds-action:focus-visible{outline:3px solid #108bde;outline-offset:3px}.ds-action:hover{filter:brightness(1.04)}.ds-action:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Campo de edición",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Apodo",
+      "html": "<input class=\"ds-field\" aria-label=\"Apodo\" placeholder=\"Apodo\">",
+      "css": ".ds-field{border:none;font:700 16px Nunito,sans-serif;color:#142f4b;padding:9px 11px;border:1.5px solid #b5c7d6;border-radius:10px;background:white}.ds-field:focus-visible{outline:3px solid #108bde;outline-offset:3px}.ds-field:hover{filter:brightness(1.04)}.ds-field:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Mapa",
+      "html": "<button class=\"ds-navigation\">Mapa</button>",
+      "css": ".ds-navigation{border:none;padding:12px;background:#102e4c;color:#ffd151;border-bottom:4px solid #ffca39;font:800 16px Nunito,sans-serif}.ds-navigation:focus-visible{outline:3px solid #108bde;outline-offset:3px}.ds-navigation:hover{filter:brightness(1.04)}.ds-navigation:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Estación actual",
+      "kind": "button",
+      "refersTo": "step",
+      "description": "Saberes previos",
+      "html": "<button class=\"ds-step\">Saberes previos</button>",
+      "css": ".ds-step{border:none;padding:7px 11px;background:#e6f3ff;border-radius:13px;box-shadow:inset 0 0 0 1.6px #77b5e8;color:#135497;font:800 15px Nunito,sans-serif}.ds-step:focus-visible{outline:3px solid #108bde;outline-offset:3px}.ds-step:hover{filter:brightness(1.04)}.ds-step:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Ficha de misión",
+      "kind": "card",
+      "refersTo": "mission",
+      "description": "El misterio del florero",
+      "html": "<article class=\"ds-mission\">El misterio del florero</article>",
+      "css": ".ds-mission{border:none;padding:24px;color:#132f4b;background:#fffdf7;font:800 28px \"Baloo 2\",sans-serif}.ds-mission:focus-visible{outline:3px solid #108bde;outline-offset:3px}.ds-mission:hover{filter:brightness(1.04)}.ds-mission:active{transform:translateY(1px)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Ruta de la Libertad · Expedición",
+    "overview": "El estudiante elige una misión en un paisaje ilustrado. Kuntur presenta la ayuda y la ficha de la misión reúne el objetivo, los recursos y las estaciones. El creador prioriza la edición y muestra una copia interactiva del resultado.",
+    "keyCharacteristics": [
+      "La línea de la ruta y los destinos usan el mismo conjunto de coordenadas.",
+      "La ficha reserva espacio al número de misión y las flechas. El botón principal sigue visible al desplazar la lista.",
+      "El diálogo de reto conserva el fragmento, su procedencia y las opciones durante el reintento. Explica el acierto y enlaza la bitácora.",
+      "La vista del docente separa el progreso de prueba del progreso real."
+    ],
+    "dos": [
+      "Conserva los nombres accesibles y los indicadores de foco. Comprueba títulos largos, cada dirección del desplazamiento y el retorno a la actividad actual."
+    ],
+    "donts": [
+      "Evitapresentar el paisaje o las imágenes interpretativas como evidencia histórica o cartográfica."
+    ]
+  }
+}

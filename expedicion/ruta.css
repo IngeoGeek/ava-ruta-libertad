@@ -1,0 +1,245 @@
+/* Mapa ilustrado y controles accesibles de Expedición */
+:root{--navy:#102e4c;--ink5:#132f4b;--gold:#ffca39;--muted5:#50637b;--display:"Baloo 2",Nunito,sans-serif;--land:url("@mapa@");--bird:url("@guia@");--sheet:url("@escenas@")}
+::selection{background:#ffe293;color:#132f4b}
+body{background:#173f54 var(--land) center/cover;color:var(--ink5)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #108bde;outline-offset:3px}
+button,select,a{touch-action:manipulation}
+button:disabled{cursor:default}
+#menu,#pjTag,body:not(.terrain) #ruta,body:not(.entering) #menuBottom{display:none!important}
+body:not(.terrain):not(:has(#hud:not([hidden]),#museo:not([hidden]),#arOverlay:not([hidden]),#bridgeUI:not([hidden]),#calab:not([hidden]))) #c{visibility:hidden}
+body.inmap #lowfps{display:none}
+#exp,#expDialog,#menuBox{color:var(--ink5);font:700 16px/1.4 Nunito,sans-serif}
+#exp{position:fixed;inset:0;z-index:8;background:#fffdf7;display:flex;flex-direction:column}
+#loadingExp{margin:auto;font:800 26px var(--display)}
+#exp button,#expDialog button,#menuBox [data-action]{font:inherit;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;padding:0;gap:8px;text-align:inherit;transition:background-color .18s,box-shadow .18s,transform .18s}
+#exp svg,#expDialog svg{flex:none;display:block}
+#exp .exnav{height:76px;flex:none;color:white;background:var(--navy);display:flex;align-items:center;gap:clamp(16px,3.8vw,68px);padding:0 clamp(18px,2.35vw,52px);position:relative;z-index:3;box-shadow:0 3px 12px #04213a36}
+.brand{display:flex;align-items:center;gap:11px;font:800 clamp(21px,2.05vw,35px)/1 var(--display);letter-spacing:-.6px;min-width:0}
+.brand span{max-width:26vw;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;padding:3px 0}
+.brand em{font-style:normal;color:var(--gold)}
+.bandera{filter:drop-shadow(0 3px 2px #001f3c66)}
+.exnav nav,.account{display:flex;align-items:center;gap:clamp(15px,2vw,40px)}
+.exnav nav{height:100%}
+#exp .exnav button{font-weight:800;white-space:nowrap;min-height:43px}
+#exp .exnav nav button{height:100%;position:relative;color:#dee9f7}
+#exp .exnav nav .active,.exnav button:hover,.exnav nav button:hover svg{color:#ffd151}
+.exnav nav .active:after{content:"";height:4px;border-radius:4px 4px 0 0;background:var(--gold);position:absolute;inset:auto 0 0}
+.account{margin-left:auto;gap:clamp(12px,1.6vw,27px)}
+.account .score{color:#ffda60;font-variant-numeric:tabular-nums}
+.score svg{color:#ffcc3d;filter:drop-shadow(0 2px 1px #c36712)}
+#exp .teachers{background:#284965;color:white;border-radius:12px;padding:0 15px;font-size:15px}
+#exp .teachers:hover{background:#376181}
+.profile b{display:grid;place-items:center;border-radius:50%;height:36px;aspect-ratio:1;background:#ceebff;color:#15395a}
+.profile span{max-width:10vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.exbody{display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,1fr) clamp(345px,28.5vw,458px)}
+.world{position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:0;background:#45a8b5}
+#pan{position:absolute;inset:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}
+#pan::-webkit-scrollbar{display:none}
+.terrainArt{position:relative;width:calc(var(--zoom)*100%);height:calc(var(--zoom)*100%);background:var(--land) center/100% 100% no-repeat;isolation:isolate}
+.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.trail path{vector-effect:non-scaling-stroke;stroke:#fff4b8;stroke-width:5;stroke-linecap:round;stroke-dasharray:8 12;fill:none}
+.trail .out{stroke:#553711a6;stroke-width:9}
+#exp .node{position:absolute;transform:translate(-50%,-50%);height:clamp(52px,4.35vw,76px);aspect-ratio:1;z-index:1;border-radius:50%;overflow:visible;font:800 26px/1 var(--display);color:white;filter:drop-shadow(0 3px 3px #0f294b70)}
+.coin{display:grid;place-items:center;border-radius:50%;background:linear-gradient(#497394,#213e60);width:100%;height:100%;box-shadow:inset 0 0 0 4px #fff9e9,inset 0 -8px 0 #122b47,0 3px 1px #172e43;position:relative;transition:transform .2s}
+.node:not(.locked) .coin{background:linear-gradient(#39baed,#126fb8)}
+.coin b{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;position:absolute;right:-6px;top:-3px;color:#fff;background:#102e4c;border:2px solid #fff}
+#exp .node.chosen{z-index:2}
+#exp .node.chosen .coin{background:linear-gradient(#ffe66d,#ffb31a);color:#562e0a;box-shadow:inset 0 0 0 4px #fffceb,inset 0 -9px 0 #e4850b,0 3px 1px #864418,0 0 0 9px #ffdb507a;transform:scale(1.16);font-size:1.1em}
+#exp .node.won .coin{background:#0b8757;color:white;box-shadow:inset 0 0 0 4px white,inset 0 -9px 0 #116343,0 3px 1px #00432e}
+.node.chosen:before{content:"";position:absolute;top:-33px;left:calc(50% - 13px);width:26px;height:17px;background:#ffcf34;clip-path:polygon(0 0,100% 0,50% 100%);animation:seek 1.6s ease-in-out infinite}
+@keyframes seek{50%{transform:translateY(6px)}}
+.node:hover:not(.chosen) .coin{transform:scale(1.1)}
+.place{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#102e4cfa;color:white;font:800 clamp(13px,1.04vw,17px)/1.15 Nunito,sans-serif;padding:6px 13px;border-radius:9px;white-space:nowrap;max-width:17vw;overflow:hidden;text-overflow:ellipsis}
+.chosen .place{top:calc(100% + 12px);background:#ffcf39;color:#392507}
+.maphead{position:absolute;top:clamp(16px,2.2vw,36px);left:clamp(16px,2.2vw,36px);background:#102e4cf5;box-shadow:0 6px 20px #04213a38;color:white;padding:14px 20px 17px;border-radius:16px;max-width:38%;z-index:2}
+#exp h1,#exp h2,#exp h3,#expDialog h2,#expDialog h3,#menuBox h2{font:800 24px/1.08 var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+#exp .maphead h1{font-size:clamp(19px,1.7vw,30px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.maphead>div{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#e2eefa;gap:16px}
+#exp .grade{min-height:34px;gap:5px;color:#ffda60}
+#exp .grade:hover{color:white}
+.bar{margin-top:3px;height:8px;background:#466581;overflow:hidden;border-radius:9px}
+.bar i{height:100%;border-radius:inherit;display:block;background:#ffcc38}
+.zoom{position:absolute;right:23px;top:24px;display:grid;background:#fffef7;border-radius:14px;box-shadow:0 3px 12px #12294144}
+#exp .zoom button{width:46px;height:44px;border-radius:12px}
+#exp .zoom button+button{border-top:1px solid #e2e6e9}
+#exp .zoom button:hover{background:#eaf4fc}
+.guide{position:absolute;left:1.65%;bottom:0;pointer-events:none;display:flex;align-items:center;gap:9px}
+#exp .condor,.intro .condor{display:block;width:clamp(115px,11vw,202px);aspect-ratio:1;background:var(--bird) center bottom/contain no-repeat;filter:drop-shadow(0 4px 7px #10374755);pointer-events:auto}
+.guide>div{position:relative;margin-bottom:12px;max-width:235px;border-radius:16px;background:#fffef7;box-shadow:0 5px 16px #0a20384d;padding:13px 28px 14px 17px;font-size:15px;line-height:1.32;pointer-events:auto}
+.guide strong{font:800 19px/1.2 var(--display)}
+.guide>div:before{content:"";background:inherit;position:absolute;width:19px;height:21px;left:-14px;top:47%;clip-path:polygon(0 45%,100% 0,100% 100%)}
+#exp .guide>div button{position:absolute;right:1px;top:1px;width:32px;height:32px;color:#5d7083}
+#exp .guide>div button svg{width:16px}
+#mission{display:flex;flex-direction:column;position:relative;min-width:0;min-height:0;background:#fffdf7;box-shadow:-6px 0 22px #12294125;--pad:clamp(20px,1.9vw,34px);overflow:hidden}
+.mcontent{padding:var(--pad) var(--pad) 8px;overflow:auto;scrollbar-width:thin;scrollbar-color:#b6c9d8 transparent;flex:1}
+.poster{position:relative}
+.art{border-radius:16px;aspect-ratio:2.29;background:var(--sheet) var(--sx) var(--sy)/202% 305%;width:100%}
+.art.generalArt{background:var(--land) center/cover}
+.poster>span,.turn{display:flex;align-items:center;gap:6px;position:absolute}
+.poster>span{top:12px;left:12px;background:var(--navy);border-radius:8px;color:#fff;font-size:13.5px;padding:6px 10px;font-weight:800}
+.poster>span svg{color:#ffd053}
+.turn{bottom:10px;right:10px}
+#exp .turn button{width:34px;aspect-ratio:1;background:#fffef6;border-radius:50%;box-shadow:0 2px 7px #04213a4d}
+#exp .turn button:hover{background:#ffcf39}
+#exp .mdesc h2{font-size:clamp(28px,2.28vw,38px);line-height:1.02;margin:21px 0 8px;letter-spacing:-.024em}
+.mdesc p{margin:0;color:#496075;font-size:clamp(15px,1.17vw,18px);line-height:1.42}
+.mtools,.exline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mtools{border-top:1px solid #dfe4e9;margin-top:19px;padding-top:9px}
+#exp .mtools h3{font-size:21px;display:flex;align-items:center;gap:9px}
+.mtools h3 span{font:800 14px Nunito;color:#54677e}
+#exp .exlink,#expDialog .exlink,#menuBox .exlink,.exlink{font-weight:800;color:#165da6;min-height:44px;font-size:15px;gap:6px}
+.exlink:hover{text-decoration:underline}
+.steps{display:grid;gap:4px;margin-top:6px}
+#exp .station{width:100%;justify-content:flex-start;gap:11px;font-weight:800;font-size:15px;line-height:1.2;min-height:clamp(48px,6.3vh,65px);border-radius:13px;padding:7px 11px;text-align:left}
+.station span:nth-child(2){flex:1;overflow-wrap:anywhere}
+.station.off{color:#56697c}
+.station.off>svg{color:#778699}
+#exp .station.now{background:#e6f3ff;color:#135497;box-shadow:inset 0 0 0 1.6px #77b5e8}
+#exp .station:hover{background:#edf2f5}
+.station.earned>svg{color:#087448}
+.kind{display:grid;place-items:center;flex:none;width:35px;height:35px;border-radius:11px;background:#e3ecfc;color:#2459a9}
+.kind.lectura,.kind.museo{background:#eee6fb;color:#6939b2}
+.kind.cestas,.kind.parejas,.kind.puente{background:#d7f3e8;color:#08785d}
+.kind.carrera,.kind.vf{background:#ffead7;color:#bd4f0a}
+.kind.cierre{background:#ffefbc;color:#895908}
+#exp .clue{margin-left:11px}
+.mfoot{padding:14px var(--pad) max(var(--pad),env(safe-area-inset-bottom));box-shadow:0 -4px 16px #1739620b;z-index:1}
+#exp .exgo,#expDialog .exgo{display:flex;align-items:center;gap:10px;justify-content:center;background:linear-gradient(#ffda49,#ffc032);color:#1b2f45;text-decoration:none;min-height:58px;font:800 22px/1.1 var(--display);box-shadow:inset 0 -4px 0 #e5a024,0 4px 11px #8b621220;padding:10px 15px 12px;border-radius:15px;width:100%;text-align:center}
+#exp .exgo:hover,#expDialog .exgo:hover{filter:brightness(1.055);transform:translateY(-2px)}
+#exp .exgo:active,#expDialog .exgo:active{transform:translateY(1px)}
+.exwarn{display:flex;gap:8px;align-items:center;background:#fff1c4;padding:10px;border-radius:10px;font-size:14px}
+#expDialog{position:fixed;width:min(94%,545px);padding:24px;border:none;max-height:92dvh;border-radius:20px;background:#fffef9;box-shadow:0 16px 54px #05213d40;overflow:auto;scrollbar-width:thin}
+#expDialog::backdrop,#menuBottom,#mini,#estudio,#lect,#enc{background:#09273dc4}
+#expDialog h2,#menuBox h2{font-size:29px}
+#expDialog h3{font-size:21px;margin-top:19px;margin-bottom:10px}
+#expDialog .exclose,#menuBox .exclose{width:40px;flex:none;height:40px;border-radius:50%;background:#e7eff5}
+#expDialog p,#menuBox p{color:#476078}
+#expDialog .exlink,#menuBox .exlink{margin-right:16px}
+#expDialog .exline .exgo{max-width:36%;margin:0;min-height:44px}
+#expDialog .exline{margin-bottom:12px}
+#expDialog .exline:last-child{margin-top:14px}
+#expDialog li{margin:9px 0}
+#expDialog .answer,#expDialog .seal{gap:12px;width:100%;background:white;border-radius:12px;box-shadow:inset 0 0 0 1.5px #ccdae6;padding:11px;text-align:left;justify-content:flex-start;font-size:16px;line-height:1.28;margin:3px 0;min-height:49px}
+#expDialog .answer b{color:#165894;background:#e5f2ff;border-radius:50%;display:grid;place-items:center;flex:none;width:32px;height:32px}
+#expDialog .answer:enabled:hover{background:#edf6ff}
+#expDialog .answer.right,#expDialog .seal.gain,#expDialog .success{background:#d7f6e4!important;color:#0d5f46!important;box-shadow:inset 0 0 0 1px #80d3b2}
+#expDialog .wrong{background:#fde8e2;color:#8a3426}
+#expDialog .success,#ehelp,.awardhero{border-radius:13px;margin:10px 0;padding:14px}
+#ehelp{background:#fff2c8}
+.evidence{background:#eef4f8;border-radius:14px;overflow:hidden}
+.evidence .art{border-radius:0;aspect-ratio:2.32}
+.evidence div+div{padding:14px}
+.evidence blockquote{font-size:17px;margin:0 0 5px}
+#expDialog small{color:#4b6177}
+.elabel{display:block;margin:16px 0 6px;font-weight:800}
+#expDialog textarea,#expDialog select{font:inherit;font-size:16px;width:100%;padding:12px;border:1.5px solid #9abbcb;resize:vertical;color:inherit;background:white;border-radius:10px}
+.awardhero,.intro{display:flex;align-items:center;gap:15px}.awardhero{background:#fff0bf}.awardhero svg{color:#946107}
+.intro .condor{width:120px;flex:none}
+#menuBottom{inset:0;padding:12px;width:auto;align-items:center;justify-content:center}
+#menuBox{width:min(520px,100%);padding:22px;max-height:94dvh;overflow:auto;animation:none}
+#menuBox #chars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;min-width:0}
+#menuBox #chars .charbtn{min-width:0;padding:6px;white-space:normal;border:1px solid #bdcddb;box-shadow:none;animation:none;font-size:14px}
+.card,#rankBox{border:none;border-radius:19px;box-shadow:0 9px 32px #061f4533}
+#menuBox input,.eopt,.opt,.pbtn,.xbtn,.linkbtn,#expDialog select,.sheet .chip{border-width:1.5px;border-color:#b9cbdc;box-shadow:none}
+#enc .sheet,#lect .sheet,#mini .sheet,#estudio .sheet{padding:clamp(15px,3vw,29px)}
+.big{border:0;box-shadow:inset 0 -3px #142b4d24;border-radius:13px;min-height:50px}
+.big[style*="background:#fff"],.big[style*="background: #fff"]{box-shadow:inset 0 0 0 1.5px #c2d2de}
+#toast{pointer-events:none;box-shadow:0 4px 16px #0f293651;border:0;top:10%;font:800 16px Nunito}
+#rMenu .exlink{font:800 16px Nunito;background:none;border:0}
+#rTop button[data-action]{display:flex;align-items:center;gap:4px;min-height:44px}
+#encBarO,#miniBarO{border:0;height:8px}
+@media(min-width:1650px){.exbody{grid-template-columns:minmax(0,1fr) 445px}#exp .station{font-size:17px}}
+@media(max-height:800px) and (min-width:901px){#exp .exnav{height:64px}#mission{--pad:18px}.mcontent{padding-bottom:4px}.poster .art{max-height:132px}#exp .mdesc h2{font-size:27px;margin-top:14px}.mdesc p{font-size:15px;line-height:1.25}.mtools{margin-top:12px;padding-top:4px}.steps{gap:1px;margin:0}#exp .station{min-height:44px;padding:5px 9px;font-size:14px}.mfoot{padding-top:9px}#exp .exgo{min-height:52px}.kind{width:32px;height:32px}}
+@media(max-width:1180px){#exp .exnav{gap:24px}.profile span{display:none}.maphead{max-width:46%}.guide>div{font-size:14px;max-width:188px}.account{gap:13px}#exp .teachers{padding:0 10px}.brand{gap:6px}.bandera{width:43px}.place{font-size:13px;padding:6px 9px}}
+@media(max-width:1040px){.teachers span,.profile>svg{display:none}#exp .exnav{gap:18px;font-size:15px}.exnav nav{gap:14px}.maphead{padding:12px 15px;max-width:57%}.maphead>div{font-size:13px;gap:9px}.world .node{font-size:20px}.maphead{top:12px;left:12px}}
+@media(max-width:900px),(max-aspect-ratio:1/1){
+ #exp .exnav{height:60px;padding:0 16px}.brand{font-size:22px}.brand span{max-width:33vw}
+ .exbody{display:flex;flex-direction:column;overflow:auto;scrollbar-width:thin;position:relative}
+ .world{flex:none;height:clamp(315px,48dvh,610px);max-height:85vw}
+ #mission{overflow:visible;display:block;--pad:19px;flex:1}
+ .mcontent{overflow:visible;padding-bottom:6px;position:relative}
+ .poster{position:absolute;right:var(--pad);top:var(--pad);width:29%;height:94px}
+ .poster .art{height:100%;border-radius:13px;background-size:cover;display:none}
+ .poster>span{left:auto;right:0;top:0;white-space:nowrap;position:absolute;background:#e8f1fa;color:#154976;padding:5px 8px;font-size:13px}
+ .poster>span svg{color:#154976}
+ .turn{top:36px;bottom:auto;right:0}
+ #exp .turn button{background:#eaf2f8;box-shadow:none}
+ .mdesc{padding-right:122px;min-height:78px}
+ #exp .mdesc h2{margin:0 0 7px;font-size:26px}
+ .mdesc p{font-size:15px;line-height:1.32}
+ .mtools{margin-top:14px;padding-top:5px}
+ .mfoot{position:sticky;bottom:0;background:#fffdf7;box-shadow:0 -4px 10px #132f4b19;padding:10px var(--pad) max(12px,env(safe-area-inset-bottom))}
+ #exp .mfoot .exgo{min-height:51px;font-size:20px}
+ .guide>div{display:none}
+ #exp .condor{width:92px}
+ #exp .node{height:44px;font-size:21px}
+ .coin b{width:19px;height:19px}
+ .coin b svg{width:12px}
+ .maphead{padding:9px 13px;top:11px;left:12px}
+ #exp .maphead h1{font-size:17px}
+ .maphead>div{font-size:12px}.bar{height:5px}
+ .node.chosen:before{display:none}
+ .zoom{top:12px;right:12px}#exp .zoom button{height:38px;width:38px}
+ .place{font-size:12px}
+ .steps{grid-template-columns:1fr 1fr}
+ #exp .station{font-size:14px}
+}
+@media(max-width:790px){
+ #exp .exnav{height:auto;flex-wrap:wrap;gap:0 8px;padding:7px 14px 0}
+ .brand{font-size:21px}.brand span{max-width:46vw}.bandera{width:37px;height:36px}
+ #exp .exnav nav{order:3;width:100%;height:44px;justify-content:space-around;gap:3px}
+ #exp .exnav nav button{gap:6px;font-size:14px}
+ #exp .exnav nav svg{width:18px}
+ .account{gap:10px}.profile b{height:31px}
+ #exp .teachers{background:none;padding:0}
+ #exp .score{font-size:13px;gap:4px}.score svg{width:17px}
+ .account{font-size:14px}.steps{grid-template-columns:1fr}
+ .maphead{max-width:71%}
+ #exp .grade{min-height:25px}
+ #exp .maphead h1{font-size:16px}
+ .maphead>div{gap:12px}
+ .maphead .bar{margin-top:1px}
+ #exp .node{height:40px;font-size:18px}
+ .coin{box-shadow:inset 0 0 0 3px white,inset 0 -5px 0 #122b47,0 2px 1px #172e43}
+ .place{font-size:11px;top:calc(100% + 4px);padding:4px 7px;max-width:25vw}
+ .chosen .place{top:calc(100% + 7px)}
+ .world{height:clamp(285px,43dvh,470px);max-height:96vw}
+ .terrainArt{background-position:center}
+ .world.many .place{display:none}
+ .trail path{stroke-width:3;stroke-dasharray:5 7}.trail .out{stroke-width:6}
+ .guide{left:3px}#exp .condor{width:61px}
+ .maphead{border-radius:12px;padding:7px 10px}
+ #mission{--pad:16px}
+ #exp .mdesc h2{font-size:24px}
+ .mdesc{padding-right:108px}
+ .mdesc p{font-size:14px}
+ #expDialog{padding:17px}
+ #expDialog h2{font-size:24px}
+ .evidence div+div{padding:11px}.evidence blockquote{font-size:16px}
+ #exp .station{min-height:48px}
+}
+@media(max-width:365px){.brand{font-size:18px}.brand span{max-width:42vw}#exp .exnav{padding:5px 9px 0}.account{gap:7px}#exp .maphead h1{font-size:15px}.maphead>div{gap:7px;font-size:11px}#exp .node{height:36px}.maphead{top:8px;left:8px}#exp .condor{width:53px}.place{font-size:10.5px}#menuBox{padding:14px}}
+@media(max-height:510px) and (orientation:landscape){#exp .exnav{height:51px;flex-wrap:nowrap;padding:0 12px}#exp .exnav nav{order:0;width:auto;gap:10px}.brand span{max-width:23vw}.exbody{display:grid;grid-template-columns:60% 40%;overflow:hidden}.world{height:100%;max-height:none}#mission{display:flex;overflow:hidden}.mcontent{overflow:auto}.mdesc{padding-right:0}.poster{position:relative;height:40px;width:100%;top:0;right:0}.poster>span{left:0;right:auto}.turn{top:0}.zoom{right:8px}.guide{display:none}.maphead h1{display:none!important}.maphead{padding:5px 10px}#exp .node{height:36px}#exp .exnav button{font-size:13px}#exp .exnav nav svg{display:none}.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#exp .exnav .profile>svg{display:none}
+@media(max-width:790px){#exp .exnav{display:grid;grid-template-columns:1fr auto;grid-template-rows:44px 43px;gap:0 4px}#exp .exnav nav{grid-column:1/-1}#exp .exnav .brand{min-width:0;gap:4px}#exp .exnav .brand span{max-width:none;font-size:clamp(16px,5.1vw,22px)}#exp .exnav .brand .bandera{width:31px}#exp .profile{min-width:35px}#exp .maphead{pointer-events:none}#exp .grade{pointer-events:auto}}
+@media(min-width:1041px){#exp .exnav .profile>svg{display:block}}
+@media(max-width:790px){
+ .mdesc{padding-right:121px}
+ #exp .mdesc h2{font-size:23px;text-wrap:balance}
+ .poster>span{font-size:12px}
+ .world.many .node{height:36px}
+ #exp .node{min-width:40px;min-height:40px}
+ #exp .zoom button{width:36px;height:36px}
+ .zoom{right:6px;top:7px}
+ .maphead{max-width:73%}
+}
+@media(max-width:365px){
+ #exp .mdesc h2{font-size:21px}
+ .mdesc{padding-right:105px}
+ .poster>span{font-size:11px;padding:5px}
+ #exp .zoom button{height:34px;width:34px}
+}
+#exp .exnav .teachers:focus-visible,#exp .exnav button:focus-visible,.world button:focus-visible{outline-color:white}
+@media(min-width:791px) and (max-width:900px){#exp .maphead{max-width:39%}}
+@media(max-height:530px) and (min-width:901px){#exp .condor{width:85px}.guide>div{display:none}.maphead{top:10px;left:12px;padding:8px 11px}.maphead h1{display:none!important}}

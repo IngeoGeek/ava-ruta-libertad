@@ -1,0 +1,200 @@
+[
+  {
+    "lugar": "Santafé",
+    "nombre": "El misterio del florero",
+    "reto": "¿Cómo pudo una discusión por un florero cambiar el rumbo de la historia?",
+    "sello": "Florero de Santafé",
+    "fuente": "Acta de la Junta de Santafé, 20 de julio de 1810. Fragmento de la Ruta.",
+    "texto": "«…se deposite en toda la Junta el Gobierno supremo de este Reino interinamente…»",
+    "pista": "Interinamente significa por un tiempo. La Junta aún reconocía a Fernando VII como rey.",
+    "preguntas": [
+      [
+        "¿A quién se le encargó el gobierno según el acta?",
+        "A la Junta",
+        "Al comerciante del florero",
+        "A un solo alcalde",
+        "El documento encarga el gobierno a la Junta. Un grupo de personas asumiría esa función."
+      ],
+      [
+        "Escoge el titular que respalda el acta.",
+        "Santafé forma una junta para gobernar por un tiempo",
+        "Santafé rompe para siempre con la Corona",
+        "El rey llega a la plaza de Santafé",
+        "La palabra «interinamente» señala una decisión provisional. El 20 de julio fue parte de un proceso más largo."
+      ],
+      [
+        "¿Qué límite tiene esta fuente para estudiar lo que pasó en la plaza?",
+        "Registra una decisión, pero no representa todas las voces de la plaza",
+        "Prueba que todos querían mantener al rey",
+        "Explica qué pensaba cada comerciante",
+        "El acta muestra la decisión de la Junta. Para reconstruir otras voces habría que contrastar cartas o testimonios de la época."
+      ]
+    ],
+    "escena": 0
+  },
+  {
+    "lugar": "Cartagena",
+    "nombre": "Una decisión en Cartagena",
+    "reto": "Compara dos actas y descubre qué cambió entre 1810 y 1811.",
+    "sello": "Llave de Cartagena",
+    "fuente": "Acta de independencia de Cartagena, 11 de noviembre de 1811. Fragmento de la Ruta.",
+    "texto": "«…la provincia de Cartagena de Indias es desde hoy, de hecho y por derecho, Estado libre, soberano e independiente…»",
+    "pista": "Recuerda la palabra «interinamente» en el acta de Santafé. ¿Encuentras una condición parecida aquí?",
+    "preguntas": [
+      [
+        "¿Qué provincia se declaró independiente en este documento?",
+        "Cartagena de Indias",
+        "Santa Marta",
+        "Santafé",
+        "La propia declaración nombra a Cartagena de Indias."
+      ],
+      [
+        "¿Qué diferencia encuentras con la Junta de Santafé de 1810?",
+        "Cartagena declara su independencia de forma expresa",
+        "Ambas ciudades declaran que esperarán al rey",
+        "Cartagena solo cambia su alcalde",
+        "Santafé creó una junta provisional en 1810. Cartagena declaró su independencia absoluta en 1811."
+      ],
+      [
+        "¿Qué puedes afirmar sin ir más allá de estos dos documentos?",
+        "Las provincias tomaron decisiones distintas en momentos distintos",
+        "Todas las provincias rompieron a la vez con España",
+        "Las dos actas expresaban el mismo proyecto político",
+        "Los documentos permiten comparar decisiones locales. Para hablar de todas las provincias necesitarías otras fuentes."
+      ]
+    ],
+    "escena": 1
+  },
+  {
+    "lugar": "Boyacá",
+    "nombre": "El camino a Boyacá",
+    "reto": "Sigue las huellas de la campaña de 1819 desde los Llanos hasta Boyacá.",
+    "sello": "Puente de Boyacá",
+    "fuente": "Síntesis de la línea de tiempo del módulo 3.",
+    "texto": "Tras cruzar el páramo de Pisba, el ejército libertador pasó por el Pantano de Vargas el 25 de julio y llegó al Puente de Boyacá el 7 de agosto de 1819.",
+    "pista": "Ordena los meses y busca dónde cambia el relieve.",
+    "preguntas": [
+      [
+        "¿Qué lugar aparece al final del relato?",
+        "El Puente de Boyacá",
+        "El páramo de Pisba",
+        "El Pantano de Vargas",
+        "El hecho del 7 de agosto ocurrió después del del 25 de julio."
+      ],
+      [
+        "¿Qué recorrido respeta todas las pistas?",
+        "Pisba, Pantano de Vargas y Boyacá",
+        "Boyacá, Pisba y Pantano de Vargas",
+        "Pantano de Vargas, Boyacá y Pisba",
+        "Primero fue el cruce del páramo. Luego llegó el 25 de julio y finalmente el 7 de agosto."
+      ],
+      [
+        "¿Qué fuente te ayudaría a investigar las dificultades del cruce de Pisba?",
+        "Un diario de viaje de alguien que cruzó el páramo en 1819",
+        "Una lista de alcaldes actuales de Boyacá",
+        "El acta de Cartagena de 1811",
+        "Un testigo puede describir las condiciones del camino. Contrasta su relato con otras voces y con la geografía."
+      ]
+    ],
+    "escena": 2
+  },
+  {
+    "lugar": "Otras voces",
+    "nombre": "Voces del Caribe",
+    "reto": "Investiga por qué dos comunidades del Caribe eligieron caminos distintos.",
+    "sello": "Voces del Caribe",
+    "fuente": "Síntesis de las lecturas sobre Getsemaní y Mamatoco, módulo 4.",
+    "texto": "Artesanos de Getsemaní impulsaron la independencia de Cartagena. En Santa Marta, un grupo indígena de Mamatoco apoyó al rey para defender su autonomía.",
+    "pista": "Autonomía es poder tomar decisiones propias. Piensa qué buscaba cada grupo.",
+    "preguntas": [
+      [
+        "¿Quiénes impulsaron la independencia de Cartagena?",
+        "Artesanos de Getsemaní",
+        "La Junta de Santafé",
+        "El grupo de Mamatoco mencionado",
+        "La lectura reconoce a los artesanos como protagonistas de los hechos en Cartagena."
+      ],
+      [
+        "¿Por qué sería un error decir que todos en el Caribe pensaban igual?",
+        "Los grupos defendían intereses diferentes",
+        "Nadie participó en las decisiones",
+        "Todos vivían en la misma ciudad",
+        "El lugar y los intereses de cada comunidad influyeron en su posición política."
+      ],
+      [
+        "¿Qué conclusión evita generalizar sobre los pueblos indígenas?",
+        "Hay que estudiar a cada comunidad en su contexto",
+        "Todos los pueblos indígenas apoyaron al rey",
+        "Todos los habitantes de Mamatoco pensaban igual",
+        "Una decisión de un grupo en un momento concreto no representa a toda una población."
+      ]
+    ],
+    "escena": 3
+  },
+  {
+    "lugar": "La República",
+    "nombre": "¿Libertad para todos?",
+    "reto": "Descubre qué cambió después de Boyacá y qué tardó décadas en cambiar.",
+    "sello": "Pluma de la República",
+    "fuente": "Síntesis de las lecturas del módulo 5 sobre la República y la libertad.",
+    "texto": "En 1819 nació la República de Colombia. La ley que abolió la esclavitud se aprobó en 1851 y entró en vigor el 1 de enero de 1852.",
+    "pista": "Una ley puede empezar a aplicarse después de su aprobación. Compara 1819, 1851 y 1852.",
+    "preguntas": [
+      [
+        "¿Cuándo empezó a regir la abolición?",
+        "En 1852",
+        "En 1819",
+        "En 1810",
+        "La ley se aprobó en 1851 y empezó a regir al año siguiente."
+      ],
+      [
+        "¿Qué muestran estas fechas?",
+        "El cambio político llegó antes que la abolición",
+        "La esclavitud terminó en Boyacá",
+        "La abolición fue anterior a la República",
+        "La independencia política y la libertad de las personas esclavizadas tuvieron tiempos distintos."
+      ],
+      [
+        "¿Qué evidencia falta para conocer la vida de una familia después de 1852?",
+        "Testimonios y registros sobre su trabajo y su vida diaria",
+        "Solo la fecha de la ley",
+        "La lista de presidentes de 1819",
+        "La ley permite estudiar un cambio jurídico. Los testimonios ayudan a investigar sus efectos en la vida cotidiana."
+      ]
+    ],
+    "escena": 4
+  },
+  {
+    "lugar": "Meta",
+    "nombre": "El legado de la libertad",
+    "reto": "Abre el cofre y explica con tus propias pistas qué significó la independencia.",
+    "sello": "Cofre de la memoria",
+    "fuente": "Síntesis de los cinco módulos anteriores.",
+    "texto": "1810 · Junta de Santafé. 1811 · Independencia de Cartagena. 1819 · Boyacá. 1852 · Entra en vigor la abolición de la esclavitud.",
+    "pista": "Piensa en dos fechas que te ayuden a explicar un cambio y algo que siguió igual.",
+    "preguntas": [
+      [
+        "¿Qué ocurrió antes de Boyacá?",
+        "La declaración de Cartagena",
+        "La entrada en vigor de la abolición",
+        "La aprobación de la ley de 1851",
+        "Cartagena se declaró independiente en 1811, ocho años antes de Boyacá."
+      ],
+      [
+        "¿Qué título le darías a esta secuencia?",
+        "Una independencia con varios momentos y protagonistas",
+        "Todo cambió en un solo día",
+        "Una historia que empezó en 1852",
+        "Las fechas muestran que gobernarse y alcanzar la libertad fueron procesos distintos."
+      ],
+      [
+        "¿Qué argumento está respaldado por dos hechos de la ruta?",
+        "Boyacá cambió el poder político y la esclavitud continuó hasta 1852",
+        "En 1810 se garantizó la libertad para toda la población",
+        "Todas las provincias siguieron el ejemplo de Santafé el mismo día",
+        "Comparar el cambio político con la abolición muestra por qué hay que preguntar quién ganó libertades y cuándo."
+      ]
+    ],
+    "escena": 5
+  }
+]

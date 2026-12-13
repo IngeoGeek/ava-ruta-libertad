@@ -1,0 +1,47 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><h1>Comprobaciones de la nueva edición</h1><ol id="checks"></ol>
+<iframe id="editor" width="1200" height="800" src="../salida/docente.html"></iframe><iframe id="play" width="390" height="750"></iframe>
+<script>
+const log=(s,r)=>{checks.insertAdjacentHTML('beforeend','<li>'+(r?'OK ':'ERROR ')+s+'</li>');if(!r)throw Error(s)}
+const wait=async test=>{let n=0;while(!test()){if(n++>100)throw Error('No se completó '+test);await new Promise(r=>setTimeout(r,80))}}
+async function check(){
+ await wait(()=>editor.contentWindow.__creador);
+ const teacher=editor.contentWindow.__creador, base=teacher.P,copy=()=>JSON.parse(JSON.stringify(base));
+ log('Creador sin errores de contenido',!teacher.validar().err.length);
+ log('Vista previa integrada con mapa',!!(await (async()=>{await wait(()=>editor.contentWindow.document.querySelector('iframe')?.contentDocument?.querySelector('.node'));return true})()));
+ const load=async (cfg)=>{
+  cfg.registro={url:'',clave:''};cfg.id='control-'+Date.now();cfg.solo2D=true;
+  const h=teacher.armarAVA(cfg);play.srcdoc=h;
+  await wait(()=>play.contentWindow.rutaBase?.cfg?.id?.startsWith(cfg.id)&&play.contentDocument.querySelector('.node'));return play.contentWindow;
+ };
+ for(const g of [6,7,8]){
+  let a=copy();a.perfilRuta=g;a.desbloqueo='libre';a.curso=g+'.º';a.titulo='Caso '+g;
+  const w=await load(a),d=w.document,$=s=>d.querySelector(s),click=s=>$(s).click();
+  log('Estaciones y grado '+g,w.rutaBase.estaciones.length===29&&w.rutaBase.cfg.perfilRuta===g&&w.rutaBase.estaciones[3].tiempo===({6:30,7:20,8:15})[g]);
+  for(let i=0;i<6;i++){
+   click('[data-action="mod:'+i+'"]');click('[data-action="challenge"]');
+   if(!d.querySelector('dialog h3').textContent.includes(base.modulos[i].desafio.preguntas[g-6][0]))throw Error('Pregunta del grado '+g);
+   click('[data-action="pick:2"]');if($('#ehelp').hidden)throw Error('Pista oculta');
+   click('[data-action="pick:1"]');if(!$('#ehelp').textContent.includes('sello'))throw Error('Falta el sello');
+   click('[data-action="close"]');
+  }
+  log('Seis retos de '+g+' con pista y sello, sin alterar XP',Object.keys(w.rutaBase.progreso.hallazgos).length===6&&w.rutaBase.progreso.xp===0);
+  if(g!==7)continue;
+  click('[data-action="mod:0"]');click('[data-action="station:2"]');await wait(()=>!$('#mini').hidden);
+  log('Juego de cestas desde el mapa',!$('#mini').hidden);click('#miniClose');await wait(()=>!$('#exp').hidden);
+  click('[data-action="station:1"]');await wait(()=>!$('#lect').hidden);log('Lectura desde el mapa',!$('#lect').hidden);click('#lClose');await wait(()=>!$('#exp').hidden);
+  click('[data-action="study"]');await wait(()=>!$('#estudio').hidden);log('Material de estudio',!$('#estudio').hidden)
+ }
+ let a=copy();a.modalidad='investigacion';a.ingreso.codigos=['A01'];const w=await load(a),d=w.document,$=s=>d.querySelector(s),click=s=>$(s).click();
+ log('Investigación sin pistas ni estudio',!$('[data-action="challenge"]')&&!$('[data-action="study"]')&&!$('[data-action="guest"]'));
+ click('[data-action="go"]');$('#code').value='E91';$('#nick').value='Colibrí';click('#play');log('Código de curso inválido rechazado',!w.rutaBase.usuario);
+ $('#code').value='A01';click('#play');await wait(()=>!$('#enc').hidden);log('Código válido abre diagnóstico bloqueante',w.rutaBase.prueba()&&!w.rutaBase.disponible(1));
+ let b=copy(); b.titulo='Ecosistemas';b.modulos=b.modulos.slice(0,1);delete b.modulos[0].desafio;b.modulos[0].estaciones=[{id:'l1',tipo:'lectura',parrafos:['Observa tu jardín.'],titulo:'Seres vivos',preguntas:[]}];b.desbloqueo='secuencial';
+ const v=await load(b);const doc=v.document;log('Otro tema sin reto histórico',doc.querySelectorAll('.node').length===1&&!doc.querySelector('[data-action="challenge"]')&&doc.querySelector('.brand').textContent.includes('Ecosistemas'));
+ doc.querySelector('[data-action="go"]').click();await wait(()=>!doc.getElementById('lect').hidden);
+ log('La exportación editada abre su primera actividad',true);
+ for(const k of ['general','guia','apariencia','personajes','ruta','encuestas','pistas','empaquetar','inicio'])teacher.setTab(k);
+ log('Pestañas editables y vuelta al inicio',!!editor.contentDocument.querySelector('.unit'));
+ document.querySelector('h1').textContent='Pruebas terminadas'
+}
+check().catch(e=>{document.querySelector('h1').textContent='Revisar '+e.message;console.error(e)})
+</script></html>
