@@ -11,7 +11,7 @@ function salirMuseo() {
 $('mBack').onclick = () => { sfx.tap(); salirMuseo(); };
 
 // pasarela de la isla de salida a la primera plataforma
-if (ESTACIONES.length) { const w = mesh(new THREE.BoxGeometry(1.8, 0.5, 3), PLAT, sceneM, RPOS[0][0] / 2, -0.35, 4.7); w.rotation.y = Math.atan2(RPOS[0][0], -7); }
+if (ESTACIONES.length && !DIORAMA) { const w = mesh(new THREE.BoxGeometry(1.8, 0.5, 3), PLAT, sceneM, RPOS[0][0] / 2, -0.35, 4.7); w.rotation.y = Math.atan2(RPOS[0][0], -7); }
 
 // ================== bucle ==================
 let last = performance.now();
@@ -23,6 +23,7 @@ function loop(now) {
   else if (S.mode === 'ruta') { updateRuta(dt); renderer.render(sceneM, cam); }
   else if (S.mode === 'race') { updateRace(dt); renderer.render(sceneR, cam); }
   else if (S.mode === 'puente') { updateBridge(dt); renderer.render(sceneP, cam); }
+  else if (S.mode === 'mini' && ESC3D) { ESC3D.update(dt); if (ESC3D.render) ESC3D.render(); else renderer.render(ESC3D.scene, cam); }
   else if (S.mode === 'museo') { updateMuseo(dt); renderer.render(museoScene, cam); }
   else if (S.mode === 'camar') { updateCamAR(dt); if (camTex) { const v = $('arVideo'); if (v.videoWidth) coverFit(camTex, v.videoWidth, v.videoHeight); camScene.background = camTex; } else camScene.background = new THREE.Color(0x1B1530); renderer.render(camScene, cam); }
   else { renderer.render(sceneM, cam); }
@@ -37,5 +38,5 @@ function loop(now) {
   try { if (window.self !== window.top) $('dCsv').hidden = true; } catch (e) { $('dCsv').hidden = true; }
   if (!document.querySelector('.panel:not([hidden])')) showPanel(['menu']);
   renderer.setAnimationLoop(loop);
-  window.__AVA_LISTO = true;
+  window.__AVA_LISTO = true; setTimeout(precargarModelos, 9000);
 })();

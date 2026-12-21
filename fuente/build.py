@@ -18,9 +18,7 @@ def config_html(tpl, cfg):
     return tpl.replace('__AVA_CONFIG__', j, 1).replace('__AVA_TITULO__', html.escape(cfg.get('titulo') or 'AVA'), 1)
 
 # 1. motor
-PILOTO = os.environ.get('AVA_PILOTO', '')  # ruta opcional a ruta-libertad-piloto/piloto/src/main.js
-if PILOTO and os.path.exists(PILOTO):  # sin el piloto se usa motor/src/main.js tal como está (ya ensamblado)
-    run([sys.executable, os.path.join(ROOT, 'tools', 'ensamblar_motor.py')], ROOT)
+run([sys.executable, os.path.join(ROOT, 'tools', 'ensamblar_motor.py')], ROOT)  # une motor/partes en motor/src/main.js
 esb('motor/src/main.js', 'build/motor.js')
 sh = fonts(open(os.path.join(ROOT, 'motor', 'shell.html'), encoding='utf-8').read())
 js = safe_js(open(os.path.join(ROOT, 'build', 'motor.js'), encoding='utf-8').read())
@@ -43,11 +41,20 @@ def capsulas(cfg, incrustar):
             if v.startswith('capsula:'):
                 f = os.path.join(ROOT, 'plantillas', 'capsulas', v.split(':', 1)[1] + '.mp4')
                 e['video'] = ('data:video/mp4;base64,' + base64.b64encode(open(f, 'rb').read()).decode()) if incrustar and os.path.exists(f) else ''
+# modelos de los lugares (Blender): incrustados en la versión de un solo archivo; en la página web van en la carpeta modelos/
+MODS = os.path.join(ROOT, 'plantillas', 'modelos')
+mods_json = json.dumps({f[:-4]: b64(os.path.join(MODS, f)) for f in sorted(os.listdir(MODS)) if f.endswith('.glb')}) if os.path.isdir(MODS) else '{}'
+def con_modelos(h): return h.replace('<!--MODELOS-->', '<script id="ava-modelos" type="application/json">' + mods_json + '</script>', 1)
+plant_web = json.loads(json.dumps(plant_tesis))  # versión para la página: videos y modelos en archivos aparte
+for m_ in plant_web['modulos']:
+    for e_ in m_['estaciones']:
+        if str(e_.get('video', '')).startswith('capsula:'): e_['video'] = 'video/' + e_['video'].split(':', 1)[1] + '.mp4'
 capsulas(plant_tesis, True)
 # proyecto para abrir en el creador: con las cápsulas incrustadas y sin la clave de la hoja de la tesis
 plant_proy = json.loads(json.dumps(plant)); plant_proy['registro'] = {'url': '', 'clave': ''}; capsulas(plant_proy, True)
 open(os.path.join(DIST, 'ruta-libertad.proyecto-ava.json'), 'w', encoding='utf-8').write(json.dumps(plant_proy, ensure_ascii=False, indent=1))
-open(os.path.join(DIST, 'ruta-libertad.html'), 'w', encoding='utf-8').write(config_html(tpl, plant_tesis))
+open(os.path.join(DIST, 'ruta-libertad.html'), 'w', encoding='utf-8').write(config_html(con_modelos(tpl), plant_tesis))
+open(os.path.join(DIST, 'ruta-libertad-web.html'), 'w', encoding='utf-8').write(config_html(tpl, plant_web))
 gs_path = os.path.join(ROOT, 'nube', 'Codigo.gs')
 if os.path.exists(gs_path):
     g = open(gs_path, encoding='utf-8').read(); assert g.count("'__CLAVE__'") == 1

@@ -1,6 +1,6 @@
 # Ruta de la Libertad · AVA gamificado (MRDAE)
 
-Ambiente virtual de aprendizaje gamificado sobre la Independencia de Colombia para grado 8.º, y el creador con que cualquier docente puede hacer el suyo sin programar.
+Ambiente virtual de aprendizaje gamificado sobre la Independencia de Colombia para grado 7.º, y el creador con que cualquier docente puede hacer el suyo sin programar.
 
 | Carpeta | Qué es | Enlace (una vez activo Pages) |
 |---|---|---|
@@ -8,9 +8,24 @@ Ambiente virtual de aprendizaje gamificado sobre la Independencia de Colombia pa
 | `creador/` | Aplicativo maestro para docentes (crear, adaptar y empaquetar ambientes) | https://ingeogeek.github.io/ava-ruta-libertad/creador/ |
 | `descargas/` | Proyecto `.json` de la Ruta, versiones de un solo archivo y código de la hoja (Apps Script) | |
 
-## Contenido de la Ruta (versión 3)
+## Contenido de la Ruta (versión 5, grado séptimo, juego individual)
 
-Seis módulos y 29 estaciones: la crisis de 1808 y el 20 de julio; Patria Boba, Cartagena y Reconquista; la Campaña Libertadora de 1819; otras voces de la independencia (Santa Marta y los pueblos indígenas, Pedro Romero y los lanceros de Getsemaní, Policarpa Salavarrieta y Antonia Santos); después de Boyacá, qué cambió y qué siguió igual; y el cierre de la ruta.
+Una gran pregunta recorre el juego: **¿por qué en la independencia no todos querían lo mismo?** El estudiante la responde al final con las pruebas que reunió en su morral.
+
+| Módulo | Habilidad | Reto nuevo |
+|---|---|---|
+| 1. El rey está preso (Santafé) | Causas y consecuencias | Pista de las causas: el bloque que no encaja se desmorona |
+| 2. Una patria, muchos gobiernos (Cartagena) | Leer fuentes | El Archivo: quién lo escribió, qué dice y qué no dice |
+| 3. El camino a Boyacá (Llanos y páramo) | Ordenar en el tiempo | Puente del tiempo con pistas de relación y museo |
+| 4. Santa Marta entre dos orillas | Entender otras miradas | La balsa: solo navega si lleva las dos miradas |
+| 5. ¿Libres todos? | Cambio y continuidad | La misma plaza, antes y después |
+| 6. El cabildo de las voces | Responder con pruebas | Cabildo individual y vitrina final |
+
+Son 28 estaciones obligatorias y 11 de práctica libre. Cada módulo abre con un barco que trae una noticia a Santa Marta. La carrera ya no premia la rapidez: se corre, se lee sin reloj y después se salta.
+
+Los lugares en 3D (`ruta-libertad/modelos/`) se modelaron en Blender con las rutinas de `fuente/modelos/`. Son recreaciones propias; las fotografías consultadas sirvieron solo para las proporciones. No se tomó ningún dato de Google Earth, porque sus condiciones no permiten extraer su 3D ni calcarlo.
+
+La versión anterior quedó en la rama `version-4`. Lo que falta validar está en `docs/VALIDACION_DOCENTE.md`.
 
 Cada módulo termina con una estación de cierre: una cápsula de resumen en video (con la opción de verla como presentación narrada), tarjetas con las ideas clave, un repaso de las preguntas que el estudiante falló en ese módulo y una pregunta para pensar sin respuesta única, que llega al registro de la docente. Las preguntas se etiquetan con los conceptos del pensamiento histórico de Seixas y Morton (2013): cerca del 57 % pide interpretar fragmentos de fuentes, causas, cambios y perspectivas, y todas traen una explicación de la respuesta. Las preguntas están pendientes de validación por la licenciada del equipo.
 

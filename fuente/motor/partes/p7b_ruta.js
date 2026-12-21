@@ -19,7 +19,7 @@ function entrar(codigo, seud, pj) {
   PROG = Object.assign({ done: {}, xp: 0 }, DB.get(progKey(USER), {})); PROG.pj = pj;
   const ev = reg.login(codigo, seud, { personaje: pjById(pj).label }); reg.iniciarTiempo(); reg.visible(!document.hidden);
   guardarProg(); enviarProgreso('ingreso'); toast(ev.n_acceso > 1 ? `¡Hola otra vez, ${seud}! Ingreso n.° ${ev.n_acceso}` : `¡Bienvenido, ${seud}!`, '#1D4ED8', 1800);
-  if (player) player.parent && player.parent.remove(player); player = makeChar(pjById(pj).o, sceneM);
+  if (player) player.parent && player.parent.remove(player); player = makeChar(pjById(pj).o, sceneM); DIO.reg = -1;
   CUR = primeraDisponible(); const [x, z] = RPOS[CUR] || [0, 0]; player.position.set(x, 0, z); S.hop = null;
   irRuta(true); syncTodo();
 }
@@ -62,20 +62,21 @@ const abierta = (i) => { const b = estacionBloqueo(); if (b) return ESTACIONES[i
 function primeraDisponible() { const b = estacionBloqueo(); if (b) return ESTACIONES.indexOf(b); for (let i = 0; i < ESTACIONES.length; i++) if (!hecha(i) && abierta(i)) return i; return Math.max(0, ESTACIONES.length - 1); }
 function nivel(xp) { let k = 0; NIVELES.forEach((n, i) => { if (xp >= n.xp) k = i; }); return { i: k, n: NIVELES[k].n, sig: NIVELES[k + 1] || null, base: NIVELES[k].xp }; }
 function pintarXP() { const L = nivel(PROG.xp); $('xpLvl').textContent = L.n; $('xpTxt').textContent = L.sig ? `${PROG.xp} / ${L.sig.xp} XP` : `${PROG.xp} XP`; $('xpFill').style.width = (L.sig ? Math.round((PROG.xp - L.base) / (L.sig.xp - L.base) * 100) : 100) + '%'; }
-const TIPO_TXT = { encuesta: 'Encuesta', lectura: 'Lectura', carrera: 'Carrera por colores', puente: 'Puente del tiempo', museo: 'Museo', cestas: 'Cestas', parejas: 'Parejas', vf: 'Verdadero o falso', completar: 'Completar el texto', cierre: 'Cierre del módulo' };
+const TIPO_TXT = { encuesta: 'Encuesta', lectura: 'Lectura', carrera: 'Carrera por colores', puente: 'Puente del tiempo', museo: 'Museo', cestas: 'Cestas', parejas: 'Parejas', vf: 'Verdadero o falso', completar: 'Completar el texto', cierre: 'Cierre del módulo', noticia: 'Noticia', cadena: 'Pista de las causas', balsa: 'La balsa', lente: 'Antes y después', cabildo: 'Cabildo', vitrina: 'Mi vitrina' };
 function estrellasTxt(n) { return '★★★'.split('').map((s, k) => (k < n ? '★' : '☆')).join(''); }
+const CORTO = { encuesta: 'PRUEBA', lectura: 'LEER', carrera: 'CORRER', puente: 'PUENTE', museo: 'MUSEO', cestas: 'CESTAS', parejas: 'UNIR', vf: 'V O F', completar: 'FRASES', cierre: 'BITÁC.', noticia: 'BARCO', cadena: 'CAUSAS', balsa: 'BALSA', lente: 'LENTE', cabildo: 'CABILDO', vitrina: 'VITRINA' };
 function pintarRuta() {
-  if (!USER) return; $('rWho').textContent = `${pjById(USER.pj).label} · ${USER.seud}`; pintarXP(); syncChip();
+  if (!USER) return; $('rWho').textContent = USER.seud; $('rWho').title = pjById(USER.pj).label; pintarXP(); syncChip(); pintarMorralBtn();
   const dots = $('rDots'); dots.innerHTML = '';
   ESTACIONES.forEach((s, i) => { if (MODS.length > 1 && MODS[s._mod].ini === i) { const sp = document.createElement('span'); sp.className = 'msep'; sp.textContent = 'M' + MODS[s._mod].n; sp.title = MODS[s._mod].titulo; dots.appendChild(sp); }
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'listitem'); const d = PROG.done[s.id];
     b.className = 'sdot' + (d ? ' done' : '') + (!abierta(i) ? ' lock' : '') + (i === CUR ? ' cur' : '');
-    b.innerHTML = `<span>${i + 1}</span><small>${d ? estrellasTxt(d.estrellas) : (abierta(i) ? KIND[s.tipo].n.slice(0, 7) : 'BLOQ.')}</small>`; b.setAttribute('aria-label', `${i + 1}. ${s.titulo}`);
+    b.innerHTML = `<span>${i + 1}</span><small>${d ? estrellasTxt(d.estrellas) : (abierta(i) ? (CORTO[s.tipo] || KIND[s.tipo].n.slice(0, 7)) : 'BLOQ.')}</small>`; b.setAttribute('aria-label', `${i + 1}. ${s.titulo}`);
     b.onclick = () => elegir(i); dots.appendChild(b); });
   const cur = dots.querySelectorAll('.sdot')[CUR]; if (cur && cur.scrollIntoView) try { cur.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { }
   const s = ESTACIONES[CUR]; if (!s) { $('sTitle').textContent = 'Este ambiente todavía no tiene estaciones'; $('sGo').hidden = true; return; }
   const md = MODS[s._mod]; const conMod = MODS.length > 1 || (md && (md.titulo || md.material.length)); $('sModRow').hidden = !conMod;
-  if (conMod) { $('sMod').textContent = `Módulo ${md.n}${md.titulo ? ' · ' + md.titulo : ''}`; $('sStudy').hidden = !(md.material.length || md.objetivo) || bloqueoMedicion(); }
+  if (conMod) { const lb = $('sLibre'); lb.hidden = !md.libres.length || !PROG.done[(ESTACIONES[md.ini] || {}).id] || bloqueoMedicion(); $('sMod').textContent = `Módulo ${md.n}${md.titulo ? ' · ' + md.titulo : ''}`; $('sStudy').hidden = !(md.material.length || md.objetivo) || bloqueoMedicion(); }
   $('sKind').textContent = `${CUR + 1} · ${KIND[s.tipo].n}`; $('sKind').style.background = KIND[s.tipo].css; $('sKind').style.color = tintaSobre(KIND[s.tipo].css); $('sTitle').textContent = s.titulo || TIPO_TXT[s.tipo];
   const d = PROG.done[s.id]; const go = $('sGo'); go.hidden = false; go.disabled = false; go.classList.toggle('done', !!d);
   const bq = estacionBloqueo(); const bor = s.tipo === 'encuesta' ? borradorDe(PROG, s.encuesta) : null; const reab = s.tipo === 'encuesta' && PROG.reabrir && PROG.reabrir[s.encuesta];
@@ -84,24 +85,30 @@ function pintarRuta() {
   else if (d && reab) { $('sInfo').textContent = 'Tu docente autorizó un nuevo intento. El primero queda guardado tal como lo enviaste.'; go.textContent = 'Nuevo intento'; }
   else if (d) { $('sInfo').textContent = `Completada: ${estrellasTxt(d.estrellas)} · ${d.puntos} puntos${s.insignia ? ' · Insignia: ' + s.insignia : ''}`; go.textContent = s.tipo === 'encuesta' ? 'Ya respondida' : 'Repetir'; go.disabled = s.tipo === 'encuesta'; }
   else { $('sInfo').textContent = INFO[s.tipo](s) + (s.insignia ? ` · Gana la insignia «${s.insignia}».` : ''); go.textContent = 'Empezar'; }
-  plats.forEach((p, i) => { const e = hecha(i) ? 'done' : (abierta(i) ? 'open' : 'lock'); if (p.estado !== e) { p.estado = e; const tx = platTex(i, e); if (tx) { if (p.top.map) p.top.map.dispose(); p.top.map = tx; p.top.needsUpdate = true; } p.side.color.set(e === 'lock' ? 0x9CA3AF : KIND[ESTACIONES[i].tipo].c); p.flag.visible = e === 'done'; } });
+  plats.forEach((p, i) => { const e = hecha(i) ? 'done' : (abierta(i) ? 'open' : 'lock'); if (p.estado !== e) { p.estado = e; if (DIORAMA) { pintarPlatDio(p, i, e); return; } const tx = platTex(i, e); if (tx) { if (p.top.map) p.top.map.dispose(); p.top.map = tx; p.top.needsUpdate = true; } p.side.color.set(e === 'lock' ? 0x9CA3AF : KIND[ESTACIONES[i].tipo].c); p.flag.visible = e === 'done'; } });
 }
 const INFO = {
   encuesta: (s) => { const e = (CFG.encuestas || {})[s.encuesta] || {}; return `${(e.items || []).length} preguntas, una por pantalla. Responde con sinceridad.`; },
   lectura: (s) => `${(s.parrafos || []).length} partes cortas para leer o escuchar${s.pregunta ? ', y una pregunta al final' : ''}.`,
-  carrera: (s) => `${Math.min(10, (s.preguntas || []).length)} rondas. Corre a la baldosa del color correcto antes de ${s.tiempo || 15} s.`,
+  carrera: (s) => `${Math.min(10, (s.preguntas || []).length)} rondas. Corre, esquiva, lee con calma y salta a la baldosa correcta.`,
   puente: (s) => `Ordena ${Math.min(6, (s.hechos || []).length)} hechos del más antiguo al más reciente y cruza.`,
   museo: () => 'Recorre las salas y lee cada historia hasta el final. Puedes ver los modelos en realidad aumentada.',
   cestas: (s) => `Clasifica ${Math.min(24, (s.items || []).length)} tarjetas en ${(s.cestas || []).length} cestas. Cuantas más seguidas aciertes, más puntos.`,
   parejas: (s) => (s.modo === 'memoria' ? `Juego de memoria: encuentra ${Math.min(8, (s.pares || []).length)} parejas volteando cartas.` : `Une ${Math.min(8, (s.pares || []).length)} parejas de conceptos.`),
   vf: (s) => `${Math.min(15, (s.afirmaciones || []).length)} afirmaciones. Decide si son verdaderas o falsas antes de ${s.tiempo || 15} s.`,
   completar: (s) => `Completa ${partesTexto(String(s.texto || '')).filter((p) => p.h).length} espacios con el banco de palabras.`,
+  noticia: () => 'Llega un barco al puerto con una noticia. Escúchala y descubre tu misión.',
+  cadena: (s) => `Arma la pista con ${(s.eslabones || []).length} causas y consecuencias. Si un bloque no encaja, se desmorona.`,
+  balsa: (s) => `Carga ${(s.cajas || []).length} razones y cruza el río. La balsa solo navega si llevas las dos miradas.`,
+  lente: (s) => `Compara la misma plaza en dos épocas: ${(s.elementos || []).length} pistas para descubrir qué cambió y para quién.`,
+  cabildo: (s) => `${(s.rondas || []).length} personas te hablan. Respóndeles con las pruebas de tu morral.`,
+  vitrina: () => 'Escoge tres pruebas de tu morral y responde la gran pregunta con tus palabras.',
   cierre: (s) => [s.video || (s.diapositivas || []).length ? 'Mira la cápsula de resumen' : '', (s.ideas || []).length ? 'voltea las ideas clave' : '', 'repasa tus errores', s.pensar ? 'responde una pregunta para pensar' : ''].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase()) + '.',
 };
 $('sStudy').onclick = () => { const s = ESTACIONES[CUR]; if (s) { sfx.tap(); abrirEstudio(s._mod, 'ruta'); } };
 function elegir(i) { if (i === CUR) return; sfx.tap(); const from = RPOS[CUR], to = RPOS[i]; CUR = i; if (player && from && to) S.hop = { from, to, t0: S.t, dur: Math.min(1.4, 0.45 + Math.hypot(to[0] - from[0], to[1] - from[1]) * 0.02) }; pintarRuta(); }
 function irRuta(instant) { S.mode = 'ruta'; ACTIVE = null; showPanel(['ruta']); pintarRuta(); if (instant) { const [p, l] = camRuta(); camP.set(...p); camL.set(...l); } }
-function camRuta() { const [x, z] = RPOS[CUR] || [0, 0]; return camFor([x, 0, z], 15, 10, 0.5); }
+function camRuta() { const [x, z] = RPOS[CUR] || [0, 0]; if (DIORAMA) { const v = cam.aspect < 1; cam.fov = v ? 56 : 46; cam.updateProjectionMatrix(); const xn = RPOS[CUR + 1] ? RPOS[CUR + 1][0] : x; return v ? [[x * 0.8, 7.4, z + 17], [lerp(x, xn, 0.45), 3.1, z - 8]] : [[x * 0.7, 6.2, z + 15], [lerp(x, xn, 0.4), 3.0, z - 8]]; } return camFor([x, 0, z], 15, 10, 0.5); }
 $('sGo').onclick = () => { const s = ESTACIONES[CUR]; if (!s || !abierta(CUR)) return; abrirEstacion(s); };
 
 // tocar una plataforma en 3D también la elige
@@ -132,6 +139,7 @@ function abrirEstacion(s) {
   if (s.tipo === 'carrera') { if (!(s.preguntas || []).length) return falta('Esta carrera todavía no tiene preguntas'); if (USE2D) startCarrera2D(s); else startRace(s); return; }
   if (s.tipo === 'puente') { if ((s.hechos || []).length < 2) return falta('Este puente necesita al menos 2 hechos'); if (USE2D) startPuente2D(s); else startBridge(s); return; }
   if (s.tipo === 'cierre') { startCierre(s); return; }
+  const reto = { noticia: startNoticia, cadena: startCadena, balsa: startBalsa, lente: startLente, cabildo: startCabildo, vitrina: startVitrina }[s.tipo]; if (reto) { reto(s); return; }
   if (s.tipo === 'museo' && USE2D) { startMuseo2D(s); return; }
   if (s.tipo === 'museo') { openMuseo(); return; }
 }
@@ -174,12 +182,14 @@ function terminarEstacion(s, r) {
   PROG.xp += gan; PROG.done[s.id] = { puntos: Math.max(prev ? prev.puntos : 0, r.puntos), estrellas: Math.max(prev ? prev.estrellas : 0, r.estrellas), veces: (prev ? prev.veces : 0) + 1, fecha: new Date().toISOString() };
   const seg = r.segundos != null ? r.segundos : Math.round((Date.now() - (S.stT0 || Date.now())) / 1000);
   reg.add('estacion_fin', { estacion: s.id, detalle: `${s.tipo}: ${s.titulo || ''}`, puntos: r.puntos, valor: r.estrellas, segundos: seg });
+  const gano = prev ? [] : PRUEBAS.filter((p) => p.est === s.id); if (gano.length) { PROG.xp += PTS.prueba * gano.length; gano.forEach((p) => reg.add('prueba', { estacion: s.id, item: p.id, detalle: p.t, puntos: PTS.prueba })); }
   if (!prev && s.insignia) reg.add('insignia', { estacion: s.id, detalle: s.insignia });
   tiempoReg(s.id); guardarProg(); ACTIVE = null;
   $('dTitle').textContent = r.msg || (r.estrellas === 3 ? '¡Excelente!' : r.estrellas === 2 ? '¡Muy bien!' : '¡Lo lograste!');
   $('dStars').innerHTML = [0, 1, 2].map((k) => (k < r.estrellas ? '<b>★</b>' : '★')).join('');
   $('dPts').textContent = r.puntos; $('dXp').textContent = PROG.xp;
   const bd = $('dBadge'); bd.hidden = !(!prev && s.insignia); if (!bd.hidden) { bd.innerHTML = MEDAL; bd.append(document.createTextNode('Nueva insignia: ' + s.insignia)); }
+  const pb = $('dPrueba'); pb.hidden = !gano.length; if (gano.length) { pb.innerHTML = ''; pb.append(icoPrueba(gano[0]), el('div', '', '')); pb.lastChild.append(el('b', '', gano.length > 1 ? `¡${gano.length} pruebas para tu morral!` : '¡Prueba para tu morral!'), el('div', 'mex', gano.map((p) => p.t).join(' · '))); }
   const L = nivel(PROG.xp); $('dLvl').textContent = L.i > lvlAntes ? `¡Subiste de nivel! Ahora eres ${L.n}.` : (prev && !gan ? 'Tu mejor puntaje se conserva.' : (L.sig ? `Te faltan ${L.sig.xp - PROG.xp} XP para ser ${L.sig.n}.` : ''));
   const mdo = MODS[s._mod]; $('dRev').hidden = !(r.estrellas < 3 && mdo && (mdo.material.length || mdo.objetivo)); $('dRev').onclick = () => abrirEstudio(s._mod, 'repaso');
   CUR = primeraDisponible(); showPanel(['stDone']); S.mode = 'ruta'; S.pendHop = true;
@@ -204,7 +214,8 @@ $('closeRank').onclick = () => { if (USER) irRuta(); else showPanel('menu'); };
 function renderRank(el) {
   const us = Object.values(DB.get('usuarios', {})).sort((a, b) => b.xp - a.xp); el.innerHTML = '';
   if (!us.length) { const d = document.createElement('div'); d.className = 'hint'; d.textContent = 'Todavía nadie ha entrado en este celular.'; el.appendChild(d); return; }
-  us.slice(0, 15).forEach((r, i) => { const row = document.createElement('div'); row.className = 'rrow'; if (USER && r.seud === USER.seud && r.codigo === USER.codigo) row.classList.add('me');
+  const yo = (r) => USER && r.seud === USER.seud && r.codigo === USER.codigo; const lista = us.map((r, i) => [r, i]).filter(([r, i]) => i < 5 || yo(r));
+  lista.forEach(([r, i]) => { const row = document.createElement('div'); row.className = 'rrow'; if (yo(r)) row.classList.add('me');
     const a = document.createElement('span'); a.className = 'rp'; a.textContent = i + 1; const b = document.createElement('span'); b.className = 'rn'; b.textContent = `${r.seud} · ${nivel(r.xp).n} · ${r.est}/${ESTACIONES.length}`; const c = document.createElement('span'); c.className = 'rs'; c.textContent = r.xp; row.append(a, b, c); el.appendChild(row); });
 }
 $('mCert').onclick = () => {

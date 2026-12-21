@@ -3,7 +3,7 @@ const MINI = { st: null, t0: 0, puntos: 0, aciertos: 0, total: 0, racha: 0, mejo
 const ICO_CESTA = '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M5 13h22l-3 13H8z" fill="#fff" stroke="#111536" stroke-width="2" stroke-linejoin="round"/><path d="M10 13l5-8M22 13l-5-8" stroke="#111536" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M9 18h14M10 22h12" stroke="#111536" stroke-width="1.6"/></svg>';
 function miniAbrir(st, total) {
   miniStop(); Object.assign(MINI, { st, t0: Date.now(), puntos: 0, aciertos: 0, total: total || 0, racha: 0, mejor: 0, key: null, busy: false });
-  S.mode = 'mini'; showPanel(['mini']); const k = KIND[st.tipo]; $('miniKind').textContent = k.n; $('miniKind').style.background = k.css; $('miniKind').style.color = tintaSobre(k.css);
+  ESC3D = null; $('mini').classList.remove('bajo'); { const lu = $('lenteUI'); if (lu) lu.remove(); } S.mode = 'mini'; showPanel(['mini']); const k = KIND[st.tipo]; $('miniKind').textContent = k.n; $('miniKind').style.background = k.css; $('miniKind').style.color = tintaSobre(k.css);
   $('miniTitle').textContent = st.titulo || TIPO_TXT[st.tipo]; $('miniPts').textContent = '0'; $('miniRacha').hidden = true; $('miniBody').innerHTML = ''; $('miniProg').textContent = ''; $('miniTime').hidden = true; miniBar(0);
   $('miniInst').textContent = st.instruccion || INSTR[st.tipo] || ''; $('miniInst').hidden = !$('miniInst').textContent;
 }
@@ -166,22 +166,22 @@ function startCarrera2D(st) {
     function resp(i) {
       if (MINI.busy) return; MINI.busy = true; const r = quedan(); miniStop(); const okI = opts.indexOf(q.ok); const ok = i === okI; let g = 0;
       bs.forEach((b, j) => { b.disabled = true; b.classList.toggle('good', j === okI); b.classList.toggle('dim', j !== okI && j !== i); }); if (i >= 0 && !ok) bs[i].classList.add('badopt');
-      if (ok) { const bonus = Math.round(r * PTS.rapidez); g = PTS.acierto + bonus; MINI.aciertos++; miniSum(g); sfx.ok(); } else miniMal();
+      if (ok) { const bonus = Math.round(r * PTS.rapidez); MINI.racha++; g = PTS.acierto + bonus + (MINI.racha % 3 === 0 ? PTS.rachaCarrera : 0); MINI.aciertos++; miniSum(g); sfx.ok(); } else miniMal();
       reg.add('carrera', { estacion: st.id, item: 'r' + (k + 1), pregunta: q.q, respuesta: i >= 0 ? opts[i] : '(sin respuesta)', correcta: q.ok, acierto: ok ? 1 : 0, segundos: +((Date.now() - t0) / 1000).toFixed(1), puntos: g, detalle: (q.tag || '') + ' · 2D' });
       res.append(fb(ok, ok ? `¡Correcto! +${g}` : (i < 0 ? '¡Se acabó el tiempo!' : 'Esa no era.'), q.ex || ''));
-      if (!ok && F.length) { const b = btn('Ir al Calabozo ›'); b.onclick = () => calabozo(); res.append(b); setTimeout(() => b.focus && b.focus(), 30); }
+      if (!ok && F.length) { const b = btn('Ir al Archivo ›'); b.onclick = () => calabozo(); res.append(b); setTimeout(() => b.focus && b.focus(), 30); }
       else { const b = btn(k < Q.length - 1 ? 'Siguiente ronda ›' : 'Ver resultado ›'); b.onclick = () => { k++; draw(); }; res.append(b); setTimeout(() => b.focus && b.focus(), 30); }
     }
     MINI.key = (e) => { const n = parseInt(e.key, 10); if (!MINI.busy && n >= 1 && n <= opts.length) bs[n - 1].click(); else if (e.key === 'Enter') { const b = res.querySelector('button'); if (b) b.click(); } };
   }
   function calabozo() {
-    const f = F[cal++ % F.length]; body.innerHTML = ''; MINI.busy = false; $('miniProg').textContent = 'El Calabozo';
-    const box = el('div', 'mcal'); box.append(el('div', 'baloo', '¡Caíste al agua! Responde para volver.'), el('div', 'hint', 'FUENTE PRIMARIA'), el('div', 'baloo', f.src || 'Fuente'));
+    const f = F[cal++ % F.length]; body.innerHTML = ''; MINI.busy = false; $('miniProg').textContent = 'El Archivo';
+    const box = el('div', 'mcal'); box.append(el('div', 'baloo', '¡Caíste al agua! Mira una fuente para volver.'), el('div', 'hint', 'FUENTE PRIMARIA'), el('div', 'baloo', f.src || 'Fuente')); if (f.autor) box.append(el('div', 'hint', f.autor));
     const fr = String(f.fragmento || '').trim(); box.append(el('div', 'ph' + (fr ? ' real' : ''), fr ? '«' + fr + '»' : '[Fragmento transcrito del documento: lo agrega la docente]'));
     body.append(box, el('div', 'encq', f.q)); const lo = el('div', 'lopts'); const res = el('div'); body.append(lo, res);
     shuffle([f.ok, ...(f.bad || []).filter(Boolean)]).forEach((o) => { const b = el('button', 'eopt', o); b.type = 'button'; b.onclick = () => { if (MINI.busy) return; MINI.busy = true; const ok = o === f.ok; lo.querySelectorAll('button').forEach((x) => { x.disabled = true; if (x.textContent === f.ok) x.classList.add('on'); }); if (ok) { miniSum(PTS.calabozo); sfx.ok(); } else sfx.bad();
       reg.add('calabozo', { estacion: st.id, pregunta: f.q, respuesta: o, correcta: f.ok, acierto: ok ? 1 : 0, puntos: ok ? PTS.calabozo : 0, detalle: f.src || '' });
-      res.append(fb(ok, ok ? `¡Correcto! +${PTS.calabozo}` : `La respuesta era: ${f.ok}.`, '')); const nx = btn(k < Q.length - 1 ? 'Volver a la carrera ›' : 'Ver resultado ›'); nx.onclick = () => { k++; draw(); }; res.append(nx); }; lo.append(b); });
+      res.append(fb(ok, ok ? `¡Correcto! +${PTS.calabozo}` : `La respuesta era: ${f.ok}.`, f.limite ? 'Ojo con lo que NO dice: ' + f.limite : '')); const nx = btn(k < Q.length - 1 ? 'Volver a la carrera ›' : 'Ver resultado ›'); nx.onclick = () => { k++; draw(); }; res.append(nx); }; lo.append(b); });
     MINI.key = (e) => { if (e.key === 'Enter') { const b = res.querySelector('button'); if (b) b.click(); } };
   }
   draw();
@@ -200,8 +200,8 @@ function startPuente2D(st) {
   }
   go.onclick = () => {
     res.innerHTML = ''; for (let k = 0; k < n; k++) { if (slots[k] === k) { fijo[k] = true; continue; }
-      fails++; sfx.bad(); const pi = slots[k]; reg.add('puente', { estacion: st.id, item: 'lugar ' + (k + 1), pregunta: `Lugar ${k + 1}`, respuesta: H[pi].n, correcta: H[k].n, acierto: 0, detalle: '2D' });
-      slots[k] = -1; tray.push(pi); draw(); res.append(fb(false, `¡La tabla ${k + 1} se rompió y caíste al río! Esa tabla volvió a la bandeja.`, '')); return; }
+      fails++; sfx.bad(); const pi = slots[k]; const pst = H[pi].pista; reg.add('puente', { estacion: st.id, item: 'lugar ' + (k + 1), pregunta: `Lugar ${k + 1}`, respuesta: H[pi].n, correcta: H[k].n, acierto: 0, detalle: '2D' });
+      slots[k] = -1; tray.push(pi); draw(); res.append(fb(false, `¡La tabla ${k + 1} se rompió y caíste al río! Esa tabla volvió a la bandeja.`, pst ? 'Pista: ' + pst : '')); return; }
     MINI.busy = true; const g = Math.max(PTS.minimoPuente, PTS.puente - PTS.caida * fails); MINI.aciertos = 1; miniSum(g); sfx.ok(); draw();
     reg.add('puente', { estacion: st.id, pregunta: 'Cruce completo', acierto: 1, puntos: g, valor: fails, detalle: `${fails} caídas · 2D` });
     const f = btn('Ver resultado ›'); f.onclick = () => { miniStop(); terminarEstacion(st, { puntos: MINI.puntos, estrellas: fails === 0 ? 3 : fails === 1 ? 2 : 1, segundos: seg(), msg: fails ? `Cruzaste con ${fails} ${fails === 1 ? 'caída' : 'caídas'}` : '¡Cruce perfecto!' }); };

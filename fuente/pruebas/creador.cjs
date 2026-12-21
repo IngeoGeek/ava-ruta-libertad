@@ -14,7 +14,7 @@ setTimeout(async()=>{
  const tabs=[...d.querySelectorAll('#tabs button')].map(b=>b.textContent);console.log('pestañas:',tabs.join(' | '));
  ok(tabs[0]==='Guía'&&tabs.includes('Módulos y estaciones'),'pestañas Guía y Módulos');
  for(const t of ['guia','general','apariencia','personajes','ruta','encuestas','nube','empaquetar']){C.setTab(t);ok(d.getElementById('panel').textContent.length>200,`pestaña ${t} (${d.getElementById('panel').textContent.length} car.)`);}
- ok(C.P.modulos.length===6&&C.todas().length===29,`plantilla: ${C.P.modulos.length} módulos, ${C.todas().length} estaciones`);
+ ok(C.P.modulos.length===6&&C.todas().length===39,`plantilla: ${C.P.modulos.length} módulos, ${C.todas().length} estaciones`);
  let v=C.validar();ok(!v.err.length,'plantilla sin errores '+JSON.stringify(v.err));console.log('  avisos:',v.av);
  console.log('  XP máx aprox',C.xpMax());
  // editar cada estación de la plantilla (abre su editor)

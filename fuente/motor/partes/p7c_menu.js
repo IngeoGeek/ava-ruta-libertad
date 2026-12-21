@@ -1,14 +1,17 @@
 // ================== entrada animada: carrusel de personajes, confeti y cámara que deja ver a todos ==================
 const menuScene = new THREE.Scene(); lights(menuScene, SKY, 14);
 const MENU = { chars: [], cur: 0, f: 0, t0: -1, cheer: -9, spin: -9, wave: 0, landed: false, frame: null, frameT: -9, tap: null };
+const MENU_VIEJO = [];
 { // podio, aro y banderines
   mesh(new THREE.CylinderGeometry(3, 3.2, 0.6, 40), PLAT, menuScene, 0, -0.3, 0);
   const aro = mesh(new THREE.TorusGeometry(3.05, 0.09, 8, 48), 0x111536, menuScene, 0, 0.01, 0); aro.rotation.x = Math.PI / 2;
-  mesh(new THREE.CylinderGeometry(9, 10, 0.5, 40), 0x7DD87D, menuScene, 0, -0.85, -3);
+  MENU_VIEJO.push(mesh(new THREE.CylinderGeometry(9, 10, 0.5, 40), 0x7DD87D, menuScene, 0, -0.85, -3));
   const cols = [0xE11D48, 0xFFC83D, 0x2F6BFF, 0x22A35A, 0xFF5FA2, 0xF97316];
   for (let k = 0; k < 15; k++) { const u = k / 14, x = -8 + 16 * u, y = 5.6 - 1.1 * Math.sin(Math.PI * u); const b = mesh(new THREE.ConeGeometry(0.34, 0.75, 3), cols[k % cols.length], menuScene, x, y - 0.38, -4); b.rotation.z = Math.PI; b.rotation.y = Math.PI / 6; }
 }
 const nubes = []; for (let k = 0; k < 5; k++) { const g = new THREE.Group(); for (const [x, y, r] of [[0, 0, 1.1], [1.1, -0.2, 0.85], [-1.1, -0.25, 0.8], [0.45, 0.45, 0.8]]) mesh(new THREE.SphereGeometry(r, 14, 10), 0xffffff, g, x, y, 0); g.position.set(-16 + k * 8, 7 + (k % 2) * 1.6, -14 - (k % 3) * 3); g.userData.v = 0.35 + (k % 3) * 0.15; menuScene.add(g); nubes.push(g); }
+if (DIORAMA && !NO3D) { const L = LUGARES.puerto; menuScene.background = cieloDe(L); menuScene.fog = new THREE.Fog(new THREE.Color(L.niebla), 50, 170); MENU_VIEJO.forEach((m) => { m.visible = false; }); const mar = new THREE.Mesh(new THREE.PlaneGeometry(400, 260).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: L.mar })); mar.position.set(0, -1.6, -100); menuScene.add(mar);
+  const pl = new THREE.Mesh(new THREE.CylinderGeometry(9.5, 11.5, 1.2, 26), new THREE.MeshLambertMaterial({ color: 0xe6d3a0, flatShading: true })); pl.position.set(0, -1.2, -1.5); pl.receiveShadow = true; menuScene.add(pl); const pm = []; const rp = azar(3); [[-6.4, -3.6], [6.6, -3.2], [-7.6, -1.2], [8, -0.6], [-5, -6]].forEach(([x, z]) => pm.push([x, -0.7, z, 1.1 + rp() * 0.4, rp() * 6, 1])); sembrar(menuScene, 'palma', pm); setTimeout(() => { if (!LIGERO) ponerModelo('santamarta', menuScene, 74, Object.assign([3, -1.58, -52], { mar: 1 }), 0); }, 300); }
 const mConf = []; { const cols = [0xE11D48, 0xFFC83D, 0x2F6BFF, 0x22A35A, 0xFF5FA2, 0xffffff];
   for (let i = 0; i < 90; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.14), new THREE.MeshBasicMaterial({ color: cols[i % 6], side: THREE.DoubleSide })); m.visible = false; menuScene.add(m); mConf.push({ m, p: new THREE.Vector3(), v: new THREE.Vector3(), sp: 2 + Math.random() * 6, life: 0 }); } }
 function burst(n = 60, y = 2.6) { let k = 0; for (const c of mConf) { if (c.life > 0) continue; c.life = 1.6 + Math.random() * 0.8; c.p.set((Math.random() - 0.5) * 0.8, y, (Math.random() - 0.5) * 0.8); const a = Math.random() * Math.PI * 2, s = 2 + Math.random() * 4; c.v.set(Math.cos(a) * s, 5 + Math.random() * 5, Math.sin(a) * s * 0.5); if (++k >= n) break; } }

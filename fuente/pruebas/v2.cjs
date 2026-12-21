@@ -12,7 +12,7 @@ const vis = (id) => { const e = $(id); return e && !e.hidden; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const click = (e) => { if (!e) throw new Error('no hay elemento'); e.dispatchEvent(new w.MouseEvent('click', { bubbles: true })); };
 const log = (...a) => console.log(...a);
-const CFG = JSON.parse($('ava-config').textContent); const EST = CFG.modulos.flatMap((m) => m.estaciones);
+const CFG = JSON.parse($('ava-config').textContent); const EST = CFG.modulos.flatMap((m) => m.estaciones.filter((e) => !e.libre)); const CFGT = CFG;
 const bTxt = (root, re) => [...root.querySelectorAll('button')].find((b) => !b.hidden && !b.disabled && re.test(b.textContent));
 const avanzar = async (re = /Siguiente|Ver resultado|Volver a la carrera|Seguir/) => { const b = bTxt($('miniBody'), re); if (b) { click(b); await sleep(30); return true; } return false; };
 const res = {};
@@ -40,7 +40,7 @@ async function jugar(st) {
       const holes = [...d.querySelectorAll('.mhole')]; for (let i = 0; i < holes.length; i++) if (!holes[i].classList.contains('good')) { click(holes[i]); click(chips().find((c) => c.textContent === words[i])); }
       click(bTxt($('miniBody'), /^Revisar$/)); await sleep(30); res.completar2 = $('miniBody').querySelector('.mfb').textContent; await avanzar(); return; }
   if (t === 'carrera') { let n = 0; for (let k = 0; k < 40 && vis('mini'); k++) { const q = $('miniBody').querySelector('.encq'); if (!q) break; const Q = st.preguntas.find((x) => x.q === q.textContent); const F = (st.fuentes || []).find((x) => x.q === q.textContent);
-      if (Q) { const ops = [...$('miniBody').querySelectorAll('.opt')]; const o = n === 1 ? ops.find((x) => !x.textContent.includes(Q.ok)) : ops.find((x) => x.textContent.includes(Q.ok)); n++; click(o); await sleep(20); if (bTxt($('miniBody'), /Calabozo/)) { res.calab = true; click(bTxt($('miniBody'), /Calabozo/)); await sleep(20); continue; } await avanzar(); }
+      if (Q) { const ops = [...$('miniBody').querySelectorAll('.opt')]; const o = n === 1 ? ops.find((x) => !x.textContent.includes(Q.ok)) : ops.find((x) => x.textContent.includes(Q.ok)); n++; click(o); await sleep(20); if (bTxt($('miniBody'), /Archivo/)) { res.calab = true; click(bTxt($('miniBody'), /Archivo/)); await sleep(20); continue; } await avanzar(); }
       else if (F) { click(bTxt($('miniBody'), new RegExp('^' + F.ok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'))); await sleep(20); res.calabTxt = $('miniBody').querySelector('.mfb').textContent; await avanzar(); } else break; } return; }
   if (t === 'puente') { const tray = () => [...d.querySelectorAll('.mtray .mchip')]; const H = st.hechos.map((h) => h.n); const orden = H.slice(); [orden[3], orden[4]] = [orden[4], orden[3]];
       for (const h of orden) click(tray().find((c) => c.textContent === h)); click(bTxt($('miniBody'), /Cruzar/)); await sleep(20); res.puente1 = $('miniBody').querySelector('.mfb').textContent;
@@ -53,6 +53,15 @@ async function jugar(st) {
       const op = [...mb.querySelectorAll('.opt')].filter((o) => !o.disabled); if (op.length) { if (!res.repasoQ) res.repasoQ = mb.querySelector('.encq').textContent.slice(0, 70); click(op[0]); await sleep(20); }
       const ta = mb.querySelector('textarea.eta'); if (ta && !ta.value) { ta.value = 'Creo que los criollos querían más poder sin romper del todo con el rey.'; ta.dispatchEvent(new w.Event('input', { bubbles: true })); }
       const b = bTxt(mb, /Ya la vi|Seguir|Siguiente|Guardar y seguir|Terminar módulo/); if (!b || b.disabled) break; click(b); await sleep(30); } return; }
+  // retos de la versión 5
+  const mb = () => $('miniBody'); const op = (sel, tx) => [...mb().querySelectorAll(sel)].find((x) => x.textContent === tx || x.querySelector('b') && x.querySelector('b').textContent === tx);
+  const escribe = () => { const ta = mb().querySelector('textarea.eta'); ta.value += ' cada grupo tenía sus propias razones y sus miedos.'; ta.dispatchEvent(new w.Event('input', { bubbles: true })); };
+  if (t === 'noticia') { for (let k = 0; k < 12 && vis('mini'); k++) { click(mb().querySelector('.encgo')); await sleep(10); } return; }
+  if (t === 'cadena') { for (let k = 0; k < st.eslabones.length; k++) { const x = st.eslabones[k]; if (k === 1) { click(op('.eopt', x.bad[0])); res.cadenaPista = mb().querySelector('.mfb').textContent; } click(op('.eopt', x.ok)); await sleep(10); if (k === 1) res.cadena60 = mb().querySelector('.mfb').textContent; click(mb().querySelector('.big')); await sleep(10); } click(mb().querySelector('.encgo')); return; }
+  if (t === 'balsa') { for (let k = 0; k < st.cajas.length; k++) { const q = mb().querySelector('.encq').textContent.slice(1, -1); const x = st.cajas.find((c) => c.t === q); click(mb().querySelectorAll('.tres button')[x.l]); await sleep(5); click(mb().querySelector('.big')); await sleep(5); } for (const x of st.pruebas) { click(op('.eopt', x.ok)); await sleep(5); click(mb().querySelector('.big')); await sleep(5); } for (let k = 0; k < st.frases.length; k++) { escribe(); click(mb().querySelector('.big')); await sleep(5); } return; }
+  if (t === 'lente') { for (const x of st.elementos) { click(mb().querySelectorAll('.tres button')[x.r]); await sleep(5); click(mb().querySelector('.big')); await sleep(5); if (x.para) { click(op('.eopt', x.para.ok)); await sleep(5); click(mb().querySelector('.big')); await sleep(5); } } return; }
+  if (t === 'cabildo') { const PR = CFGT.pruebas; for (const x of st.rondas) { click(op('.prow', PR.find((q) => q.id === x.ok).t)); await sleep(5); click(mb().querySelector('.big')); await sleep(5); } return; }
+  if (t === 'vitrina') { res.vitrinaPruebas = mb().querySelectorAll('.prow').length; [...mb().querySelectorAll('.prow')].slice(0, 3).forEach((b) => click(b)); click(mb().querySelector('.encgo')); await sleep(10); escribe(); click(mb().querySelector('.big')); return; }
   if (t === 'museo') { for (let k = 0; k < 40 && vis('mini'); k++) { const b = bTxt($('miniBody'), /Seguir leyendo|Siguiente sala|Terminar el museo/); if (!b) break; click(b); await sleep(10); } return; }
 }
 (async () => {

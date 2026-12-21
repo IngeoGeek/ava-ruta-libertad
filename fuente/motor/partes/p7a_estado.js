@@ -27,13 +27,16 @@ function camFor(target, back, height, lookOffY = 0) {
 }
 let camP = new THREE.Vector3(0, 6, 12), camL = new THREE.Vector3(0, 1, -8);
 function smoothCam(pos, look, dt, rate = 3) { const k = 1 - Math.exp(-rate * dt); camP.lerp(new THREE.Vector3(...pos), k); camL.lerp(new THREE.Vector3(...look), k); cam.position.copy(camP); cam.lookAt(camL); }
+// Centro del espacio que deja libre la tarjeta: abajo en vertical, a la derecha en horizontal
+let HUECO = { t: -9, v: [0, 0], alto: 1 };
+function huecoLibre(caja, panel) { if (S.t - HUECO.t < 0.15 && HUECO.p === panel) return HUECO.v; const w = window.innerWidth, h = window.innerHeight; const p = $(panel), b = $(caja); let v = [0, 0], alto = h; if (p && b && !p.hidden) { const r = b.getBoundingClientRect(); if (r.height) { if (w / h < 1) { const sup = 58, inf = Math.max(sup + 60, r.top); alto = inf - sup; v = [0, h / 2 - (sup + inf) / 2]; } else if (r.left > w * 0.3) v = [w / 2 - r.left / 2, 0]; else if (r.top > h * 0.4) { alto = r.top - 58; v = [0, h / 2 - (58 + r.top) / 2]; } } } HUECO = { t: S.t, v, alto, p: panel }; return v; }
 function viewShift() { const w = window.innerWidth, h = window.innerHeight; cam.clearViewOffset();
-  if (S.mode === 'race') { if (w / h < 1) cam.setViewOffset(w, h, 0, -h * 0.17, w, h); else cam.setViewOffset(w, h, -w * 0.18, 0, w, h); }
-  if (S.mode === 'puente') { if (w / h < 1) cam.setViewOffset(w, h, 0, h * 0.12, w, h); }
+  if (S.mode === 'race') { const libre = ['intro', 'run', 'respawn', 'fundido'].includes(S.phase); S.vk = lerp(S.vk || 0, libre ? 0 : 1, 0.12); if (w / h < 1) cam.setViewOffset(w, h, 0, -h * 0.2 * S.vk, w, h); else cam.setViewOffset(w, h, -w * 0.18 * S.vk, 0, w, h); }
+  if (S.mode === 'puente' || S.mode === 'mini') { const [ox, oy] = huecoLibre(S.mode === 'puente' ? 'bridgeBox' : 'miniSheet', S.mode === 'puente' ? 'bridgeUI' : 'mini'); S.ox = lerp(S.ox || 0, ox, 0.15); S.oy = lerp(S.oy || 0, oy, 0.15); cam.setViewOffset(w, h, S.ox, S.oy, w, h); }
   if (S.mode === 'ruta') { if (w / h < 1) cam.setViewOffset(w, h, 0, h * 0.16, w, h); else cam.setViewOffset(w, h, w * 0.18, 0, w, h); } }
 
 // ================== interfaz general ==================
-const PANELES = ['menu', 'ruta', 'rMenu', 'stDone', 'enc', 'lect', 'hud', 'qcard', 'calab', 'bridgeUI', 'rankPanel', 'cert', 'pinBox', 'docente', 'museo', 'arOverlay', 'mini', 'estudio', 'progreso'];
+const PANELES = ['menu', 'ruta', 'rMenu', 'stDone', 'enc', 'lect', 'hud', 'qcard', 'calab', 'bridgeUI', 'rankPanel', 'cert', 'pinBox', 'docente', 'museo', 'arOverlay', 'mini', 'estudio', 'progreso', 'morral', 'libre', 'runUI'];
 function showPanel(id) { const ids = Array.isArray(id) ? id : [id]; for (const p of PANELES) { const e = $(p); if (e) e.hidden = !ids.includes(p); } $('menuBottom').hidden = !ids.includes('menu') || ids.includes('rankPanel') || ids.includes('pinBox') || ids.includes('docente'); const pt = $('pjTag'); if (pt) pt.hidden = NO3D || $('menuBottom').hidden; if (!$('menuBottom').hidden && typeof MENU !== 'undefined') MENU.frameT = -9; }
 function toast(txt, color = '#111536', ms = 1600) { const t = $('toast'); t.textContent = txt; t.style.background = color; t.hidden = false; t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), ms); }
 function setScore() { $('pts').textContent = S.score; }
@@ -53,7 +56,7 @@ function descargar(nombre, texto, tipo = 'text/csv') { try { const a = document.
 // ================== sincronización con la nube ==================
 function hayUrl() { return !!((CFG.registro || {}).url || '').trim(); }
 function syncChip() { const c = $('rSync'); if (!c) return; const n = reg.pendientes(); c.className = 'chip';
-  if (!hayUrl()) { c.textContent = 'Guardado en este celular'; c.classList.add('off'); return; }
+  if (!hayUrl()) { c.textContent = 'Guardado aquí'; c.classList.add('off'); return; }
   if (navigator.onLine === false) { c.textContent = n ? `Sin señal · ${n} guardados` : 'Sin señal'; c.classList.add('off'); return; }
   if (n) { c.textContent = `${n} por enviar`; c.classList.add('wait'); } else { c.textContent = 'Nube al día'; c.classList.add('ok'); } }
 async function syncTodo() { if (!hayUrl()) return { ok: false, motivo: 'sin_url' }; let total = 0; for (let k = 0; k < 20; k++) { const r = await reg.sync(); if (!r.ok) return Object.assign(r, { total }); total += r.n || 0; if (!r.n || reg.pendientes() === 0) break; } syncChip(); return { ok: true, total }; }

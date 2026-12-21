@@ -8,7 +8,7 @@ function confeti(n = 70) {
     p.style.cssText = `left:${x}vw;background:${C[i % C.length]};animation-duration:${d}s;animation-delay:${Math.random() * 0.35}s;--dx:${dx}vw;--r:${r}deg;width:${6 + Math.random() * 7}px;height:${8 + Math.random() * 8}px`;
     box.append(p); setTimeout(() => p.remove(), (d + 0.5) * 1000); }
 }
-const estById = (id) => ESTACIONES.find((e) => e.id === id);
+const estById = (id) => ESTACIONES.concat(LIBRES).find((e) => e.id === id);
 // Arma una nueva oportunidad para un error: opciones, respuesta correcta y explicación, sacadas de la estación original.
 function repasoDe(s, e) {
   const R = { q: e.q, ok: e.ok, opts: [], ex: '', tipo: e.tipo, est: s ? s.titulo || TIPO_TXT[s.tipo] : '' }; if (!s) return R;
@@ -20,6 +20,9 @@ function repasoDe(s, e) {
   else if (e.tipo === 'parejas') { const P = (s.pares || []).filter((p) => p && p.a && p.b); const par = P.find((p) => p.a === e.q || p.b === e.q);
     if (par) { const lado = par.a === e.q ? 'b' : 'a'; R.ok = par[lado]; R.opts = shuffle([par[lado], ...shuffle(P.filter((p) => p !== par).map((p) => p[lado])).slice(0, 3)]); R.ex = par.ex || ''; R.q = '¿Cuál es la pareja de «' + e.q + '»?'; } }
   else if (e.tipo === 'completar') { const H = partesTexto(String(s.texto || '')).filter((p) => p.h).map((p) => p.h); R.opts = shuffle([e.ok, ...shuffle([...H, ...(s.extras || [])].filter((w) => w && norm(w) !== norm(e.ok))).slice(0, 3)]); R.ex = s.ex || ''; R.q = 'Completa: ' + e.q; }
+  else if (e.tipo === 'cadena') conBad((s.eslabones || []).find((x) => x.q === e.q));
+  else if (e.tipo === 'balsa') { const c = (s.cajas || []).find((x) => x.t === e.q); if (c) { R.opts = (s.orillas || []).concat('Las dos orillas'); R.ex = c.ex || ''; R.q = '¿Quién pudo decir «' + e.q + '»?'; } else conBad((s.pruebas || []).find((x) => x.q === e.q)); }
+  else if (e.tipo === 'lente') { const x = (s.elementos || []).find((y) => y.t === e.q); if (x) { const ep = s.epocas || ['Antes', 'Después']; R.opts = ['Cambió', 'Siguió igual', 'Cambió solo para algunos']; R.ex = x.ex || ''; R.q = `${x.t}. ${ep[0]}: ${x.antes} ${ep[1]}: ${x.despues}`; } else conBad(((s.elementos || []).find((y) => y.para && y.para.q === e.q) || {}).para); }
   if (!R.opts.includes(R.ok)) R.opts = []; return R;
 }
 // Sin errores en el módulo: retos de interpretación de las lecturas y carreras del módulo.

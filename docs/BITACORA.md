@@ -151,3 +151,15 @@ A pedido de Osney se corrigieron dos de los tres detalles hallados en su navegad
 - Museo en pantalla vertical: el modelo se centra en el espacio libre sobre la tarjeta y la tarjeta se puede plegar con «Ocultar ▾ / Mostrar ▴». Comprobado a 360×740 en el navegador real.
 - Aviso de modo ligero: ya no cuenta pausas de la pestaña ni la carga; pide unos 15 s seguidos por debajo de 18 cuadros por segundo. Prueba nueva `fuente/pruebas/aviso_ligero.cjs`.
 - Todas las suites siguen en verde. Nada publicado; `main` sin cambios. Los datos de prueba se borraron del navegador.
+
+## 13. Versión 5: grado séptimo, juego individual y lugares en Blender (21 dic. 2026)
+
+A pedido de Osney se aplicó el prompt de la versión 5 y se publicó. La versión 4 quedó en la rama `version-4`.
+
+- Mapa en relieve por regiones, carrera corrida sin premio a la rapidez, Archivo en tres pasos, puente con pista de relación y personaje siempre visible.
+- Retos nuevos: noticia, pista de las causas, balsa, antes y después, cabildo individual y vitrina. Morral con 12 pruebas y práctica libre.
+- Ocho modelos hechos en Blender (`fuente/modelos/`), con luz horneada y comprimidos a 3 MB en total. Museo con seis salas y realidad aumentada en tres tamaños.
+- El motor ya no depende del repositorio del piloto: todas sus partes están en `fuente/motor/partes/`.
+- Prueba nueva: `fuente/pruebas/recorrido_3d.mjs` juega las 28 estaciones con 3D en Chrome. Pasó en 390×844 y 1280×720 sin errores. Las demás pruebas siguen en verde.
+- Sin probar: celular real, realidad aumentada real en Android y iPhone, sonido y uso con estudiantes.
+- La hoja de Google sigue sin conectar. La clave de `descargas/Codigo_ruta-libertad.gs` es pública, porque está en este repositorio: hay que generar otra antes de conectarla.

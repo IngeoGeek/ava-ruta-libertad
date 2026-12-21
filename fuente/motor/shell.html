@@ -78,7 +78,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 #lock{margin-top:10px;width:100%;background:#22A35A;color:#fff}
 @media (min-aspect-ratio:1/1){#qcard{right:auto;width:min(440px,42vw);top:86px}#qtext{font-size:22px}.opt{font-size:16px}}
 /* calabozo */
-#calab{left:10px;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 66px);background:#2A2350;color:#fff;padding:16px}
+#calab{left:10px;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 66px);background:#4A3020;color:#fff;padding:16px;max-height:calc(100% - 90px);overflow:auto}
 #calab .src{margin-top:10px;background:#F6E7C8;color:#3B2A12;border:3px solid #111536;border-radius:16px;padding:10px 12px}
 #calab .ph{margin-top:6px;border:2px dashed #8A6A35;border-radius:10px;padding:8px;font-size:13px;font-style:italic}
 #copts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
@@ -343,6 +343,36 @@ html,body{background:var(--cielo)}
 #sStudy{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:40px;border:2px solid #111536;border-radius:999px;background:#fff;font-weight:800;font-size:13.5px;padding:0 12px}
 .msep{flex:0 0 auto;align-self:center;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:13px;color:#fff;background:var(--principal);border-radius:8px;padding:2px 6px}
 #dRev{background:#fff}
+/* ===== versión 5 ===== */
+.slot .sn{hyphens:auto;overflow-wrap:anywhere;font-size:10.5px}#cmsg:empty{display:none}
+#velo{position:fixed;inset:0;background:#111536;opacity:0;pointer-events:none;transition:opacity .24s;z-index:4}#velo.on{opacity:1}
+#runUI{inset:0;pointer-events:none}#runUI button{pointer-events:auto;position:absolute;bottom:max(26px,env(safe-area-inset-bottom));width:84px;height:84px;border-radius:26px;border:3px solid #111536;background:#FFC83D;box-shadow:0 6px 0 #111536;font:800 46px/1 'Baloo 2',sans-serif}
+#runUI button:active{transform:translateY(4px);box-shadow:0 2px 0 #111536}#runIzq{left:18px}#runDer{right:18px}
+#runTop{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 58px);left:12px}#hojas i{display:inline-block;width:13px;height:17px;border:2px solid #111536;border-radius:3px;background:#E5E7EB;margin-left:4px;vertical-align:-3px}#hojas i.on{background:#FFC83D}#hojasN{margin-left:5px}
+#runAyuda{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(26px,env(safe-area-inset-bottom)) + 100px);width:max-content;max-width:88vw;text-align:center;background:#111536;color:#fff}
+#opts.leyendo .opt{background:#fff;border-color:#C7CBE6}#lock.listo{background:var(--acento);color:#111536}#qleer{margin-top:8px}
+#qpista{width:100%;min-height:44px;margin-top:8px;border:2px dashed #B45309;border-radius:14px;background:#FFF7DB;font-weight:800;font-size:14px}
+.copt.ancho{grid-column:1/-1;background:var(--acento)}.climite{grid-column:1/-1;background:#FFF7DB;color:#3B2A12;border:2px solid #111536;border-radius:12px;padding:8px 10px;font-size:14px;font-weight:700;line-height:1.35}
+.pill{flex:0 0 auto;min-height:40px;border:2px solid #111536;border-radius:999px;background:#FFF4D6;font-weight:800;font-size:13.5px;padding:0 12px}
+#rMorral{min-height:44px;margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#FFF4D6}#rMorral[hidden]{display:none}#rMorral:not([hidden])+#rMenuBtn{margin-left:0}
+#rTop #rWho{max-width:38vw}
+.prb{background:#FBF4E4;text-align:left}.prb svg{flex:0 0 auto}
+.prow{display:flex;gap:10px;align-items:center;margin-top:8px;border:2px solid #111536;border-radius:14px;padding:8px 10px;background:#FBF4E4;font-weight:700;font-size:14px;line-height:1.3;width:100%;text-align:left}.prow b{font-family:'Baloo 2',sans-serif;font-size:16px;line-height:1.1;display:block}.prow.no{background:#F1F5F9;color:#6B7280;border-style:dashed}.prow.sel{background:#FFC83D;border-width:3px}.prow.dim{opacity:.45}.prow.good{background:#BBF7D0;border-color:#16803C}.prow.badopt{background:#FECDD3;border-color:#E11D48}
+#morral,#libre{left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,21,54,.55)}
+.sdot{width:54px}.sdot small{font-size:9px;letter-spacing:0}
+/* retos con escena: la tarjeta queda abajo (o a la derecha) y la escena arriba */
+#mini.bajo{background:none;justify-content:flex-end;pointer-events:none}#mini.bajo .sheet{pointer-events:auto;margin:0;max-height:58vh;overflow:auto;padding:12px}
+#mini.bajo #miniTitle{display:none}#mini.bajo .shd{height:30px}#mini.bajo .xbtn{min-width:40px;min-height:40px;align-self:flex-start}#mini.bajo .mtop .chip{padding:2px 9px}#mini.bajo #miniInst{margin-top:5px}#mini.bajo .spk{margin-top:5px;min-height:36px;padding:4px 12px}#mini.bajo .encq{font-size:19px;margin-top:8px}#mini.bajo .big{min-height:50px;font-size:18px}#mini.bajo .eopt{min-height:46px;font-size:15px}
+@media (min-aspect-ratio:1/1){#mini.bajo{align-items:flex-end;justify-content:center;padding-right:16px}#mini.bajo .sheet{width:min(460px,42vw);max-height:94vh}}
+.nquien{display:flex;gap:8px;align-items:baseline;font-weight:800;color:#7A1F2B;font-size:14px;margin-top:8px}.ntxt{font-size:18px;line-height:1.42;font-weight:700;color:#2E345E;margin-top:4px}
+.mision{background:#FFF4D6;border:3px solid #111536;border-radius:16px;padding:10px 12px;margin-top:8px;font-weight:700;font-size:16px;line-height:1.35}.mision b{display:block;font-family:'Baloo 2',sans-serif;font-size:19px}
+.cad{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.cad span{font-size:12px;font-weight:800;border:2px solid #111536;border-radius:9px;padding:2px 7px;background:#E3B577}.cad span.f{background:#BBF7D0}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}.tres button{min-height:64px;border:3px solid #111536;border-radius:14px;box-shadow:0 4px 0 #111536;font-weight:800;font-size:13.5px;line-height:1.1;padding:5px;background:var(--c,#fff)}.tres button:disabled{opacity:.4;box-shadow:none}.tres button.good{outline:4px solid #16803C;opacity:1}.tres button.badopt{outline:4px solid #E11D48;opacity:1}
+.ayer{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.ayer div{border:2px solid #111536;border-radius:12px;padding:7px 9px;font-size:14px;font-weight:700;line-height:1.3;background:#F7E7C6}.ayer div+div{background:#DDEEFB}.ayer b{display:block;font-size:12px;letter-spacing:.5px}
+.dosmarcas{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 4px);left:0;right:0;display:flex;justify-content:space-between;padding:0 12px;pointer-events:none;z-index:6}.dosmarcas span{background:#fff;border:3px solid #111536;border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px}
+.pie{position:sticky;bottom:-12px;background:linear-gradient(transparent,#fff 30%);padding:10px 0 4px}#lenteBarra{position:fixed;top:0;bottom:0;width:0;border-left:4px solid #fff;filter:drop-shadow(0 0 2px #111536);pointer-events:none;z-index:-1}#lenteBarra i{position:absolute;left:-22px;top:20vh;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid #111536;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+.nota2{font-size:13px;font-weight:700;color:#4B5280;margin-top:6px}
+@media (prefers-reduced-motion:reduce){#velo{transition:none}}
 </style>
 </head>
 <body>
@@ -356,9 +386,9 @@ html,body{background:var(--cielo)}
 <div id="pjTag" class="panel"><button id="pjPrev" type="button" aria-label="Personaje anterior">‹</button><span id="pjName" class="chip"></span><button id="pjNext" type="button" aria-label="Personaje siguiente">›</button></div>
 <div id="menuBottom" class="panel"><div id="menuBox" class="card">
   <div id="codeWrap"><label for="code" id="codeLab">Tu código</label>
-  <input id="code" maxlength="20" autocomplete="off" inputmode="text" autocapitalize="characters" placeholder="Ej.: 8B-07"></div>
+  <input id="code" maxlength="20" autocomplete="off" inputmode="text" autocapitalize="characters" placeholder="Ej.: 7B-07"></div>
   <label for="nick" id="nickLab" class="lab2">Tu seudónimo</label>
-  <input id="nick" maxlength="16" autocomplete="off" placeholder="Ej.: Lancera_8B">
+  <input id="nick" maxlength="16" autocomplete="off" placeholder="Ej.: Colibri_7B">
   <div id="chars" role="group" aria-label="Elige tu personaje"></div>
   <div id="loginErr" class="msgerr"></div>
   <div class="row2"><button id="play" class="big" type="button">¡Entrar!</button><button id="rankBtn" class="big" type="button" style="background:#fff;flex:0 0 auto">Ranking</button></div>
@@ -369,12 +399,13 @@ html,body{background:var(--cielo)}
   <div id="rTop">
     <span id="rWho" class="chip"></span>
     <span id="rSync" class="chip off"></span>
+    <button id="rMorral" class="chip" type="button" aria-label="Mi morral de pruebas" hidden></button>
     <button id="rMenuBtn" class="chip" type="button" aria-label="Menú">☰</button>
     <div id="xpCard" class="card"><span id="xpLvl" class="baloo"></span><div id="xpBar"><div id="xpFill"></div></div><span id="xpTxt"></span></div>
   </div>
   <div id="rBottom"><div id="rBox" class="card">
     <div id="rDots" role="list" aria-label="Estaciones"></div>
-    <div id="sModRow" hidden><span id="sMod"></span><button id="sStudy" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z" fill="#FFC83D" stroke="#111536" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v14" stroke="#111536" stroke-width="1.8"/></svg>Estudiar</button></div>
+    <div id="sModRow" hidden><span id="sMod"></span><button id="sLibre" class="pill" type="button" hidden>Practicar</button><button id="sStudy" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z" fill="#FFC83D" stroke="#111536" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v14" stroke="#111536" stroke-width="1.8"/></svg>Estudiar</button></div>
     <span id="sKind"></span>
     <div id="sTitle" class="baloo"></div>
     <div id="sInfo" class="hint"></div>
@@ -389,6 +420,7 @@ html,body{background:var(--cielo)}
   <button id="mProg" class="big mbtn" type="button" style="background:#fff">Mi progreso</button>
   <button id="mRank" class="big mbtn" type="button" style="background:#fff">Ranking de este celular</button>
   <button id="mCert" class="big mbtn" type="button" style="background:#fff">Mi certificado</button>
+  <button id="mSon" class="big mbtn" type="button" style="background:#fff">Sonido: sí</button>
   <button id="mExit" class="big mbtn" type="button" style="background:#fff">Cambiar de estudiante</button>
   <button id="mLigero" class="linkbtn" type="button" style="margin-top:10px">Modo ligero</button>
   <button id="mClose" class="big mbtn" type="button">Volver a la ruta</button>
@@ -410,6 +442,7 @@ html,body{background:var(--cielo)}
   <div id="dTitle" class="baloo" style="font-size:28px;line-height:1"></div>
   <div id="dStars" class="stars" style="margin-top:8px"></div>
   <div class="tot"><div>Puntos de la estación<b id="dPts">0</b></div><div>Experiencia total<b id="dXp">0</b></div></div>
+  <div id="dPrueba" class="badge prb" hidden></div>
   <div id="dBadge" class="badge" hidden></div>
   <div id="dLvl" class="hint" style="margin-top:8px"></div>
   <button id="dRev" class="big mbtn" type="button" hidden>Repasar el material del módulo</button>
@@ -428,7 +461,7 @@ html,body{background:var(--cielo)}
   <div id="lBody"></div>
 </div></div>
 
-<div id="mini" class="panel" hidden><div class="card sheet">
+<div id="mini" class="panel" hidden><div id="miniSheet" class="card sheet">
   <div class="shd"><div style="flex:1"><span id="miniKind"></span><div id="miniTitle" class="baloo" style="font-size:20px;line-height:1.05;margin-top:4px"></div></div><button id="miniClose" class="xbtn" type="button" aria-label="Salir de la estación">×</button></div>
   <div class="mtop"><span class="chip" style="background:var(--acento)">Puntos <b id="miniPts">0</b></span><span id="miniRacha" class="chip" hidden></span><span id="miniProg" class="hint" style="flex:1"></span><span id="miniTime" class="chip" hidden>15</span></div>
   <div id="miniBarO"><div id="miniBar"></div></div>
@@ -453,17 +486,35 @@ html,body{background:var(--cielo)}
   <span id="qtag"></span>
   <div id="qtext" class="baloo"></div>
   <div id="opts"></div>
-  <button id="lock" class="big" type="button" hidden>¡Listo! (más puntos por rapidez)</button>
+  <div id="qleer" class="hint" hidden>Lee con calma. El tiempo empieza cuando tú digas.</div>
+  <button id="qpista" type="button" hidden>Gastar 3 hojas: quitar una respuesta falsa</button>
+  <button id="lock" class="big" type="button" hidden>¡Listo!</button>
 </div>
+
+<div id="runUI" class="panel" hidden>
+  <div id="runTop"><span class="chip">Hojas <span id="hojas"></span><b id="hojasN"></b></span></div>
+  <div id="runAyuda" class="chip">Desliza o usa los botones. Con 3 hojas compras una pista.</div>
+  <button id="runIzq" type="button" aria-label="Carril izquierdo">‹</button><button id="runDer" type="button" aria-label="Carril derecho">›</button>
+</div>
+<div id="velo" aria-hidden="true"></div>
+
+<div id="morral" class="panel" hidden><div class="card modal">
+  <div class="shd"><div class="baloo" style="font-size:24px">Mi morral de pruebas</div><button id="moClose" class="xbtn" type="button" aria-label="Cerrar">×</button></div>
+  <div id="moQ" class="qex"></div><div id="moN" class="hint" style="margin-top:8px"></div><div id="moList"></div>
+</div></div>
+<div id="libre" class="panel" hidden><div class="card modal">
+  <div class="shd"><div class="baloo" style="font-size:24px">Práctica libre</div><button id="liClose" class="xbtn" type="button" aria-label="Cerrar">×</button></div>
+  <div class="hint" style="margin-top:4px">No es obligatoria. Sirve para repasar y sumar experiencia.</div><div id="liList"></div>
+</div></div>
 
 <div id="calab" class="panel card" hidden>
   <span class="chip" style="background:#E11D48;color:#fff">¡Caíste al agua!</span>
-  <div class="baloo" style="font-size:30px;line-height:1;margin-top:8px">El Calabozo</div>
-  <div id="cSub" style="font-size:13px;font-weight:700;color:#D6D1F5;margin-top:4px">Lee la fuente, responde y vuelves a la carrera.</div>
+  <div class="baloo" style="font-size:28px;line-height:1;margin-top:8px">El Archivo</div>
+  <div id="cSub" style="font-size:13px;font-weight:700;color:#FFE7B0;margin-top:4px">Lee la fuente, responde y vuelves a la carrera.</div>
   <div class="src" id="csrcBox"><div style="font-size:11px;font-weight:800;letter-spacing:1.2px">FUENTE PRIMARIA</div><div id="csrc" class="baloo" style="font-size:17px;line-height:1.1;margin-top:2px"></div><div id="cfrag" class="ph">[Fragmento transcrito del documento: lo agrega la docente]</div></div>
   <div id="cq" class="baloo" style="font-size:18px;line-height:1.15;margin-top:10px"></div>
-  <div id="copts"></div>
   <div id="cmsg"></div>
+  <div id="copts"></div>
 </div>
 
 <div id="bridgeUI" class="panel" hidden><div id="bridgeBox" class="card">
@@ -471,6 +522,7 @@ html,body{background:var(--cielo)}
   <div class="hint" style="margin-top:2px">Toca una tabla y luego el lugar donde va: del más antiguo (1) al más reciente (<span id="nSlots">5</span>).</div>
   <div id="slots"></div>
   <div id="tray"></div>
+  <div id="bPista" class="qex" hidden></div>
   <button id="cross" class="big" type="button" disabled>Cruzar el puente</button>
 </div></div>
 
@@ -527,6 +579,7 @@ html,body{background:var(--cielo)}
     <div id="mTitle" class="baloo"></div>
     <div id="mText"></div>
     <div id="mPager"><button id="mPrevP" class="pbtn" type="button">‹ Atrás</button><span id="mPartN" class="hint"></span><button id="mNextP" class="pbtn" type="button" style="background:#FFC83D">Seguir leyendo ›</button></div>
+    <div id="mNota2" class="nota2" hidden></div>
     <div id="mThinkBox" class="think"><b>Para pensar</b><span id="mThink"></span></div>
     <button id="arBtn" class="big" type="button">Ver en realidad aumentada</button>
     <div id="arMode" class="hint"></div>
@@ -535,13 +588,14 @@ html,body{background:var(--cielo)}
 
 <div id="arOverlay" class="panel" hidden>
   <div id="arTopBar"><div id="arName"></div><button id="arClose" class="big" type="button" style="min-height:46px;padding:0 16px;background:#fff">Cerrar</button></div>
-  <div id="arBottom"><div id="arTip"></div><div id="arBtns"><button id="arRot" class="big" type="button" style="min-height:48px;font-size:17px">Girar 30°</button><button id="arSize" class="big" type="button" style="min-height:48px;font-size:17px;background:#fff">Tamaño grande</button></div></div>
+  <div id="arBottom"><div id="arTip"></div><div id="arBtns" style="flex-wrap:wrap;justify-content:center"><button id="arRot" class="big" type="button" style="min-height:48px;font-size:17px">Girar 30°</button><button id="arSize" class="big" type="button" style="min-height:48px;font-size:17px;background:#fff">Tamaño grande</button></div></div>
 </div>
 <video id="arVideo" playsinline muted hidden></video>
 <a id="arLink" rel="ar" href="#" style="display:none"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></a>
 
 <div id="toast" hidden></div>
 <script id="ava-config" type="application/json">__AVA_CONFIG__</script>
+<!--MODELOS-->
 <script>__BUNDLE__</script>
 </body>
 </html>

@@ -21,14 +21,29 @@ function tintaSobre(fondo) { const m = /^#?([0-9a-f]{6})$/i.exec(String(fondo ||
 const TIPOS = {
   encuesta: { n: 'Encuesta', c: '#2F6BFF', d: 'Saberes previos, evaluación del ambiente o finalización.' },
   lectura: { n: 'Lectura', c: '#22A35A', d: 'Texto corto con botón «Escuchar» y preguntas de comprensión por niveles (literal, inferencial y crítico).' },
-  carrera: { n: 'Carrera por colores', c: '#FF5FA2', d: 'Preguntas de 4 opciones con tiempo. Quien falla pasa por el Calabozo y vuelve.' },
+  carrera: { n: 'Carrera por colores', c: '#FF5FA2', d: 'Preguntas de 4 opciones con tiempo. Se corre esquivando obstáculos, se lee con calma y luego se salta. Quien falla mira una fuente en el Archivo y vuelve.' },
   cestas: { n: 'Cestas', c: '#F97316', d: 'Llevar cada tarjeta a su cesta: sirve para clasificar (causas, tipos, ejemplos).' },
   vf: { n: 'Verdadero o falso', c: '#DB2777', d: 'Afirmaciones rápidas con explicación: sirve para desmontar ideas equivocadas.' },
   parejas: { n: 'Parejas', c: '#0EA5E9', d: 'Unir cada concepto con su pareja, o jugar a la memoria.' },
   completar: { n: 'Completar el texto', c: '#65A30D', d: 'Poner las palabras que faltan en un párrafo.' },
   puente: { n: 'Puente del tiempo', c: '#C08A4E', d: 'Ordenar hechos del más antiguo al más reciente.' },
-  museo: { n: 'Museo', c: '#7A1F2B', d: 'Cinco salas 3D de la Independencia con realidad aumentada.' },
+  museo: { n: 'Museo', c: '#7A1F2B', d: 'Seis salas 3D de la Independencia con realidad aumentada.' },
   cierre: { n: 'Cierre del módulo', c: '#7C3AED', d: 'Cápsula de resumen (video o presentación narrada), ideas clave, repaso de los errores del módulo y una pregunta para pensar.' },
+  noticia: { n: 'Noticia (llega el barco)', c: '#1D6F8F', d: 'Un barco trae una noticia en textos cortos y le da al estudiante una misión.' },
+  cadena: { n: 'Pista de las causas', c: '#D9622B', d: 'Bloques de causa y consecuencia: el que no encaja se desmorona y aparece una pista.' },
+  balsa: { n: 'La balsa de las dos orillas', c: '#0F8B8D', d: 'Clasificar razones de dos miradas, probarlas y escribir una frase de cada una.' },
+  lente: { n: 'Antes y después', c: '#5B6EE1', d: 'Comparar una plaza en dos épocas: qué cambió, qué siguió igual y para quién.' },
+  cabildo: { n: 'Cabildo individual', c: '#8A3B2E', d: 'Personajes opinan y el estudiante responde con las pruebas de su morral.' },
+  vitrina: { n: 'Mi vitrina', c: '#B8860B', d: 'Escoger tres pruebas del morral y responder la gran pregunta por escrito.' },
+};
+// valores de partida de los retos de la versión 5
+const RETOS = {
+  noticia: () => ({ textos: [{ quien: 'El mensajero', t: '' }], mision: '', boton: '¡Vamos!' }),
+  cadena: () => ({ instruccion: 'Elige el bloque que sigue. Si no encaja, se desmorona.', inicio: '', eslabones: [{ q: '¿Qué pasó por eso?', ok: '', bad: ['', ''], pista: '', ex: '', corto: '' }], final: '' }),
+  balsa: () => ({ instruccion: '', pregunta: '¿Quién pudo dar esta razón?', orillas: ['Orilla 1', 'Orilla 2'], cajas: [{ t: '', l: 0, ex: '' }], pruebas: [{ lado: 0, q: '', ok: '', bad: ['', ''], pista: '', ex: '' }], frases: [{ q: '', inicio: '' }] }),
+  lente: () => ({ instruccion: 'Mueve la línea blanca para comparar.', epocas: ['Antes', 'Después'], elementos: [{ t: '', antes: '', despues: '', r: 0, quien_ve: 'artesana', ex: '' }] }),
+  cabildo: () => ({ instruccion: 'Son personajes inventados.', rondas: [{ pj: 'cabildante', nombre: '', dice: '', ok: ((P.pruebas || [])[0] || {}).id || '', bad: (P.pruebas || []).slice(1, 3).map((x) => x.id), pista: '', ex: '' }] }),
+  vitrina: () => ({ inicio: '' }),
 };
 const MAT_TIPOS = { texto: 'Lectura', linea: 'Línea de tiempo', fuente: 'Fuente primaria', enlace: 'Enlace a una página', video: 'Video (enlace)' };
 const NIVELES_LECT = { literal: 'Literal (lo que dice el texto)', inferencial: 'Inferencial (lo que se deduce)', critico: 'Crítico (opinar con argumentos)' };
@@ -60,12 +75,13 @@ function nuevaEstacion(tipo, enc) {
   if (tipo === 'vf') Object.assign(base, { tiempo: 15, afirmaciones: [{ t: '', v: true, ex: '' }] });
   if (tipo === 'completar') Object.assign(base, { texto: '', extras: [], ex: '' });
   if (tipo === 'cierre') Object.assign(base, { video: '', diapositivas: [{ titulo: '', texto: '' }], ideas: [{ t: '', d: '' }], pensar: '' });
+  if (RETOS[tipo]) Object.assign(base, RETOS[tipo]());
   return base;
 }
 function moduloNuevo(n, ests) { return { id: rid('m'), titulo: 'Módulo ' + n, objetivo: '', material: [{ tipo: 'texto', titulo: '', texto: '' }], estaciones: ests || [] }; }
 function proyectoVacio() {
   const p = clone(PLANTILLA);
-  Object.assign(p, { id: 'mi-ava-' + Math.random().toString(36).slice(2, 6), titulo: 'Mi ambiente de aprendizaje', subtitulo: '', etiqueta: '', institucion: '', docente: '', curso: '', revision: 1, registro: { url: '', clave: '' }, solo2D: false });
+  Object.assign(p, { id: 'mi-ava-' + Math.random().toString(36).slice(2, 6), titulo: 'Mi ambiente de aprendizaje', subtitulo: '', etiqueta: '', institucion: '', docente: '', curso: '', revision: 1, registro: { url: '', clave: '' }, solo2D: false, mapa: 'clasico', pruebas: [], granPregunta: '' });
   p.ingreso.codigos = [];
   p.encuestas = { previa: { titulo: 'Saberes previos', intro: 'Cuéntanos qué sabes antes de empezar. No es un examen.', items: [] }, entorno: clone(PLANTILLA.encuestas.entorno), final: { titulo: 'Encuesta de finalización', intro: 'Responde de nuevo para ver cuánto aprendiste.', items: [] } };
   p.modulos = [moduloNuevo(1, [nuevaEstacion('encuesta', 'previa'), nuevaEstacion('lectura'), nuevaEstacion('carrera'), nuevaEstacion('encuesta', 'entorno'), nuevaEstacion('encuesta', 'final')])];
@@ -84,6 +100,7 @@ function normEst(s) {
 }
 function normalizar(src) {
   src = src || PLANTILLA; let p = Object.assign(clone(PLANTILLA), src);
+  if (src.mapa == null) p.mapa = 'clasico'; if (!Array.isArray(src.pruebas)) p.pruebas = []; if (src.granPregunta == null) p.granPregunta = ''; // un proyecto anterior no hereda el mapa ni las pruebas de la Ruta
   p.tema = Object.assign({}, PLANTILLA.tema, p.tema || {}); p.ingreso = Object.assign({}, PLANTILLA.ingreso, p.ingreso || {}); if (!Array.isArray(p.ingreso.codigos)) p.ingreso.codigos = [];
   p.gamificacion = p.gamificacion || clone(PLANTILLA.gamificacion); p.gamificacion.puntos = Object.assign({}, PLANTILLA.gamificacion.puntos, p.gamificacion.puntos || {}); if (!Array.isArray(p.gamificacion.niveles)) p.gamificacion.niveles = clone(PLANTILLA.gamificacion.niveles);
   p.registro = Object.assign({ url: '', clave: '' }, p.registro || {}); p.encuestas = p.encuestas || {};
@@ -187,7 +204,7 @@ VIEWS.general = (p) => {
     campo('Instrucción antes de la prueba inicial (opcional)', P.medicion, 'induccion', { tipo: 'area', filas: 3, max_len: 600, ayuda: 'Si la deja vacía se usa un texto neutral: responder sin ayuda, se puede omitir una pregunta y seguir después.' }));
   c3.append(g3, cm, check('Usar juegos sin 3D en todos los equipos', P, 'solo2D'), el('p', 'hint', 'Más liviano para computadores o celulares viejos. Si lo deja apagado, el ambiente usa 3D cuando el equipo puede y cambia solo a 2D cuando no.')); p.append(c3);
   const c4 = card('Puntos y niveles', 'Puntos por acierto y nombres de los niveles. La experiencia (XP) solo sube cuando el estudiante mejora su mejor resultado.');
-  const g4 = el('div', 'grid'); const PN = { acierto: 'Acierto en la carrera', rapidez: 'Por segundo sobrante', calabozo: 'Calabozo correcto', puente: 'Puente sin caídas', caida: 'Resta por caída', minimoPuente: 'Mínimo del puente', lectura: 'Lectura correcta', encuesta: 'Encuesta respondida', museo: 'Por sala del museo', item: 'Por tarjeta o ítem acertado (juegos nuevos)', racha: 'Bono por racha (desde 3 aciertos seguidos)', minijuego: 'Al terminar un juego nuevo', cierre: 'Al terminar el cierre del módulo' };
+  const g4 = el('div', 'grid'); const PN = { acierto: 'Acierto en la carrera', rapidez: 'Por segundo sobrante', calabozo: 'Archivo correcto', puente: 'Puente sin caídas', caida: 'Resta por caída', minimoPuente: 'Mínimo del puente', lectura: 'Lectura correcta', encuesta: 'Encuesta respondida', museo: 'Por sala del museo', item: 'Por tarjeta o ítem acertado (juegos nuevos)', racha: 'Bono por racha (desde 3 aciertos seguidos)', minijuego: 'Al terminar un juego nuevo', cierre: 'Al terminar el cierre del módulo' };
   for (const [k, t] of Object.entries(PN)) g4.append(campo(t, P.gamificacion.puntos, k, { tipo: 'number', min: 0, max: 1000 }));
   c4.append(g4, el('h3', '', 'Niveles'));
   const g5 = el('div', 'grid'); P.gamificacion.niveles.forEach((nv, i) => { const r = el('div', 'row'); r.append(campo(`Nivel ${i + 1}`, nv, 'n', { max_len: 20 }), campo('Desde XP', nv, 'xp', { tipo: 'number', min: 0 })); g5.append(r); });
@@ -201,8 +218,8 @@ function xpMax() {
     if (e.tipo === 'encuesta') s += +pt.encuesta || 0;
     if (e.tipo === 'lectura') s += +pt.lectura || 0;
     if (e.tipo === 'carrera') s += Math.min(10, (e.preguntas || []).length) * ((+pt.acierto || 0) + (+pt.rapidez || 0) * (+e.tiempo || 15) * 0.6);
-    if (e.tipo === 'puente') s += +pt.puente || 0;
-    if (e.tipo === 'museo') s += (+pt.museo || 0) * 5;
+    if (e.tipo === 'puente') s += +pt.puente || 0; if (e.tipo === 'cadena') s += (e.eslabones || []).length * (+pt.acierto || 0) + mj; if (e.tipo === 'cabildo') s += (e.rondas || []).length * (+pt.acierto || 0) + mj; if (e.tipo === 'balsa') s += (e.cajas || []).length * it * 2 + (e.pruebas || []).length * (+pt.acierto || 0) + mj; if (e.tipo === 'lente') s += (e.elementos || []).length * it * 3 + mj; if (e.tipo === 'vitrina') s += (+pt.acierto || 0) + mj; if (e.tipo === 'noticia') s += +pt.noticia || 0;
+    if (e.tipo === 'museo') s += (+pt.museo || 0) * 6;
     if (e.tipo === 'cierre') s += (+pt.cierre || 0) + it * 1.5 + Math.min(6, (e.ideas || []).filter((x) => x.t).length) * it / 2 + (e.pensar ? it * 2 : 0) + 3 * it;
     const n = e.tipo === 'cestas' ? Math.min(24, (e.items || []).filter((x) => x.t).length) : e.tipo === 'parejas' ? Math.min(8, (e.pares || []).filter((x) => x.a && x.b).length) : e.tipo === 'vf' ? Math.min(15, (e.afirmaciones || []).filter((x) => x.t).length) : e.tipo === 'completar' ? huecos(e.texto).length : 0;
     if (n) s += n * it + rachaMax(n) * rc + mj + (e.tipo === 'vf' ? n * (+e.tiempo || 15) * 2 * 0.5 : 0);
@@ -457,9 +474,21 @@ function editorEstacion(p, m, s) {
   const g = el('div', 'grid'); g.append(campo('Título de la estación', s, 'titulo', { max_len: 60 }), campo('Insignia al terminarla (opcional)', s, 'insignia', { max_len: 40, ph: 'Ej.: Cronista del 20 de julio' }));
   if (P.modulos.length > 1) { const mo = {}; P.modulos.forEach((x, k) => { mo[k] = `Módulo ${k + 1}${x.titulo ? ': ' + x.titulo : ''}`; }); const sel = { v: String(MSEL) }; g.append(campo('Está en el', sel, 'v', { tipo: 'select', opciones: mo, sinVista: true, on: (v) => { const k = +v; if (k === MSEL) return; m.estaciones.splice(SEL, 1); P.modulos[k].estaciones.push(s); MSEL = k; SEL = P.modulos[k].estaciones.length - 1; pintar(); } })); }
   c2.append(g);
-  const ED = EDITORES[s.tipo]; if (ED) ED(c2, s);
+  c2.append(check('Práctica libre: no es obligatoria para avanzar', s, 'libre'));
+  const ED = EDITORES[s.tipo] || (RETOS[s.tipo] ? editorReto : null); if (ED) ED(c2, s);
   const acts = el('div', 'row'); acts.append(boton('← Volver al módulo', () => { SEL = -1; pintar(); }), boton('Duplicar estación', () => { if (todas().length >= MAX_EST) { toast(`Máximo ${MAX_EST} estaciones`); return; } const d = clone(s); d.id = rid('e'); d.titulo += ' (copia)'; m.estaciones.splice(SEL + 1, 0, d); SEL++; cambio(); pintar(); }), boton('Eliminar estación', () => { if (!confirm('¿Eliminar esta estación?')) return; m.estaciones.splice(SEL, 1); SEL = Math.min(SEL, m.estaciones.length - 1); cambio(); pintar(); }, 'sb del'));
   c2.append(acts); p.append(c2);
+}
+// editor general de los retos: recorre los datos de la estación y muestra un campo para cada texto
+const CAMPO_N = { textos: 'Textos', quien: 'Quién habla', t: 'Texto', mision: 'Misión', boton: 'Texto del botón', instruccion: 'Instrucción', inicio: 'Inicio', eslabones: 'Bloques', q: 'Pregunta', ok: 'Respuesta correcta', bad: 'Respuestas falsas', pista: 'Pista', ex: 'Explicación', corto: 'Nombre corto del bloque', final: 'Frase final', pregunta: 'Pregunta guía', orillas: 'Orillas', cajas: 'Razones', l: 'Orilla (0, 1 o 2 = las dos)', pruebas: 'Pruebas', lado: 'Orilla (0 o 1)', frases: 'Frases para escribir', epocas: 'Épocas', elementos: 'Pistas', antes: 'Antes', despues: 'Después', r: 'Respuesta (0 cambió, 1 siguió igual, 2 solo para algunos)', quien_ve: 'Personaje que se muestra', para: '¿Para quién?', rondas: 'Personas', pj: 'Personaje (cabildante, miliciano, indigena, esclavizada)', nombre: 'Nombre', dice: 'Lo que dice', pide: 'Qué se pide' };
+function editorReto(c, o, dentro) {
+  if (!dentro && o.tipo === 'cabildo') c.append(el('p', 'hint', 'Las respuestas son códigos de pruebas del morral: ' + ((P.pruebas || []).map((x) => `${x.id} = ${x.t}`).join(' · ') || 'este proyecto no tiene pruebas') + '.'));
+  Object.keys(o).forEach((k) => { if (['id', 'tipo', 'titulo', 'insignia', 'libre'].includes(k) && !dentro) return; const v = o[k], n = CAMPO_N[k] || k;
+    if (typeof v === 'number') c.append(campo(n, o, k, { tipo: 'number', min: 0, max: 2 }));
+    else if (typeof v === 'string') c.append(campo(n, o, k, v.length > 60 || ['t', 'dice', 'mision', 'ex', 'pista', 'q'].includes(k) ? { tipo: 'area', filas: 2, max_len: 600 } : { max_len: 200 }));
+    else if (Array.isArray(v) && v.every((x) => typeof x === 'string')) { const tx = { t: v.join('\n') }; c.append(campo(n + ' (una por línea)', tx, 't', { tipo: 'area', filas: Math.max(2, v.length), on: (z) => { o[k] = String(z).split('\n').map((x) => x.trim()).filter(Boolean); } })); }
+    else if (Array.isArray(v)) { c.append(el('h3', '', n)); v.forEach((x, i) => { const b = itemBox(`${n} ${i + 1}`, filaAcciones(v, i)); editorReto(b, x, true); c.append(b); }); const mod = v[0] ? JSON.parse(JSON.stringify(v[0], (kk, z) => (typeof z === 'string' ? '' : z))) : null; if (mod) c.append(boton('+ Agregar', () => { v.push(clone(mod)); cambio(); pintar(); }, 'sb add')); }
+    else if (v && typeof v === 'object') { const b = itemBox(n, []); editorReto(b, v, true); c.append(b); } });
 }
 const EDITORES = {};
 EDITORES.encuesta = (c2, s) => { c2.append(campo('¿Qué encuesta se responde aquí?', s, 'encuesta', { tipo: 'select', opciones: ENC_KEYS }), el('p', 'hint', 'Las preguntas se editan en la pestaña Encuestas. Cada encuesta se responde una sola vez, para cuidar los datos de la investigación.')); c2.append(boton('Editar esa encuesta', () => { ENCSEL = s.encuesta; TAB = 'encuestas'; pintar(); })); };
@@ -471,12 +500,12 @@ EDITORES.lectura = (c2, s) => {
   c2.append(ad);
 };
 EDITORES.carrera = (c2, s) => {
-  c2.append(campo('Segundos por pregunta', s, 'tiempo', { tipo: 'number', min: 8, max: 40 }), el('p', 'hint', `Hasta 10 rondas. Hay ${s.preguntas.length}. Quien falla cae al Calabozo, responde una pregunta sobre una fuente y vuelve: nadie queda eliminado.`));
+  c2.append(campo('Segundos por pregunta', s, 'tiempo', { tipo: 'number', min: 8, max: 40 }), el('p', 'hint', `Hasta 10 rondas. Hay ${s.preguntas.length}. Quien falla va al Archivo, responde una pregunta sobre una fuente y vuelve: nadie queda eliminado.`));
   s.preguntas.forEach((q, i) => c2.append(preguntaEditor(q, `Ronda ${i + 1}`, { acciones: filaAcciones(s.preguntas, i) })));
   const r = el('div', 'row'); r.append(boton('+ Agregar pregunta', () => { if (s.preguntas.length >= 10) { toast('Máximo 10 rondas'); return; } s.preguntas.push({ tag: 'HECHOS', q: '', ok: '', bad: ['', '', ''], ex: '' }); cambio(); pintar(); }, 'sb add'),
     boton('Pegar desde Excel', () => pegar('preguntas de la carrera', ['Pregunta', 'Respuesta correcta', 'Distractor 1', 'Distractor 2 (opcional)', 'Distractor 3 (opcional)', 'Explicación (opcional)', 'Tipo de pregunta (opcional: HECHOS, CAUSA → CONSECUENCIA…)'], '¿En qué año fue la Batalla de Boyacá?; 1819; 1810; 1815; 1830; Fue el 7 de agosto de 1819.',
       (f, rep) => agregarLista(s.preguntas, f.filter((x) => x[0] && x[1]).map((x) => ({ tag: (x[6] || 'HECHOS').toUpperCase(), q: x[0], ok: x[1], bad: [x[2] || '', x[3] || '', x[4] || ''], ex: x[5] || '' })), rep, 10))));
-  c2.append(r, el('h3', '', 'Calabozo: preguntas sobre fuentes primarias'));
+  c2.append(r, el('h3', '', 'Archivo: preguntas sobre fuentes primarias'));
   if (!s.fuentes.length) c2.append(el('p', 'hint', 'Sin fuentes, quien cae ve la respuesta correcta con su explicación y vuelve a la carrera.'));
   s.fuentes.forEach((q, i) => c2.append(preguntaEditor(q, `Fuente ${i + 1}`, { fuente: true, sinTag: true, acciones: [boton('Eliminar', () => { s.fuentes.splice(i, 1); cambio(); pintar(); }, 'sb del')] })));
   c2.append(boton('+ Agregar fuente', () => { s.fuentes.push({ src: '', fragmento: '', q: '', ok: '', bad: ['', '', ''] }); cambio(); pintar(); }, 'sb add'));
@@ -488,7 +517,7 @@ EDITORES.puente = (c2, s) => {
     boton('Pegar desde Excel', () => pegar('hechos del puente', ['Hecho (sin la fecha)', 'Fecha'], 'Batalla de Boyacá; 7 ago 1819', (f, rep) => agregarLista(s.hechos, f.filter((x) => x[0]).map((x) => ({ n: x[0], f: x[1] || '' })), rep, 6))));
   c2.append(r);
 };
-EDITORES.museo = (c2) => c2.append(el('p', 'hint', 'El museo trae cinco salas de la Independencia (Casa del Florero, San Felipe, Pantano de Vargas, Puente de Boyacá y Quinta de San Pedro Alejandrino) con modelos 3D y realidad aumentada. En equipos sin 3D las salas se leen como texto. Se gana leyendo al menos una sala hasta el final. Por ahora sus salas no se editan desde aquí.'));
+EDITORES.museo = (c2) => c2.append(el('p', 'hint', 'El museo trae seis salas de la Independencia (Casa del Florero, San Felipe, Pantano de Vargas, Puente de Boyacá y Quinta de San Pedro Alejandrino) con modelos 3D y realidad aumentada. En equipos sin 3D las salas se leen como texto. Se gana leyendo al menos una sala hasta el final. Por ahora sus salas no se editan desde aquí.'));
 EDITORES.cestas = (c2, s) => {
   c2.append(campo('Instrucción para el estudiante (opcional)', s, 'instruccion', { max_len: 160, ph: 'Ej.: Lleva cada causa a su cesta: ¿vino de afuera o nació adentro?' }));
   c2.append(el('h3', '', 'Cestas (de 2 a 4)'));

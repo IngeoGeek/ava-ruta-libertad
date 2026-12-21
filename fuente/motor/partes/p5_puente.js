@@ -1,9 +1,9 @@
 // ---------- mundo del puente (de 2 a 6 tablas) ----------
 const sceneP = new THREE.Scene(); lights(sceneP, SKY, 20);
-mesh(new THREE.BoxGeometry(80, 1, 40), WATER, sceneP, 0, -3.2, -5);
-for (let i = 0; i < 24; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(0.3 + Math.random() * 0.9, 14), new THREE.MeshBasicMaterial({ color: WATER2 })); m.rotation.x = -Math.PI / 2; m.position.set((Math.random() - 0.5) * 14, -2.68, (Math.random() - 0.5) * 14 - 2); sceneP.add(m); }
-for (const sx of [-1, 1]) { mesh(new THREE.BoxGeometry(30, 4, 40), 0x9BD67A, sceneP, sx * 23.2, -2, -5); mesh(new THREE.BoxGeometry(30, 0.4, 40), 0x6FB35A, sceneP, sx * 23.2, 0.05, -5); }
-for (let i = 0; i < 10; i++) { const sx = i % 2 ? 1 : -1; const tr = new THREE.Group(); mesh(new THREE.CylinderGeometry(0.25, 0.3, 2, 8), 0x6B4F2A, tr, 0, 1, 0); mesh(new THREE.SphereGeometry(1.2, 12, 10), 0x3E8E57, tr, 0, 2.6, 0); tr.position.set(sx * (10 + Math.random() * 10), 0, -6 - Math.random() * 14); sceneP.add(tr); }
+const BASE_P = []; const AGUA_P = mesh(new THREE.BoxGeometry(80, 1, 40), WATER, sceneP, 0, -3.2, -5);
+for (let i = 0; i < 24; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(0.3 + Math.random() * 0.9, 14), new THREE.MeshBasicMaterial({ color: WATER2 })); m.rotation.x = -Math.PI / 2; m.position.set((Math.random() - 0.5) * 14, -2.68, (Math.random() - 0.5) * 14 - 2); sceneP.add(m); BASE_P.push(m); }
+for (const sx of [-1, 1]) { BASE_P.push(mesh(new THREE.BoxGeometry(30, 4, 40), 0x9BD67A, sceneP, sx * 23.2, -2, -5), mesh(new THREE.BoxGeometry(30, 0.4, 40), 0x6FB35A, sceneP, sx * 23.2, 0.05, -5)); }
+for (let i = 0; i < 10; i++) { const sx = i % 2 ? 1 : -1; const tr = new THREE.Group(); mesh(new THREE.CylinderGeometry(0.25, 0.3, 2, 8), 0x6B4F2A, tr, 0, 1, 0); mesh(new THREE.SphereGeometry(1.2, 12, 10), 0x3E8E57, tr, 0, 2.6, 0); tr.position.set(sx * (10 + Math.random() * 10), 0, -6 - Math.random() * 14); sceneP.add(tr); BASE_P.push(tr); }
 const bridgeDeco = new THREE.Group(); sceneP.add(bridgeDeco);
 let SLOTX = [], HECHOS = [], planks = [];
 function plankTex(name, date) { const [cv, g] = cv2d(512, 560); if (!g) return null; g.fillStyle = date ? '#F3D9A8' : '#E3B577'; g.fillRect(0, 0, 512, 560); g.strokeStyle = 'rgba(60,35,10,0.35)'; g.lineWidth = 6; for (let k = 1; k < 5; k++) { g.beginPath(); g.moveTo(0, k * 112); g.bezierCurveTo(150, k * 112 + 12, 350, k * 112 - 12, 512, k * 112); g.stroke(); } g.strokeStyle = '#111536'; g.lineWidth = 18; g.strokeRect(9, 9, 494, 542);
