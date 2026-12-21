@@ -1,6 +1,6 @@
 # Lista de validación para la licenciada del equipo (versión 5)
 
-El contenido nuevo se escribió a partir de las lecturas ya validadas de la versión 4 y de fuentes secundarias. Antes de usarlo con estudiantes conviene revisar estos puntos.
+El contenido nuevo se escribió a partir de las lecturas de la versión 4, que también siguen pendientes de validación, y de fuentes secundarias. Antes de usarlo con estudiantes conviene revisar estos puntos.
 
 ## Hechos agregados en la versión 5
 

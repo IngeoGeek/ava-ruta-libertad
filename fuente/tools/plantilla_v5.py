@@ -1,4 +1,4 @@
-# Versión 5 de la Ruta de la Libertad (grado séptimo, juego individual). Toma el contenido validado de la versión 4
+# Versión 5 de la Ruta de la Libertad (grado séptimo, juego individual). Toma el contenido de la versión 4
 # (tools/plantilla_independencia.py) y le aplica la nueva historia, los retos nuevos y la práctica libre.
 # Uso: python3 tools/plantilla_v5.py   ->  plantillas/independencia.json
 import json, os, subprocess, sys
