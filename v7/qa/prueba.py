@@ -7,11 +7,11 @@ uri=sys.argv[1] if len(sys.argv)>1 else (root/'index.html').as_uri()
 shots=Path(tempfile.mkdtemp())
 print('Capturas de prueba',shots,flush=True)
 with sync_playwright() as w:
- b=w.chromium.launch(executable_path=os.environ.get('CHROME') or None,args=['--disable-gpu'])
+ b=w.chromium.launch(executable_path=os.environ.get('CHROME') or None,args=['--disable-gpu','--disable-webgl'] if not os.environ.get('GL') else ['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader'])
  errors=[]
  for width,height,clase in [(390,844,True),(1366,768,False)]:
   p=b.new_page(viewport={'width':width,'height':height},reduced_motion="reduce",has_touch=clase)
-  p.set_default_timeout(3400)
+  p.set_default_timeout(13000)
   p.on('pageerror',lambda e:errors.append(str(e)))
   p.goto(uri)
   def snap(name):
@@ -46,22 +46,25 @@ with sync_playwright() as w:
    click('#retry')
    assert p.evaluate('s.repair===null')
   try:
-   snap('mapa')
-   assert p.evaluate('CASOS.flatMap(c=>[c.at,...(c.clues||[])]).every(([x,y])=>Bahia.route(x,y).dist<200)')
-   click('#more');click('#teacher');snap('docente');click('#exit')
-   click('#audio');click('#audio')
-   click('#continue');click('[data-hero="6"]')
-   p.locator('#alias').fill('Brisa17')
-   act(1 if clase else 0)
+   snap('portada')
+   click('#docBtn');snap('docente');click('#exit')
+   click('[data-k="joven"]') if p.locator('[data-k="joven"]').count() else click('#pjNext')
+   p.locator('#nick').fill('Brisa17')
+   click('#play' if clase else '#free')
+   if not clase:
+    click('#more');click('#audio');click('#audio');click('#exit')
+    click('#more');click('#choose');click('[data-hero="6"]');act()
+    assert p.evaluate('s.hero===6')
+    snap('ruta')
    if clase:
     for i in [0,0,1,1,2]:pick(i);act()
    for j,key in enumerate([0,2,1,0,2]):
-    if j:click('#continue')
+    if j or not clase:click('#continue')
     snap('inicio'+str(j))
     act()
     assert phase()=='hunt'
     for n in [2,0,1]:
-     click('#markers .pin:nth-child(%d)'%(n+1))
+     click('[data-step="%d"]'%(j*5+n+1))
      if p.locator('[data-object]').count():
       snap('mesa'+str(j))
       target=[2,1,0,2,1][j]

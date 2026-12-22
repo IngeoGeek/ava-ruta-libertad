@@ -1,4 +1,4 @@
-const CACHE = 'expediente-santa-marta-7-001';
+const CACHE = 'expediente-santa-marta-7-3d-002';
 const FILES = [
   './',
   './index.html',
@@ -9,9 +9,13 @@ const FILES = [
   './juego.js',
   './taller.js',
   './registro.js',
-  './rosa.svg',
-  './rosa-192.png',
-  './rosa-512.png',
+  './motor.js',
+  './material.js',
+  '../ruta-libertad/icon-192.png',
+  '../ruta-libertad/icon-512.png',
+  ...['santamarta', 'florero', 'sanfelipe', 'vargas', 'boyaca', 'plaza', 'quinta'].map(
+    (key) => '../ruta-libertad/modelos/' + key + '.glb',
+  ),
   './manifest.webmanifest',
 ];
 self.addEventListener('install', (e) =>
@@ -38,7 +42,12 @@ self.addEventListener('activate', (e) =>
 );
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || !url.href.startsWith(self.registration.scope)) return;
+  if (
+    e.request.method !== 'GET' ||
+    url.origin !== self.location.origin ||
+    !FILES.some((f) => new URL(f, self.registration.scope).pathname === url.pathname)
+  )
+    return;
   e.respondWith(
     caches
       .open(CACHE)

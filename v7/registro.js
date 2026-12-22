@@ -215,7 +215,7 @@ function summary() {
         : '') +
       (done
         ? results() + missed
-        : '<p>Al terminar verás el balance completo. Puedes regresar al mapa sin perder tus pistas.</p>') +
+        : '<p>Al terminar verás el balance completo. Puedes regresar a la ruta sin perder tus pistas.</p>') +
       '<div class="note">El registro se queda en este navegador. El CSV incluye tu apodo, respuestas, intentos y alegato. Entrégalo solo a tu docente.</div>',
     [
       ['Volver', back],
@@ -287,23 +287,7 @@ function csv() {
     ],
   ];
   function add(f, c, skill, it, n, a, ok = '', err = '', pruebas = '', txt = '') {
-    r.push([
-      7,
-      s.group,
-      s.alias,
-      s.mode,
-      Bahia.outfits[s.hero][0],
-      f,
-      c,
-      skill,
-      it,
-      n,
-      a,
-      ok,
-      err,
-      pruebas,
-      txt,
-    ]);
+    r.push([7, s.group, s.alias, s.mode, nombreHeroe(s.hero), f, c, skill, it, n, a, ok, err, pruebas, txt]);
   }
   for (let f of ['pre', 'post'])
     s[f].forEach((v, j) => add(f, j + 1, CASOS[j].skill, TEST[f][j][0], 1, TEST[f][j][1][v], grade(f, j)));
@@ -367,10 +351,10 @@ function teacher() {
   view(
     'Ciencias Sociales · 7.º',
     'Guía docente',
-    '<p>Pregunta orientadora para el grupo de Santa Marta. ¿Por qué en la Independencia no todos querían lo mismo?</p><details open><summary>Aplicación sugerida</summary><p>Primera sesión. Cada estudiante elige su apodo y pulsa «Jugar en clase». Responde cinco ítems sin ayuda y examina los dos primeros casos.</p><p>Segunda sesión. Retomen la partida en el mismo navegador. Reconstruyan la campaña y contrasten las voces locales. En parejas, intercambien los roles de lector de fuentes y crítico de la explicación.</p><p>Tercera sesión. Analicen la libertad de vientres y defiendan sus pruebas ante el cabildo. Respondan individualmente el cierre. La opinión sobre el juego es opcional.</p></details><details><summary>Cómo leer el CSV</summary><p>Cada archivo corresponde a una partida. Pidan apodos y grupos distintos. Las filas pre y post registran la primera respuesta individual. Calcule los aciertos sobre cinco por momento y revise las diferencias por habilidad. Evite comparar registros incompletos.</p><p>Las filas link, question y cabildo contienen decisiones de juego. La columna errores_reto cuenta los fallos en la sesión que completó cada minijuego. Las opiniones no se suman a los aciertos.</p></details><details><summary>Rúbrica del alegato · 0 a 6</summary><p>Asigne de 0 a 2 por criterio. Cero si falta, uno si se menciona y dos si se explica con precisión.</p><ol><li>Contrasta los intereses de dos actores sin generalizar.</li><li>Relaciona dos evidencias con su argumento y distingue ficción de documento.</li><li>Ubica el caso samario en el tiempo y explica un cambio o una continuidad.</li></ol><p>La extensión de la respuesta solo habilita el envío al cabildo. El juego no califica la argumentación.</p></details><details><summary>Alcance y cuidado de datos</summary><p>Prototipo para pilotaje. Las dos formas breves, la rúbrica y la encuesta requieren revisión docente y validación. La diferencia de aciertos no prueba por sí sola el efecto del juego.</p><p>No solicita nombres, cuentas ni conexión a Google. Se guarda una partida en este navegador si admite almacenamiento local. Exporte los datos antes de reiniciar en equipos compartidos.</p></details>',
+    '<p>Pregunta orientadora para el grupo de Santa Marta. ¿Por qué en la Independencia no todos querían lo mismo?</p><details open><summary>Aplicación sugerida</summary><p>Primera sesión. Cada estudiante elige su apodo y pulsa «¡Entrar!». Responde cinco ítems sin ayuda y examina los dos primeros casos.</p><p>Segunda sesión. Retomen la partida en el mismo navegador. Reconstruyan la campaña y contrasten las voces locales. En parejas, intercambien los roles de lector de fuentes y crítico de la explicación.</p><p>Tercera sesión. Analicen la libertad de vientres y defiendan sus pruebas ante el cabildo. Respondan individualmente el cierre. La opinión sobre el juego es opcional.</p></details><details><summary>Cómo leer el CSV</summary><p>Cada archivo corresponde a una partida. Pidan apodos y grupos distintos. Las filas pre y post registran la primera respuesta individual. Calcule los aciertos sobre cinco por momento y revise las diferencias por habilidad. Evite comparar registros incompletos.</p><p>Las filas link, question y cabildo contienen decisiones de juego. La columna errores_reto cuenta los fallos en la sesión que completó cada minijuego. Las opiniones no se suman a los aciertos.</p></details><details><summary>Rúbrica del alegato · 0 a 6</summary><p>Asigne de 0 a 2 por criterio. Cero si falta, uno si se menciona y dos si se explica con precisión.</p><ol><li>Contrasta los intereses de dos actores sin generalizar.</li><li>Relaciona dos evidencias con su argumento y distingue ficción de documento.</li><li>Ubica el caso samario en el tiempo y explica un cambio o una continuidad.</li></ol><p>La extensión de la respuesta solo habilita el envío al cabildo. El juego no califica la argumentación.</p></details><details><summary>Alcance y cuidado de datos</summary><p>Prototipo para pilotaje. Las dos formas breves, la rúbrica y la encuesta requieren revisión docente y validación. La diferencia de aciertos no prueba por sí sola el efecto del juego.</p><p>No solicita nombres, cuentas ni conexión a Google. Se guarda una partida en este navegador si admite almacenamiento local. Exporte los datos antes de reiniciar en equipos compartidos.</p></details>',
     [
       ['Fuentes', museum],
-      ['Volver al menú', menu],
+      [s.alias ? 'Volver al menú' : 'Volver al inicio', s.alias ? menu : back],
     ],
   );
 }
@@ -378,13 +362,13 @@ function menu() {
   view(
     'Ruta de la Libertad · V.07',
     'Menú de la expedición',
-    '<p>Toca una señal o el nombre de un caso. También puedes caminar con las flechas o WASD y usar E al llegar. La lupa indica el caso activo. Cada banderín guarda una pista.</p><p>Si fallas en el juego, completa el reto y vuelve a decidir. En la ruta puedes practicar otra vez los minijuegos de casos cerrados.</p><label><input type="checkbox" id="quiet" ' +
+    '<p>Toca los números del camino o de la tarjeta para investigar. Con las flechas o WASD eliges una pista y con E la examinas. Tu libreta guarda las pruebas.</p><p>Si fallas en el juego, completa el reto y vuelve a decidir. En la ruta puedes practicar otra vez los minijuegos de casos cerrados.</p><label><input type="checkbox" id="quiet" ' +
       (s.quiet ? 'checked' : '') +
       '> Reducir movimiento y viajar al instante</label><small>' +
       (localOK
         ? 'Guardado local activado. Una partida por navegador.'
         : 'Guardado bloqueado. Descarga el CSV antes de salir.') +
-      '</small><div class="grid"><button id="choose">Personaje</button><button id="museum">Museo</button><button id="teacher">Guía docente</button><button id="report">Mi registro</button></div><button class="wide danger" id="new">Nueva partida</button><small>Mapa ficticio inspirado en Santa Marta · Ruta de la Libertad y Expediente Opón · Contenidos y mediciones en validación.</small>',
+      '</small><div class="grid"><button id="choose">Personaje</button><button id="audio"></button><button id="todos">Ver ruta</button><button id="museum">Museo</button><button id="teacher">Guía docente</button><button id="report">Mi registro</button></div><button class="wide danger" id="new">Nueva partida</button><small>Escenarios recreados con fines educativos. Contenidos y mediciones en validación.</small>',
     [['Seguir jugando', back]],
   );
   $('#quiet').onchange = (e) => {
@@ -392,6 +376,9 @@ function menu() {
     save();
     render();
   };
+  drawSound();
+  $('#audio').onclick = sound;
+  $('#todos').onclick = () => $('#sStudy').click();
   $('#choose').onclick = () => profile();
   $('#museum').onclick = museum;
   $('#teacher').onclick = teacher;
@@ -410,7 +397,10 @@ function menu() {
           'Borrar y empezar',
           () => {
             s = fresh();
-            Bahia.place(s.place);
+            $('#nick').value = '';
+            $('#code').value = '';
+            $('#loginErr').textContent = '';
+            Diorama.elegir(0);
             back();
           },
           'danger',

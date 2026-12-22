@@ -10,7 +10,7 @@ Ambiente virtual de aprendizaje gamificado sobre la Independencia de Colombia pa
 
 ## Versión 7 · Expediente Santa Marta
 
-La [edición de investigación](v7/) para séptimo se abre desde `v7/index.html`. Conserva la pregunta histórica y la secuencia de cinco módulos y un cabildo. Incluye 15 pistas, cinco mesas de investigación y cinco minijuegos de recuperación. [Guía de clase, registro de resultados y edición portátil](v7/README.md).
+La [edición de investigación](v7/) para séptimo se abre desde `v7/index.html`. Conserva la portada y la ruta 3D de la versión 6. Los cinco módulos y el cabildo se recorren en 27 estaciones. Incluye 15 pistas, cinco mesas de investigación y cinco minijuegos de recuperación. [Guía de clase, registro de resultados y edición portátil](v7/README.md).
 
 Las siguientes secciones corresponden a la versión 6, que se mantiene en sus carpetas originales.
 

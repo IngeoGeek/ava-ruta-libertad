@@ -27,6 +27,7 @@ function repair(practice) {
         html +
         '</div><div id="hint" role="status" class="note" hidden></div>',
     );
+    $('.gstage').style.backgroundImage = 'url("' + ARTE['paisaje' + id] + '")';
     draw();
   };
   function draw() {
@@ -61,7 +62,7 @@ function repair(practice) {
       '<h3>¡Reto superado!</h3><p>' +
       msg +
       '</p><button class="primary wide" id="retry">' +
-      (free ? 'Regresar al puerto' : 'Volver a la decisión') +
+      (free ? 'Regresar a la ruta' : 'Volver a la decisión') +
       ico('go') +
       '</button>';
     $('#hint').hidden = true;

@@ -44,7 +44,7 @@ const perm = (ar) => {
   }
   return ar;
 };
-const pic = (id) => '<img class="avatar" alt="" src="' + Bahia.portrait(id) + '">';
+const pic = (id) => '<img class="avatar" alt="" src="' + imagenHeroe(id) + '">';
 const KEY = 'ruta-de-la-libertad-7.0',
   dialog = $('#pop');
 let localOK = true,
@@ -56,7 +56,7 @@ let localOK = true,
 const fresh = () => ({
   v: 7,
   alias: '',
-  hero: 0,
+  hero: 1,
   group: '',
   mode: '',
   m: 0,
@@ -72,7 +72,7 @@ const fresh = () => ({
   poll: [],
   picks: [],
   note: '',
-  place: [244, 188],
+
   quiet: false,
 });
 let s = fresh();
@@ -84,7 +84,6 @@ try {
   localOK = false;
 }
 function save() {
-  s.place = Bahia.where();
   try {
     localStorage.setItem(KEY, JSON.stringify(s));
   } catch {
@@ -140,6 +139,7 @@ function sound() {
 }
 function drawSound() {
   let b = $('#audio');
+  if (!b) return;
   b.innerHTML = ico('audio') + '<span>' + (muted ? 'Música' : 'Silenciar') + '</span>';
   b.setAttribute('aria-pressed', !muted);
   b.setAttribute('aria-label', muted ? 'Activar música' : 'Silenciar música');
@@ -151,12 +151,15 @@ function avisar(msg) {
 }
 window.avisar = avisar;
 function view(tag, title, body, buttons = []) {
-  Bahia.stop(true);
+  clearTimeout(viajando);
+  viajando = 0;
+  clearTimeout(timer);
+  $('#toast').textContent = '';
   actions = buttons;
   $('#dialogBody').innerHTML =
     '<div class="top"><span class="tag">' +
     tag +
-    '</span><button id="exit" aria-label="Volver al mapa">' +
+    '</span><button id="exit" aria-label="Volver a la ruta">' +
     ico('close') +
     '</button></div><div class="content"><h2 id="caption" tabindex="-1">' +
     title +
@@ -179,7 +182,10 @@ function view(tag, title, body, buttons = []) {
         '</div>'
       : '') +
     '</div>';
+  if ($('.courtroom')) $('.courtroom').style.backgroundImage = 'url("' + ARTE.paisaje5 + '")';
+  $('#exit').setAttribute('aria-label', s.alias ? 'Volver a la ruta' : 'Volver al inicio');
   $('#exit').onclick = back;
+  dialog.classList.toggle('conEscena', !!s.alias && !$('#ruta').hidden);
   $$('[data-action]').forEach((b) => (b.onclick = () => actions[+b.dataset.action][1]()));
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
@@ -187,7 +193,7 @@ function view(tag, title, body, buttons = []) {
 }
 function back() {
   if (dialog.open) dialog.close();
-  Bahia.stop(false);
+
   render();
   save();
 }
@@ -251,11 +257,6 @@ function status() {
       'Tu hipótesis necesita otra prueba. Resuelve el minijuego para volver a intentarlo.',
       'Resolver reto',
     ];
-  if (!s.alias)
-    return [
-      'Llegó un barco con una noticia dudosa. Investiga en el muelle y reúne pruebas para el cabildo.',
-      'Iniciar investigación',
-    ];
   if (s.phase === 'pre' || s.phase === 'post')
     return [
       'Deja constancia de lo que piensas sin ayuda. Tu primer intento quedará registrado.',
@@ -271,14 +272,19 @@ function status() {
         'Investiga qué cambió para una madre y su hija después de la Independencia.',
         'Es momento de defender tus hallazgos. Prepara la libreta para el cabildo.',
       ][s.m],
-      ['Ir al muelle', 'Ir a la imprenta', 'Ir al puente', 'Ir a Mamatoco', 'Ir al archivo', 'Ir al cabildo'][
-        s.m
-      ],
+      [
+        'Investigar la noticia',
+        'Ir a la imprenta',
+        'Ir al puente',
+        'Ir a Mamatoco',
+        'Ir al archivo',
+        'Ir al cabildo',
+      ][s.m],
     ];
   if (s.phase === 'hunt') {
     let k = c.clues.findIndex((v, j) => !s.proof.includes(s.m * 10 + j));
     return [
-      'Elige una señal dorada o sigue mi pista. Busca «' + c.clues[k][2] + '».',
+      'Investiga la pista «' + c.clues[k][2] + '».',
       'Buscar pista ' + (1 + (s.proof.length % 3)) + '/3',
     ];
   }
@@ -326,98 +332,23 @@ function casesClick() {
       }),
   );
 }
-function render() {
-  let c = CASOS[Math.min(5, s.m)],
-    [talk, call] = status();
-  window.heroId = s.hero;
-  window.puertoTono = ['', '#4fdad707', '#fff28809', '#f6862412', '#eb6e331f', '#32234522'][Math.min(5, s.m)];
-  document.documentElement.classList.toggle('quiet', s.quiet);
-  $('#journal').setAttribute('aria-label', 'Libreta, ' + s.proof.length + ' pistas');
-  $('#journal').innerHTML = ico('book') + '<span>Libreta</span><i>' + s.proof.length + '</i>';
-  $('#side').innerHTML =
-    '<div class="apart"><span class="tag">Tu expedición</span><span class="tiny">V.07</span></div><h2>Expediente <br>Santa Marta</h2><p class="intro">¿Por qué en la Independencia no todos querían lo mismo?</p><div class="progress"><span>' +
-    s.m +
-    ' de 6 casos</span><b>' +
-    s.proof.length +
-    '/15 pistas</b></div><div class="track">' +
-    CASOS.map((_, i) => '<span class="' + (i < s.m ? 'done' : '') + '"></span>').join('') +
-    '</div>' +
-    routeList() +
-    '<div class="player">' +
-    pic(s.hero) +
-    '<div><div class="tag">' +
-    (s.alias ? safe(s.alias) : 'Tu personaje') +
-    '</div>' +
-    Bahia.outfits[s.hero][0] +
-    '</div><button id="change" aria-label="Elegir personaje">' +
-    ico('people') +
-    '</button></div>';
-  $('#location').innerHTML =
-    '<span>' +
-    ico('pin') +
-    'Santa Marta · ' +
-    (s.m > 4 ? '1823' : c.year) +
-    '</span><span>' +
-    ico('sun') +
-    '<span class="day">' +
-    ['Amanecer', 'Brisa del mar', 'Mediodía', 'Tarde en el río', 'Atardecer', 'Cabildo'][Math.min(5, s.m)] +
-    '</span></span>';
-  $('#guide').innerHTML =
-    pic(-1) +
-    '<div><div class="tag">Kuntur · Tu guía</div><p>' +
-    talk +
-    '</p></div><button class="primary" id="continue">' +
-    call +
-    ico('go') +
-    '</button>';
-  $('#continue').onclick = next;
-  $('#change').onclick = () => profile();
-  casesClick();
-  const hunt = s.phase === 'hunt' && !s.repair;
-  let pins = hunt
-    ? c.clues.map(([x, y, where], i) => {
-        let read = s.proof.includes(s.m * 10 + i);
-        return {
-          x,
-          y,
-          name: (read ? 'Releer ' : 'Investigar ') + where,
-          style: read ? 'seen' : 'live',
-          html: ico(read ? 'ok' : 'flag') + (i + 1),
-          run: () => find(i),
-        };
-      })
-    : CASOS.map((a, i) => ({
-        x: a.at[0],
-        y: a.at[1],
-        style: i === s.m ? 'live' : i < s.m ? 'seen' : '',
-        name: a.site + ' · ' + a.title,
-        html: (i === s.m ? ico('search') : i < s.m ? ico('ok') : '') + pad(i + 1),
-        run: () => visit(i),
-      }));
-  Bahia.setPins(pins);
-}
 function visit(k) {
   if (s.phase === 'pre' || s.phase === 'post') return assess();
+  if (s.repair && k === s.m) return repair();
   if (k > s.m) return avisar('Primero completa el caso ' + pad(s.m + 1) + '.');
   if (k < s.m) return k === 5 ? summary() : review(k);
   next();
 }
-function travel(x, y, fn) {
-  if (dialog.open) back();
-  $('#frame').scrollIntoView({ block: 'nearest' });
-  if (Bahia.walk(x, y, fn) >= 210) avisar('Acércate por el camino.');
-}
 function next() {
   if (s.m >= 6) return summary();
   if (s.repair) return repair();
-  if (!s.alias) return profile();
-  let c = CASOS[s.m];
+  if (!s.alias) return mostrarInicio();
   switch (s.phase) {
     case 'pre':
     case 'post':
       return assess();
     case 'start':
-      return travel(...c.at, brief);
+      return brief();
     case 'hunt':
       return find(c.clues.findIndex((_, i) => !s.proof.includes(s.m * 10 + i)));
     case 'link':
@@ -432,71 +363,46 @@ function next() {
   }
 }
 function profile() {
-  let hero = s.hero,
-    ready = !!s.alias;
+  if (!s.alias) return back();
+  let elegido = s.hero;
   view(
-    'Tripulación · 1810–1823',
-    ready ? 'Cambiar de personaje' : 'Elige tu personaje',
+    'Tu personaje',
+    'Elige a tu acompañante',
     '<div class="avatars">' +
-      Bahia.outfits
-        .map(
-          ([name], i) =>
-            '<button class="' +
-            (i === hero ? 'sel' : '') +
-            '" data-hero="' +
-            i +
-            '" aria-pressed="' +
-            (i === hero) +
-            '">' +
-            pic(i) +
-            name +
-            '</button>',
-        )
-        .join('') +
-      '</div>' +
-      (ready
-        ? ''
-        : '<div class="grid"><div><label for="alias">Apodo</label><input id="alias" maxlength="20" value="Brisa' +
-          (100 + Math.floor(Math.random() * 900)) +
-          '" autocomplete="off"></div><div><label for="group">Grupo opcional</label><input id="group" maxlength="12" placeholder="7A"></div></div><small>Usa un apodo inventado. No escribas tu nombre. ' +
-          (localOK
-            ? 'Se guarda una partida en este navegador.'
-            : 'El navegador bloquea el guardado. Descarga el registro antes de salir.') +
-          '</small><p><b>Jugar en clase</b> incluye cinco preguntas al inicio y cinco al cierre. <b>Explorar</b> te lleva directo al muelle.</p>'),
-    ready
-      ? [
-          [
-            'Guardar',
-            () => {
-              s.hero = hero;
-              back();
-            },
-          ],
-        ]
-      : [
-          ['Explorar', () => go('libre')],
-          ['Jugar en clase ' + ico('go'), () => go('clase')],
-        ],
+      AVATARES.map(
+        (_, i) =>
+          '<button class="' +
+          (i === elegido ? 'sel' : '') +
+          '" data-hero="' +
+          i +
+          '" aria-pressed="' +
+          (elegido === i) +
+          '">' +
+          pic(i) +
+          nombreHeroe(i) +
+          '</button>',
+      ).join('') +
+      '</div>',
+    [
+      [
+        'Guardar',
+        () => {
+          s.hero = elegido;
+          back();
+        },
+      ],
+    ],
   );
   $$('[data-hero]').forEach(
     (b) =>
       (b.onclick = () => {
-        hero = +b.dataset.hero;
-        $$('[data-hero]').forEach((t) => {
-          t.classList.toggle('sel', t === b);
-          t.setAttribute('aria-pressed', t === b);
+        elegido = +b.dataset.hero;
+        $$('[data-hero]').forEach((c) => {
+          c.classList.toggle('sel', c === b);
+          c.setAttribute('aria-pressed', c === b);
         });
       }),
   );
-  function go(mode) {
-    s.hero = hero;
-    s.mode = mode;
-    s.alias = $('#alias').value.trim() || 'Gaviota';
-    s.group = $('#group').value.trim();
-    s.phase = mode === 'clase' ? 'pre' : 'start';
-    back();
-    next();
-  }
 }
 function brief() {
   let c = CASOS[s.m];
@@ -515,7 +421,7 @@ function brief() {
       '<div><div class="tag">' +
       safe(s.alias) +
       ' · ' +
-      Bahia.outfits[s.hero][0] +
+      nombreHeroe(s.hero) +
       '</div>' +
       c.skill +
       '</div></div><div class="paper">' +
@@ -526,10 +432,10 @@ function brief() {
         ? '<p>Esta audiencia es una dramatización. Ante cada afirmación, presenta la prueba que la contradice directamente.</p>'
         : '<p>' +
           leads[s.m] +
-          '</p><small>Busca tres banderines en el mapa. Puedes visitarlos en cualquier orden.</small>'),
+          '</p><small>Encuentra tres pistas en el camino. Puedes visitar las estaciones en cualquier orden.</small>'),
     [
       [
-        s.m === 5 ? 'Abrir la audiencia' : 'Buscar en el mapa ' + ico('flag'),
+        s.m === 5 ? 'Abrir la audiencia' : 'Buscar las pistas ' + ico('flag'),
         () => {
           s.phase = s.m === 5 ? 'court' : 'hunt';
           back();
@@ -538,10 +444,6 @@ function brief() {
       ],
     ],
   );
-}
-function find(i) {
-  let [x, y] = CASOS[s.m].clues[i];
-  travel(x, y, () => clue(i));
 }
 function clue(i) {
   if (i === CAJAS[s.m][0] && !s.inspected.includes(s.m)) return examine(i);
@@ -559,7 +461,7 @@ function clue(i) {
       '</small>',
     [
       [
-        got ? 'Regresar al mapa' : ico('book') + ' Guardar en la libreta',
+        got ? 'Regresar a la ruta' : ico('book') + ' Guardar en la libreta',
         () => {
           if (!got) {
             s.proof.push(k);
@@ -567,7 +469,7 @@ function clue(i) {
             if (s.proof.length % 3 === 0) s.phase = 'link';
           }
           back();
-          if (s.phase === 'link') decide();
+          if (!got && s.phase === 'link') decide();
           else if (!got) avisar('Pista guardada · ' + (s.proof.length % 3) + ' de 3');
         },
       ],
@@ -633,7 +535,7 @@ function seal() {
       '</p><small>Compara tu explicación con la de un compañero. ¿Usaron las mismas pistas?</small>',
     [
       [
-        'Cerrar caso y volver al puerto',
+        'Seguir la ruta',
         () => {
           s.m++;
           s.phase = 'start';
@@ -658,7 +560,7 @@ function review(k) {
       '</p>',
     [
       ['Practicar minijuego', () => repair(k)],
-      ['Volver al mapa', back],
+      ['Volver a la ruta', back],
     ],
   );
 }
@@ -681,10 +583,11 @@ function journal() {
   view(
     'Libreta · ' + s.proof.length + '/15 pistas',
     'Mis pruebas',
-    tabs || '<p>Ve al muelle y guarda la primera pista. Aquí podrás volver a consultar las fuentes.</p>',
+    tabs ||
+      '<p>Investiga el primer caso y guarda la primera pista. Aquí podrás volver a consultar las fuentes.</p>',
     [
       ['Fuentes del museo', museum],
-      ['Volver al mapa', back],
+      ['Volver a la ruta', back],
     ],
   );
 }
@@ -812,34 +715,3 @@ function finish() {
   sfx(990);
   summary();
 }
-function iniciar() {
-  Bahia.place(s.place);
-  $('#rose').innerHTML = ROSA;
-  $('#audio').onclick = sound;
-  drawSound();
-  $('#journal').onclick = journal;
-  $('#more').innerHTML = ico('menu');
-  $('#more').onclick = menu;
-  $('#zoom').innerHTML = ico('zoom');
-  $('#zoom').onclick = () => {
-    $('#zoom').innerHTML = ico(Bahia.toggle() ? 'map' : 'zoom');
-  };
-  $('#route').onclick = () => {
-    view('Expediente Santa Marta', 'Tu ruta', routeList());
-    casesClick();
-  };
-  render();
-  Bahia.start();
-  if (!localOK) avisar('Sin guardado local. Descarga el registro antes de salir.');
-  if (
-    'serviceWorker' in navigator &&
-    /^https?:$/.test(location.protocol) &&
-    document.querySelector('link[rel="manifest"]')
-  )
-    navigator.serviceWorker
-      .register('sw.js')
-      .catch(() => avisar('Sin caché. Usa el archivo portátil para jugar sin conexión.'));
-}
-
-const ROSA =
-  '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="25" fill="#123334" stroke="#d4ab5f" stroke-width="1.5"/><circle cx="32" cy="32" r="21" fill="none" stroke="#e9c572" stroke-width="2" stroke-dasharray="1 4.5"/><path d="M12 12 33 24 52 12 40 32 52 52 32 40 12 52 24 32Z" fill="#bd7942"/><path d="M32 0 39 25 64 32 39 39 32 64 25 39 0 32 25 25Z" fill="#ffe5a5"/><path d="M32 0 39 25 32 32 64 32 39 39 32 32 32 64 25 39 32 32 0 32 25 25 32 32Z" fill="#df973e"/><circle cx="32" cy="32" r="5" fill="#163e3b" stroke="#ffdc8e"/></svg>\n';

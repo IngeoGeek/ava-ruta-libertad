@@ -90,100 +90,7 @@ const CAJAS = [
 ];
 const TARGET = [2, 1, 0, 2, 1];
 function objeto(tipo) {
-  const cv = document.createElement('canvas');
-  cv.width = 52;
-  cv.height = 48;
-  const c = cv.getContext('2d');
-  const r = (x, y, w, h, col) => {
-      c.fillStyle = col;
-      c.fillRect(x, y, w, h);
-    },
-    d = '#422d25',
-    b = '#a34a31',
-    t = '#ffc76c',
-    p = '#ffe2a2',
-    l = '#fff2c8',
-    az = '#2d7883';
-  r(7, 39, 39, 3, '#29170566');
-  if (tipo === 'libro') {
-    r(10, 5, 32, 36, d);
-    r(12, 7, 28, 32, b);
-    r(14, 36, 26, 3, l);
-    r(14, 37, 26, 1, t);
-    r(10, 5, 4, 34, '#732f24');
-    r(16, 8, 1, 26, t);
-    r(19, 10, 18, 12, d);
-    r(20, 11, 16, 10, t);
-    r(22, 13, 12, 6, b);
-    r(25, 15, 6, 2, l);
-    r(29, 35, 4, 9, '#cb3826');
-    for (let i = 0; i < 4; i++) r(10, 9 + i * 7, 4, 2, t);
-  } else if (tipo === 'acta' || tipo === 'mapa') {
-    r(10, 6, 32, 35, d);
-    r(11, 7, 29, 33, p);
-    r(12, 7, 3, 32, t);
-    for (const y of [5, 36]) {
-      r(7, y, 36, 6, d);
-      r(8, y + 1, 34, 4, t);
-      r(10, y + 1, 29, 2, l);
-    }
-    if (tipo === 'acta') {
-      for (let i = 0; i < 5; i++) r(16, 14 + i * 4, [18, 20, 14, 19, 8][i], 1, '#935431');
-      r(31, 31, 5, 13, b);
-      r(38, 31, 4, 12, '#de4831');
-      r(30, 26, 12, 10, d);
-      r(28, 28, 16, 6, d);
-      r(31, 27, 10, 8, b);
-      r(29, 29, 14, 4, '#d94a30');
-      r(34, 29, 4, 3, t);
-    } else {
-      for (let i = 0; i < 24; i++) {
-        r(Math.floor(22 + Math.sin(i * 0.3) * 4), 11 + i, 4, 1, az);
-        if (i % 4 === 0) r(14 + i, 30 - Math.floor(i * 0.5), 2, 2, b);
-      }
-      for (let a = 0; a < 9; a++) {
-        r(29 + a, 13 + a, 2, 2, b);
-        r(37 - a, 13 + a, 2, 2, b);
-      }
-    }
-  } else if (tipo === 'moneda') {
-    for (let [x, y] of [
-      [6, 34],
-      [6, 28],
-      [6, 22],
-      [6, 16],
-      [21, 36],
-      [21, 30],
-      [21, 24],
-      [30, 36],
-    ]) {
-      r(x, y, 16, 6, d);
-      r(x + 1, y + 1, 14, 4, '#d97d20');
-      r(x + 1, y, 14, 2, t);
-      r(x + 3, y - 1, 10, 2, l);
-      r(x + 3, y + 2, 2, 2, '#fcd755');
-    }
-  } else {
-    for (let i = 0; i < 34; i++) {
-      let w =
-        i < 3
-          ? 10
-          : i < 10
-            ? 6
-            : i < 16
-              ? 6 + (i - 10) * 1.5
-              : i > 29
-                ? 8
-                : Math.round(15 - (i - 18) ** 2 * 0.05);
-      r(26 - w, 6 + i, w * 2, 1, d);
-      r(27 - w, 6 + i, w * 2 - 2, 1, i < 2 || [12, 13, 16, 27, 28, 32].includes(i) ? az : p);
-      r(28 - w, 6 + i, 3, 1, i % 9 === 0 ? t : l);
-    }
-    for (let i = 0; i < 5; i++) r(14 + i * 5, 25 + (i % 2) * 2, 3, 3, az);
-    r(16, 5, 20, 2, az);
-    r(17, 40, 18, 2, d);
-  }
-  return '<img alt="" src="' + cv.toDataURL() + '">';
+  return '<img alt="" src="' + ARTE[tipo] + '">';
 }
 function examine(i) {
   const [, title, desc, objects] = CAJAS[s.m];
@@ -240,6 +147,7 @@ function perspective() {
     'Un objeto te deja pistas sobre su uso. Para conocer las intenciones de una persona busca también su voz.',
     'Escucha a la comunidad antes de atribuirle una sola postura. ¿Qué estaba en juego para cada familia?',
     'Una noticia viaja de mano en mano. Comprueba el lugar y la fecha antes de entregarla.',
+    'En la tropa llegan órdenes de distintas autoridades. Averigua quién da la orden y a quién le conviene.',
   ];
   return '<details><summary>Mirada de tu personaje</summary><p>' + views[s.hero] + '</p></details>';
 }

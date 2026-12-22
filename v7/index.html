@@ -2,34 +2,54 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0e2828">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7FBCE6">
 <title>Ruta de la Libertad · Expediente Santa Marta</title>
-<link rel="icon" href="rosa.svg">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../ruta-libertad/icon-192.png">
 <link rel="stylesheet" href="puerto.css">
 </head>
 <body>
-<div id="app">
-<header>
-<div class="brand"><i id="rose"></i><div><h1>Ruta de la <em>Libertad</em></h1><div class="tiny">Independencia de Colombia <b>✦</b> Grado 7.º</div></div></div>
-<nav><button id="audio" aria-label="Activar música" aria-pressed="false"></button><button id="journal" aria-label="Abrir libreta"></button><button id="more" aria-label="Menú y guía docente"></button></nav>
-</header>
-<main>
-<aside id="side"></aside>
-<section id="field">
-  <div id="location" class="tiny"></div>
-  <div id="frame">
-    <canvas id="bay" width="640" height="400" tabindex="0" aria-label="Puerto explorable. Usa las flechas para caminar y E para investigar, o selecciona un lugar en la lista."></canvas>
-    <div id="markers"></div><div id="toast" role="status"></div>
-    <button id="zoom" title="Cambiar vista del mapa" aria-label="Cambiar vista del mapa"></button>
-  </div>
-  <div id="controls"><span><kbd>W A S D</kbd> o <kbd>← ↑ ↓ →</kbd> Caminar</span><span><kbd>E</kbd> Investigar</span><span class="touch">Toca un lugar para caminar hasta allí.</span><button id="route">Ver ruta</button></div>
-  <section id="guide" aria-live="polite"></section>
-</section>
-</main>
+<canvas id="c" aria-label="Escenario de la Ruta de la Libertad"></canvas>
+<div id="ligero" hidden><img id="figura" alt=""></div>
+<div id="menu" class="panel">
+  <div class="chip tagchip">CIENCIAS SOCIALES · GRADO 7.°</div>
+  <div class="ttl baloo" style="margin-top:8px">Ruta de la Libertad</div>
+  <div class="yrs baloo">La independencia en Colombia</div>
 </div>
+<div id="pjTag" class="panel"><button id="pjPrev" type="button" aria-label="Personaje anterior">‹</button><span id="pjName" class="chip"></span><button id="pjNext" type="button" aria-label="Personaje siguiente">›</button></div>
+<div id="menuBottom" class="panel"><div id="menuBox" class="card">
+  <label for="code">Código del grupo (opcional)</label>
+  <input id="code" maxlength="12" autocomplete="off" autocapitalize="characters" placeholder="Ej. 7B-07">
+  <label for="nick" class="lab2">Elige un apodo sin usar tu nombre</label>
+  <input id="nick" maxlength="20" autocomplete="off" placeholder="Ej. Colibrí_7B">
+  <div id="chars" role="group" aria-label="Elige tu personaje"></div>
+  <div id="loginErr" class="msgerr" role="status"></div>
+  <div class="row2"><button id="play" class="big" type="button">¡Entrar!</button><button id="free" class="big" type="button">Explorar</button></div>
+  <div class="row2 foot"><span class="sub">Expediente Santa Marta · V7</span><button id="docBtn" class="linkbtn" type="button">Soy docente</button></div>
+</div></div>
+<div id="ruta" class="panel" hidden>
+  <div id="rTop">
+    <span id="rWho" class="chip"></span>
+    <span id="rSync" class="chip off">Guardado aquí</span>
+    <button id="journal" class="chip" type="button"></button>
+    <button id="more" class="chip" type="button" aria-label="Menú">☰</button>
+    <div id="xpCard" class="card"><span id="xpLvl" class="baloo"></span><div id="xpBar"><div id="xpFill"></div></div><span id="xpTxt"></span></div>
+  </div>
+  <div id="rBottom"><div id="rBox" class="card">
+    <div id="rDots" aria-label="Estaciones"></div>
+    <div id="sModRow"><span id="sMod"></span><button id="sStudy" type="button">Ver ruta</button></div>
+    <span id="sKind"></span>
+    <div id="sTitle" class="baloo"></div>
+    <div id="sInfo" class="hint"></div>
+    <button id="continue" class="big" type="button">Empezar</button>
+  </div></div>
+</div>
+<div id="toast" role="status"></div>
 <dialog id="pop" aria-labelledby="caption"><div id="dialogBody"></div></dialog>
+<!--MODELOS-->
+<script src="material.js"></script>
+<script src="motor.js"></script>
 <script src="historia.js"></script>
 <script src="bahia.js"></script>
 <script src="gabinete.js"></script>
