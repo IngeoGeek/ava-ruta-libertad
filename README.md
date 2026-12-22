@@ -8,6 +8,12 @@ Ambiente virtual de aprendizaje gamificado sobre la Independencia de Colombia pa
 | `creador/` | Aplicativo maestro para docentes (crear, adaptar y empaquetar ambientes) | https://ingeogeek.github.io/ava-ruta-libertad/creador/ |
 | `descargas/` | Proyecto `.json` de la Ruta, versiones de un solo archivo y código de la hoja (Apps Script) | |
 
+## Versión 7 · Expediente Santa Marta
+
+La [edición de investigación](v7/) para séptimo se abre desde `v7/index.html`. Conserva la pregunta histórica y la secuencia de cinco módulos y un cabildo. Incluye 15 pistas, cinco mesas de investigación y cinco minijuegos de recuperación. [Guía de clase, registro de resultados y edición portátil](v7/README.md).
+
+Las siguientes secciones corresponden a la versión 6, que se mantiene en sus carpetas originales.
+
 ## Contenido de la Ruta (versión 6, grado séptimo, juego individual)
 
 Una gran pregunta recorre el juego: **¿por qué en la independencia no todos querían lo mismo?** El estudiante la responde al final con las pruebas que reunió en su morral.
