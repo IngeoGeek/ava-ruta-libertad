@@ -25,7 +25,7 @@ Son 29 estaciones de ruta y 15 de práctica libre. Cada módulo abre con un barc
 
 Los lugares en 3D (`ruta-libertad/modelos/`) se modelaron en Blender con las rutinas de `fuente/modelos/`. Son recreaciones propias; las fotografías consultadas sirvieron solo para las proporciones. No se tomó ningún dato de Google Earth, porque sus condiciones no permiten extraer su 3D ni calcarlo.
 
-La versión anterior quedó en la rama `version-4`. Lo que falta validar está en `docs/VALIDACION_DOCENTE.md`.
+Las versiones anteriores quedaron en las ramas `version-5` y `version-4`. Lo que falta validar está en `docs/VALIDACION_DOCENTE.md`.
 
 Cada módulo termina con una estación de cierre: una cápsula de resumen en video (con la opción de verla como presentación narrada), tarjetas con las ideas clave, un repaso de las preguntas que el estudiante falló en ese módulo y una pregunta para pensar sin respuesta única, que llega al registro de la docente. Las preguntas se etiquetan con los conceptos del pensamiento histórico de Seixas y Morton (2013): cerca del 57 % pide interpretar fragmentos de fuentes, causas, cambios y perspectivas, y todas traen una explicación de la respuesta. Las preguntas están pendientes de validación por la licenciada del equipo.
 

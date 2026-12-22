@@ -164,7 +164,7 @@ A pedido de Osney se aplicó el prompt de la versión 5 y se publicó. La versi�
 - Sin probar: celular real, realidad aumentada real en Android y iPhone, sonido y uso con estudiantes.
 - La hoja de Google sigue sin conectar. La clave de `descargas/Codigo_ruta-libertad.gs` es pública, porque está en este repositorio: hay que generar otra antes de conectarla.
 
-## 14. Versión 6: aprender jugando (21 dic. 2026, rama `desarrollo/v6`)
+## 14. Versión 6: aprender jugando (21 dic. 2026)
 
 Osney pidió que se aprenda a través del juego y no solo con puntos alrededor de las preguntas. Se agregó un motor de plataformas y acción (`p8c_aventura.js`) y una aventura por módulo, en la que la regla del juego es la idea histórica.
 
@@ -181,3 +181,5 @@ Osney pidió que se aprenda a través del juego y no solo con puntos alrededor d
 - Pasaron a práctica libre la pista de las causas, la carrera de Cartagena, la balsa y la plaza antes y después. Quedan 29 estaciones de ruta y 15 libres.
 - No se juega como una persona esclavizada: el estudiante busca las leyes que faltaban para que José, María y Manuela puedan pasar.
 - Prueba nueva `pruebas/aventuras.mjs`: un jugador automático termina los cinco niveles con las mismas teclas del estudiante.
+
+Publicada en `main` el 21 de diciembre de 2026 a pedido de Osney. La versión 5 quedó en la rama `version-5`.
