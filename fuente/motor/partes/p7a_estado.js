@@ -36,7 +36,7 @@ function viewShift() { const w = window.innerWidth, h = window.innerHeight; cam.
   if (S.mode === 'ruta') { if (w / h < 1) cam.setViewOffset(w, h, 0, h * 0.16, w, h); else cam.setViewOffset(w, h, w * 0.18, 0, w, h); } }
 
 // ================== interfaz general ==================
-const PANELES = ['menu', 'ruta', 'rMenu', 'stDone', 'enc', 'lect', 'hud', 'qcard', 'calab', 'bridgeUI', 'rankPanel', 'cert', 'pinBox', 'docente', 'museo', 'arOverlay', 'mini', 'estudio', 'progreso', 'morral', 'libre', 'runUI'];
+const PANELES = ['menu', 'ruta', 'rMenu', 'stDone', 'enc', 'lect', 'hud', 'qcard', 'calab', 'bridgeUI', 'rankPanel', 'cert', 'pinBox', 'docente', 'museo', 'arOverlay', 'mini', 'estudio', 'progreso', 'morral', 'libre', 'runUI', 'avUI'];
 function showPanel(id) { const ids = Array.isArray(id) ? id : [id]; for (const p of PANELES) { const e = $(p); if (e) e.hidden = !ids.includes(p); } $('menuBottom').hidden = !ids.includes('menu') || ids.includes('rankPanel') || ids.includes('pinBox') || ids.includes('docente'); const pt = $('pjTag'); if (pt) pt.hidden = NO3D || $('menuBottom').hidden; if (!$('menuBottom').hidden && typeof MENU !== 'undefined') MENU.frameT = -9; }
 function toast(txt, color = '#111536', ms = 1600) { const t = $('toast'); t.textContent = txt; t.style.background = color; t.hidden = false; t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), ms); }
 function setScore() { $('pts').textContent = S.score; }

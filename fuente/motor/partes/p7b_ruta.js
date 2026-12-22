@@ -62,9 +62,9 @@ const abierta = (i) => { const b = estacionBloqueo(); if (b) return ESTACIONES[i
 function primeraDisponible() { const b = estacionBloqueo(); if (b) return ESTACIONES.indexOf(b); for (let i = 0; i < ESTACIONES.length; i++) if (!hecha(i) && abierta(i)) return i; return Math.max(0, ESTACIONES.length - 1); }
 function nivel(xp) { let k = 0; NIVELES.forEach((n, i) => { if (xp >= n.xp) k = i; }); return { i: k, n: NIVELES[k].n, sig: NIVELES[k + 1] || null, base: NIVELES[k].xp }; }
 function pintarXP() { const L = nivel(PROG.xp); $('xpLvl').textContent = L.n; $('xpTxt').textContent = L.sig ? `${PROG.xp} / ${L.sig.xp} XP` : `${PROG.xp} XP`; $('xpFill').style.width = (L.sig ? Math.round((PROG.xp - L.base) / (L.sig.xp - L.base) * 100) : 100) + '%'; }
-const TIPO_TXT = { encuesta: 'Encuesta', lectura: 'Lectura', carrera: 'Carrera por colores', puente: 'Puente del tiempo', museo: 'Museo', cestas: 'Cestas', parejas: 'Parejas', vf: 'Verdadero o falso', completar: 'Completar el texto', cierre: 'Cierre del módulo', noticia: 'Noticia', cadena: 'Pista de las causas', balsa: 'La balsa', lente: 'Antes y después', cabildo: 'Cabildo', vitrina: 'Mi vitrina' };
+const TIPO_TXT = { encuesta: 'Encuesta', lectura: 'Lectura', carrera: 'Carrera por colores', puente: 'Puente del tiempo', museo: 'Museo', cestas: 'Cestas', parejas: 'Parejas', vf: 'Verdadero o falso', completar: 'Completar el texto', cierre: 'Cierre del módulo', noticia: 'Noticia', cadena: 'Pista de las causas', balsa: 'La balsa', lente: 'Antes y después', cabildo: 'Cabildo', vitrina: 'Mi vitrina', aventura: 'Aventura' };
 function estrellasTxt(n) { return '★★★'.split('').map((s, k) => (k < n ? '★' : '☆')).join(''); }
-const CORTO = { encuesta: 'PRUEBA', lectura: 'LEER', carrera: 'CORRER', puente: 'PUENTE', museo: 'MUSEO', cestas: 'CESTAS', parejas: 'UNIR', vf: 'V O F', completar: 'FRASES', cierre: 'BITÁC.', noticia: 'BARCO', cadena: 'CAUSAS', balsa: 'BALSA', lente: 'LENTE', cabildo: 'CABILDO', vitrina: 'VITRINA' };
+const CORTO = { encuesta: 'PRUEBA', lectura: 'LEER', carrera: 'CORRER', puente: 'PUENTE', museo: 'MUSEO', cestas: 'CESTAS', parejas: 'UNIR', vf: 'V O F', completar: 'FRASES', cierre: 'BITÁC.', noticia: 'BARCO', cadena: 'CAUSAS', balsa: 'BALSA', lente: 'LENTE', cabildo: 'CABILDO', vitrina: 'VITRINA', aventura: 'JUGAR' };
 function pintarRuta() {
   if (!USER) return; $('rWho').textContent = USER.seud; $('rWho').title = pjById(USER.pj).label; pintarXP(); syncChip(); pintarMorralBtn();
   const dots = $('rDots'); dots.innerHTML = '';
@@ -102,6 +102,7 @@ const INFO = {
   balsa: (s) => `Carga ${(s.cajas || []).length} razones y cruza el río. La balsa solo navega si llevas las dos miradas.`,
   lente: (s) => `Compara la misma plaza en dos épocas: ${(s.elementos || []).length} pistas para descubrir qué cambió y para quién.`,
   cabildo: (s) => `${(s.rondas || []).length} personas te hablan. Respóndeles con las pruebas de tu morral.`,
+  aventura: (s) => s.regla || 'Corre, salta y resuelve el nivel.',
   vitrina: () => 'Escoge tres pruebas de tu morral y responde la gran pregunta con tus palabras.',
   cierre: (s) => [s.video || (s.diapositivas || []).length ? 'Mira la cápsula de resumen' : '', (s.ideas || []).length ? 'voltea las ideas clave' : '', 'repasa tus errores', s.pensar ? 'responde una pregunta para pensar' : ''].filter(Boolean).join(', ').replace(/^./, (c) => c.toUpperCase()) + '.',
 };
@@ -139,7 +140,7 @@ function abrirEstacion(s) {
   if (s.tipo === 'carrera') { if (!(s.preguntas || []).length) return falta('Esta carrera todavía no tiene preguntas'); if (USE2D) startCarrera2D(s); else startRace(s); return; }
   if (s.tipo === 'puente') { if ((s.hechos || []).length < 2) return falta('Este puente necesita al menos 2 hechos'); if (USE2D) startPuente2D(s); else startBridge(s); return; }
   if (s.tipo === 'cierre') { startCierre(s); return; }
-  const reto = { noticia: startNoticia, cadena: startCadena, balsa: startBalsa, lente: startLente, cabildo: startCabildo, vitrina: startVitrina }[s.tipo]; if (reto) { reto(s); return; }
+  const reto = { noticia: startNoticia, cadena: startCadena, balsa: startBalsa, lente: startLente, cabildo: startCabildo, vitrina: startVitrina, aventura: startAventura }[s.tipo]; if (reto) { reto(s); return; }
   if (s.tipo === 'museo' && USE2D) { startMuseo2D(s); return; }
   if (s.tipo === 'museo') { openMuseo(); return; }
 }
@@ -175,7 +176,7 @@ function abrirEncuesta(s) {
       terminarEstacion(s, { puntos: PTS.encuesta, estrellas: 3, segundos: seg, msg: '¡Gracias por responder!' });
       if (abre && !bloqueoMedicion()) $('dLvl').textContent = 'Ya puedes estudiar los materiales y seguir la ruta.'; } });
 }
-function salirEstacion(s) { tiempoReg(s.id); reg.add('estacion_salida', { estacion: s.id, segundos: Math.round((Date.now() - (S.stT0 || Date.now())) / 1000) }); voz.stop(); irRuta(); }
+function salirEstacion(s) { tiempoReg(s.id); if (AV.on) avSalir(); reg.add('estacion_salida', { estacion: s.id, segundos: Math.round((Date.now() - (S.stT0 || Date.now())) / 1000) }); voz.stop(); irRuta(); }
 $('quit').onclick = () => { if (ACTIVE) salirEstacion(ACTIVE); else irRuta(); };
 function terminarEstacion(s, r) {
   const prev = PROG.done[s.id]; const gan = prev ? Math.max(0, r.puntos - prev.puntos) : r.puntos; const lvlAntes = nivel(PROG.xp).i;

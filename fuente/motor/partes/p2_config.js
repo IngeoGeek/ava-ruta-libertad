@@ -7,7 +7,7 @@ const WATER2 = new THREE.Color(WATER).lerp(new THREE.Color(0xffffff), 0.25).getH
 const PTS = Object.assign({ acierto: 100, rapidez: 4, calabozo: 30, puente: 150, caida: 30, minimoPuente: 50, lectura: 60, encuesta: 50, museo: 60, item: 20, racha: 5, minijuego: 40, cierre: 60, intento2: 60, intento3: 30, rachaCarrera: 50, prueba: 40, noticia: 30, bitacora: 60 }, (CFG.gamificacion || {}).puntos || {});
 const NIVELES = (((CFG.gamificacion || {}).niveles) || []).filter((n) => n && n.n).map((n) => ({ n: String(n.n), xp: +n.xp || 0 })).sort((a, b) => a.xp - b.xp);
 if (!NIVELES.length || NIVELES[0].xp > 0) NIVELES.unshift({ n: 'Inicio', xp: 0 });
-const TIPOS_OK = ['encuesta', 'lectura', 'carrera', 'puente', 'museo', 'cestas', 'parejas', 'vf', 'completar', 'cierre', 'noticia', 'cadena', 'balsa', 'lente', 'cabildo', 'vitrina'];
+const TIPOS_OK = ['encuesta', 'lectura', 'carrera', 'puente', 'museo', 'cestas', 'parejas', 'vf', 'completar', 'cierre', 'noticia', 'cadena', 'balsa', 'lente', 'cabildo', 'vitrina', 'aventura'];
 // módulos: cada uno con objetivo, material de estudio y sus estaciones. Un ambiente sin módulos se trata como un solo módulo.
 const MODS = []; const ESTACIONES = []; const LIBRES = []; // LIBRES: estaciones de práctica libre, fuera del camino obligatorio
 (((CFG.modulos && CFG.modulos.length) ? CFG.modulos : [{ id: 'm1', titulo: '', estaciones: CFG.estaciones || [] }])).forEach((m, k) => {

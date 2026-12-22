@@ -371,6 +371,21 @@ html,body{background:var(--cielo)}
 .ayer{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.ayer div{border:2px solid #111536;border-radius:12px;padding:7px 9px;font-size:14px;font-weight:700;line-height:1.3;background:#F7E7C6}.ayer div+div{background:#DDEEFB}.ayer b{display:block;font-size:12px;letter-spacing:.5px}
 .dosmarcas{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 4px);left:0;right:0;display:flex;justify-content:space-between;padding:0 12px;pointer-events:none;z-index:6}.dosmarcas span{background:#fff;border:3px solid #111536;border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px}
 .pie{position:sticky;bottom:-12px;background:linear-gradient(transparent,#fff 30%);padding:10px 0 4px}#lenteBarra{position:fixed;top:0;bottom:0;width:0;border-left:4px solid #fff;filter:drop-shadow(0 0 2px #111536);pointer-events:none;z-index:-1}#lenteBarra i{position:absolute;left:-22px;top:20vh;width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid #111536;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+#avUI{inset:0;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none}#avUI button{pointer-events:auto;position:absolute;border:3px solid #111536;box-shadow:0 6px 0 #111536;font-family:'Baloo 2',sans-serif;font-weight:800;touch-action:none}
+#avUI button:active,#avUI button.on{transform:translateY(4px);box-shadow:0 2px 0 #111536}
+#avIzq,#avDer{bottom:max(24px,env(safe-area-inset-bottom));width:74px;height:78px;border-radius:24px;background:rgba(255,255,255,.94);font-size:44px;line-height:1}#avIzq{left:14px}#avDer{left:98px}
+#avSalto{right:14px;bottom:max(24px,env(safe-area-inset-bottom));width:98px;height:98px;border-radius:50%;background:#FFC83D;font-size:21px}
+#avAccion{right:14px;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 116px);min-width:112px;max-width:48vw;min-height:56px;border-radius:20px;background:#22A35A;color:#fff;font-size:18px;padding:4px 14px;line-height:1.05;animation:latido 1s ease-in-out infinite}
+#avCambio{left:14px;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 96px);max-width:46vw;min-height:54px;border-radius:20px;background:#fff;font-size:16.5px;padding:4px 14px;line-height:1.05}
+@keyframes latido{50%{scale:1.05}}
+#avObj{position:absolute;left:12px;right:12px;top:calc(max(10px,env(safe-area-inset-top)) + 50px);padding:7px 12px;border-radius:16px;box-shadow:0 4px 0 #111536;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;line-height:1.15;max-width:520px;margin:0 auto;text-align:center}#avObj.nuevo{animation:pop2 .5s}@keyframes pop2{30%{scale:1.07;background:#FFF4D6}}
+#avAviso{position:absolute;left:12px;right:12px;top:calc(max(10px,env(safe-area-inset-top)) + 112px);max-width:520px;margin:0 auto;padding:9px 13px;border-radius:16px;box-shadow:0 4px 0 #111536;font-weight:800;font-size:16px;line-height:1.3;text-align:center;animation:chipIn .3s;z-index:3}#avAviso.ok{background:#DCFCE7}#avAviso.no{background:#FFE4E6}
+#avGlobo{position:absolute;max-width:min(270px,72vw);background:#fff;border:3px solid #111536;border-radius:16px;padding:7px 11px;font-weight:700;font-size:15px;line-height:1.28;color:#2E345E;z-index:2}#avGlobo b{display:block;color:#7A1F2B;font-size:13px}
+#avAyuda{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(24px,env(safe-area-inset-bottom)) + 178px);width:max-content;max-width:86vw;background:#111536;color:#fff;text-align:center}
+#avBarra{position:absolute;left:12px;right:12px;max-width:300px;margin:0 auto;top:calc(max(10px,env(safe-area-inset-top)) + 100px);font-weight:800;font-size:12.5px;text-align:center;color:#111536;z-index:1}#avBarra>div{height:14px;border:3px solid #111536;border-radius:99px;background:#BFDDF0;overflow:hidden}#avBarra i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#F97316,#FFC83D)}#avBarra:not([hidden])~#avAviso{top:calc(max(10px,env(safe-area-inset-top)) + 140px)}
+#avTinte{position:absolute;inset:0;opacity:0;z-index:-1}#avTinte.on{animation:tinte .5s}@keyframes tinte{0%{opacity:.75}100%{opacity:0}}
+@media (min-aspect-ratio:1/1){#avObj,#avAviso{left:0;right:0}#avObj{top:max(10px,env(safe-area-inset-top))}#avAviso{top:72px}#avBarra{top:58px}#avBarra:not([hidden])~#avAviso{top:98px}#avIzq{left:22px}#avDer{left:108px}#avSalto{right:24px}#avAccion{right:136px;bottom:max(28px,env(safe-area-inset-bottom))}#avCambio{left:200px;bottom:max(28px,env(safe-area-inset-bottom));max-width:240px}#avAyuda{bottom:120px}}
+@media (prefers-reduced-motion:reduce){#avAccion,#avObj.nuevo,#avTinte.on{animation:none}}
 .nota2{font-size:13px;font-weight:700;color:#4B5280;margin-top:6px}
 @media (prefers-reduced-motion:reduce){#velo{transition:none}}
 </style>
@@ -495,6 +510,15 @@ html,body{background:var(--cielo)}
   <div id="runTop"><span class="chip">Hojas <span id="hojas"></span><b id="hojasN"></b></span></div>
   <div id="runAyuda" class="chip">Desliza o usa los botones. Con 3 hojas compras una pista.</div>
   <button id="runIzq" type="button" aria-label="Carril izquierdo">‹</button><button id="runDer" type="button" aria-label="Carril derecho">›</button>
+</div>
+<div id="avUI" class="panel" hidden>
+  <div id="avObj" class="card"></div>
+  <div id="avBarra" hidden><span id="avBarraT"></span><div><i id="avBarraF"></i></div></div>
+  <div id="avAviso" class="card" role="status" hidden></div>
+  <div id="avGlobo" hidden></div><div id="avTinte" aria-hidden="true"></div>
+  <div id="avAyuda" class="chip">Mueve con ‹ › y salta. Salta otra vez en el aire para llegar más alto.</div>
+  <button id="avIzq" type="button" aria-label="Izquierda">‹</button><button id="avDer" type="button" aria-label="Derecha">›</button>
+  <button id="avSalto" type="button" aria-label="Saltar">Saltar</button><button id="avAccion" type="button" hidden>Acción</button><button id="avCambio" type="button" hidden>Cambiar</button>
 </div>
 <div id="velo" aria-hidden="true"></div>
 

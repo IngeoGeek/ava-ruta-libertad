@@ -2,7 +2,7 @@
  "formato": "ava-gamificado",
  "version": 2,
  "id": "ruta-libertad-8",
- "revision": 5,
+ "revision": 6,
  "titulo": "Ruta de la Libertad",
  "subtitulo": "La independencia en Colombia",
  "etiqueta": "CIENCIAS SOCIALES · GRADO 7.°",
@@ -669,8 +669,67 @@
        "t": "El puerto está lleno de preguntas. Aquí también se formará una junta, el 10 de agosto de 1810, pero durará pocos meses."
       }
      ],
-     "mision": "Averigua por qué, sin rey, la gente empezó a reunirse para gobernar. Cada prueba que ganes queda en tu morral.",
-     "boton": "¡Voy a averiguarlo!"
+     "mision": "Prende el gran farol de la plaza. Pero ojo: una chispa sola no basta.",
+     "boton": "¡A jugar!"
+    },
+    {
+     "id": "a1",
+     "tipo": "aventura",
+     "nivel": "farol",
+     "titulo": "El farol de la plaza",
+     "insignia": "Guardián del farol",
+     "regla": "Prende el gran farol. Una chispa sola no basta: busca la leña.",
+     "inicio": "Este farol reúne al pueblo. ¡Préndelo con la chispa!",
+     "lenos": [
+      {
+       "t": "El rey está preso",
+       "ok": true,
+       "dice": "Napoleón se llevó preso al rey. ¿Ahora quién manda?",
+       "quien": "Vendedora",
+       "ex": "Sin rey, la gente se preguntó quién mandaba."
+      },
+      {
+       "t": "9 puestos frente a 36",
+       "ok": true,
+       "dice": "¡España tiene 36 puestos y toda América solo 9!",
+       "quien": "Criollo",
+       "ex": "Tener tan pocos representantes causó malestar."
+      },
+      {
+       "t": "Pedimos trato igual",
+       "ok": true,
+       "dice": "Nacimos aquí y nos tratan como si valiéramos menos.",
+       "quien": "Artesano",
+       "ex": "El reclamo de igualdad venía de antes de 1810."
+      },
+      {
+       "t": "Morillo sitia Cartagena",
+       "ok": false,
+       "dice": "Dicen que en 1815 vendrá un general con muchos barcos.",
+       "quien": "Soldado",
+       "ex": "eso pasó en 1815. No pudo causar lo de 1810."
+      },
+      {
+       "t": "La Constitución de Cúcuta",
+       "ok": false,
+       "dice": "En 1821 tendremos una ley para toda la república.",
+       "quien": "Viajero",
+       "ex": "es de 1821. Es una consecuencia, no una causa."
+      }
+     ],
+     "falla": "La chispa se apaga. Sola no basta: le falta leña, y la leña son las causas.",
+     "exito": "¡El farol prende! El pueblo se reúne y se forma la Junta.",
+     "cierre": "La chispa sola se apagó. Con leña, prendió. El 20 de julio la pelea por el florero fue la chispa; las causas ya venían de antes.",
+     "idea": {
+      "q": "En el juego, ¿por qué no prendió el farol al principio?",
+      "ok": "Porque una chispa necesita causas que ya existan",
+      "bad": [
+       "Porque el florero era muy pequeño",
+       "Porque faltaba que llegara Morillo"
+      ],
+      "pista": "Piensa en lo que tuviste que buscar antes de prenderlo.",
+      "ex": "Un hecho pequeño solo desata algo grande cuando hay causas detrás."
+     }
     },
     {
      "id": "e02",
@@ -761,72 +820,6 @@
        "ex": "Un hecho es relevante por lo que desencadena. El 20 de julio no terminó nada, pero abrió el camino."
       }
      ]
-    },
-    {
-     "id": "c1",
-     "tipo": "cadena",
-     "titulo": "La pista de las causas",
-     "insignia": "Constructor de causas",
-     "instruccion": "Elige el bloque que sigue. Si no encaja, se desmorona.",
-     "inicio": "Napoleón invade España",
-     "eslabones": [
-      {
-       "q": "Napoleón invadió España en 1808. ¿Qué pasó con el rey?",
-       "ok": "Fernando VII quedó preso",
-       "bad": [
-        "Fernando VII se fue a vivir a Santafé",
-        "Fernando VII ganó la guerra en un día"
-       ],
-       "pista": "Busca lo que dejó a España sin quien gobernara.",
-       "ex": "Sin rey quedó un vacío: nadie sabía quién debía mandar.",
-       "corto": "El rey queda preso"
-      },
-      {
-       "q": "No hay rey. ¿Qué se preguntó entonces la gente en América?",
-       "ok": "¿Quién gobierna mientras tanto?",
-       "bad": [
-        "¿Quién ganó la batalla de Boyacá?",
-        "¿Dónde murió Simón Bolívar?"
-       ],
-       "pista": "Esos hechos todavía no habían pasado. Ponte en 1808.",
-       "ex": "Esa pregunta llevó a formar juntas en varias ciudades.",
-       "corto": "¿Quién gobierna?"
-      },
-      {
-       "q": "Los criollos ya venían molestos. ¿Por qué?",
-       "ok": "América tenía muy pocos representantes: 9 frente a 36 de España",
-       "bad": [
-        "España les había dado más representantes que a nadie",
-        "Ya eran independientes y no los dejaban celebrar"
-       ],
-       "pista": "Recuerda el reclamo que escribió Camilo Torres en 1809.",
-       "ex": "Pedían igualdad. Todavía no pedían separarse.",
-       "corto": "Malestar criollo"
-      },
-      {
-       "q": "Había un rey preso y mucho malestar. ¿Cuál fue la chispa en Santafé?",
-       "ok": "La pelea por un florero",
-       "bad": [
-        "La llegada de Morillo con su ejército",
-        "La firma de la Constitución de Cúcuta"
-       ],
-       "pista": "Fue algo pequeño que ocurrió en una tienda, junto a la plaza.",
-       "ex": "Una chispa enciende el fuego, pero la leña ya estaba ahí.",
-       "corto": "La chispa: el florero"
-      },
-      {
-       "q": "¿Qué consecuencia tuvo ese mismo día?",
-       "ok": "Se formó una Junta de Gobierno",
-       "bad": [
-        "Terminó la esclavitud",
-        "Se declaró la independencia absoluta"
-       ],
-       "pista": "El acta de ese día todavía nombraba al rey.",
-       "ex": "Fue un primer paso: la Junta gobernó, pero seguía reconociendo a Fernando VII.",
-       "corto": "Junta de Gobierno"
-      }
-     ],
-     "final": "El florero fue la chispa. Las causas venían de antes."
     },
     {
      "id": "e03",
@@ -1006,6 +999,73 @@
      "pensar": "¿Por qué crees que en 1810 todavía reconocían al rey? Escribe tu idea en una o dos frases."
     },
     {
+     "id": "c1",
+     "tipo": "cadena",
+     "titulo": "La pista de las causas",
+     "insignia": "Constructor de causas",
+     "instruccion": "Elige el bloque que sigue. Si no encaja, se desmorona.",
+     "inicio": "Napoleón invade España",
+     "eslabones": [
+      {
+       "q": "Napoleón invadió España en 1808. ¿Qué pasó con el rey?",
+       "ok": "Fernando VII quedó preso",
+       "bad": [
+        "Fernando VII se fue a vivir a Santafé",
+        "Fernando VII ganó la guerra en un día"
+       ],
+       "pista": "Busca lo que dejó a España sin quien gobernara.",
+       "ex": "Sin rey quedó un vacío: nadie sabía quién debía mandar.",
+       "corto": "El rey queda preso"
+      },
+      {
+       "q": "No hay rey. ¿Qué se preguntó entonces la gente en América?",
+       "ok": "¿Quién gobierna mientras tanto?",
+       "bad": [
+        "¿Quién ganó la batalla de Boyacá?",
+        "¿Dónde murió Simón Bolívar?"
+       ],
+       "pista": "Esos hechos todavía no habían pasado. Ponte en 1808.",
+       "ex": "Esa pregunta llevó a formar juntas en varias ciudades.",
+       "corto": "¿Quién gobierna?"
+      },
+      {
+       "q": "Los criollos ya venían molestos. ¿Por qué?",
+       "ok": "América tenía muy pocos representantes: 9 frente a 36 de España",
+       "bad": [
+        "España les había dado más representantes que a nadie",
+        "Ya eran independientes y no los dejaban celebrar"
+       ],
+       "pista": "Recuerda el reclamo que escribió Camilo Torres en 1809.",
+       "ex": "Pedían igualdad. Todavía no pedían separarse.",
+       "corto": "Malestar criollo"
+      },
+      {
+       "q": "Había un rey preso y mucho malestar. ¿Cuál fue la chispa en Santafé?",
+       "ok": "La pelea por un florero",
+       "bad": [
+        "La llegada de Morillo con su ejército",
+        "La firma de la Constitución de Cúcuta"
+       ],
+       "pista": "Fue algo pequeño que ocurrió en una tienda, junto a la plaza.",
+       "ex": "Una chispa enciende el fuego, pero la leña ya estaba ahí.",
+       "corto": "La chispa: el florero"
+      },
+      {
+       "q": "¿Qué consecuencia tuvo ese mismo día?",
+       "ok": "Se formó una Junta de Gobierno",
+       "bad": [
+        "Terminó la esclavitud",
+        "Se declaró la independencia absoluta"
+       ],
+       "pista": "El acta de ese día todavía nombraba al rey.",
+       "ex": "Fue un primer paso: la Junta gobernó, pero seguía reconociendo a Fernando VII.",
+       "corto": "Junta de Gobierno"
+      }
+     ],
+     "final": "El florero fue la chispa. Las causas venían de antes.",
+     "libre": true
+    },
+    {
      "id": "e11",
      "tipo": "cestas",
      "titulo": "Las causas de la independencia",
@@ -1138,8 +1198,94 @@
        "t": "La ciudad sigue fiel al rey. Son dos puertos vecinos con dos decisiones distintas."
       }
      ],
-     "mision": "Lee los documentos como un detective: quién lo escribió, qué dice y qué no dice.",
-     "boton": "¡Voy a averiguarlo!"
+     "mision": "Desarma los rumores con el documento correcto.",
+     "boton": "¡A jugar!"
+    },
+    {
+     "id": "a2",
+     "tipo": "aventura",
+     "nivel": "rumores",
+     "titulo": "Cazador de rumores",
+     "insignia": "Cazador de rumores",
+     "regla": "Lanza el documento que desmiente cada rumor. El papel equivocado los hace crecer.",
+     "inicio": "Los rumores bloquean la ciudad. Solo un documento puede desarmarlos.",
+     "docs": [
+      {
+       "id": "mem",
+       "corto": "Memorial 1809",
+       "t": "Memorial de Camilo Torres, 1809",
+       "dice": "Un criollo pide el mismo trato que los españoles."
+      },
+      {
+       "id": "sfe",
+       "corto": "Acta 1810",
+       "t": "Acta de Santafé, 1810",
+       "dice": "La Junta gobierna, pero reconoce al rey Fernando VII."
+      },
+      {
+       "id": "ctg",
+       "corto": "Acta 1811",
+       "t": "Acta de Cartagena, 1811",
+       "dice": "Cartagena se declara Estado libre e independiente."
+      }
+     ],
+     "rumores": [
+      {
+       "t": "¡En 1810 Santafé echó al rey para siempre!",
+       "doc": "sfe",
+       "pista": "Busca lo que se firmó en Santafé.",
+       "ex": "El acta de 1810 todavía reconoce a Fernando VII."
+      },
+      {
+       "t": "¡Cartagena nunca se declaró independiente!",
+       "doc": "ctg",
+       "pista": "Busca lo que se firmó en Cartagena.",
+       "ex": "En 1811 se declaró Estado libre, soberano e independiente."
+      },
+      {
+       "t": "¡Los criollos no tenían ninguna queja!",
+       "doc": "mem",
+       "pista": "Busca a quien escribió una queja.",
+       "ex": "Camilo Torres reclamó: 9 representantes frente a 36."
+      },
+      {
+       "t": "¡En 1812 Cartagena seguía obedeciendo al rey!",
+       "doc": "ctg",
+       "pista": "¿Qué había firmado Cartagena un año antes?",
+       "ex": "Desde 1811 ya no obedecía al rey."
+      },
+      {
+       "t": "¡En 1809 los criollos ya pedían separarse!",
+       "doc": "mem",
+       "pista": "¿Qué pedía Camilo Torres?",
+       "ex": "En 1809 pedía igualdad, no separación."
+      },
+      {
+       "t": "¡La Junta de Santafé no quería ningún rey!",
+       "doc": "sfe",
+       "pista": "Mira a quién nombraba el acta de Santafé.",
+       "ex": "Aceptaba a Fernando VII, si venía a gobernar aquí."
+      }
+     ],
+     "puerta": "¿Quién presionó a la Junta?",
+     "pueblo": [
+      "Yo salí a la calle con los artesanos.",
+      "En Getsemaní nos juntamos muchos.",
+      "Mi nombre no quedó en el acta."
+     ],
+     "abre": "Ningún papel lo contaba. Con la gente de Getsemaní, la puerta se abre.",
+     "exito": "¡Sin rumores! Y con las voces que faltaban en los papeles.",
+     "cierre": "Cada documento desarmó solo los rumores de los que habla. La última puerta no la abrió ningún papel: hubo que escuchar a la gente.",
+     "idea": {
+      "q": "¿Qué mostró la última puerta?",
+      "ok": "Que los documentos no cuentan todo",
+      "bad": [
+       "Que los documentos siempre mienten",
+       "Que solo importan los que firmaron"
+      ],
+      "pista": "¿Quién te ayudó a abrirla?",
+      "ex": "El acta no nombra a la gente de Getsemaní que presionó. Por eso se buscan más voces."
+     }
     },
     {
      "id": "e04",
@@ -1229,6 +1375,50 @@
        "ex": "La dimensión ética pide entender el contexto de la época y, a la vez, reconocer el daño causado."
       }
      ]
+    },
+    {
+     "id": "e17",
+     "tipo": "cierre",
+     "titulo": "Bitácora: muchos gobiernos",
+     "insignia": "Guardián de 1811",
+     "video": "capsula:m2",
+     "diapositivas": [
+      {
+       "titulo": "Provincias divididas",
+       "texto": "Entre 1811 y 1815 centralistas y federalistas no se pusieron de acuerdo y llegaron a enfrentarse."
+      },
+      {
+       "titulo": "Cartagena, 1811",
+       "texto": "El 11 de noviembre Cartagena se declaró Estado libre, soberano e independiente."
+      },
+      {
+       "titulo": "El pueblo también",
+       "texto": "Una multitud de Getsemaní presionó a la Junta para que firmara la declaración."
+      },
+      {
+       "titulo": "La Reconquista",
+       "texto": "En 1815 llegó Pablo Morillo, sitió Cartagena y recuperó el territorio para el rey."
+      },
+      {
+       "titulo": "Fusilamientos",
+       "texto": "Muchos líderes criollos fueron fusilados, como Francisco José de Caldas en 1816."
+      }
+     ],
+     "ideas": [
+      {
+       "t": "Cambio",
+       "d": "De 1810 a 1811 se pasó de reconocer al rey a declarar la independencia absoluta en Cartagena."
+      },
+      {
+       "t": "Causa probable",
+       "d": "La desunión de las provincias pudo debilitarlas frente al ejército de Morillo."
+      },
+      {
+       "t": "Otras voces",
+       "d": "La independencia no la hicieron solo los firmantes: también la gente de los barrios populares."
+      }
+     ],
+     "pensar": "Si hubieras vivido en 1812, ¿habrías preferido un solo gobierno en Santafé o provincias con más autonomía? ¿Por qué?"
     },
     {
      "id": "e16",
@@ -1333,51 +1523,8 @@
        "autor": "La firmaron los miembros de la Junta de Cartagena el 11 de noviembre de 1811.",
        "limite": "No menciona a Pedro Romero ni a la gente de Getsemaní que presionó para que se firmara."
       }
-     ]
-    },
-    {
-     "id": "e17",
-     "tipo": "cierre",
-     "titulo": "Bitácora: muchos gobiernos",
-     "insignia": "Guardián de 1811",
-     "video": "capsula:m2",
-     "diapositivas": [
-      {
-       "titulo": "Provincias divididas",
-       "texto": "Entre 1811 y 1815 centralistas y federalistas no se pusieron de acuerdo y llegaron a enfrentarse."
-      },
-      {
-       "titulo": "Cartagena, 1811",
-       "texto": "El 11 de noviembre Cartagena se declaró Estado libre, soberano e independiente."
-      },
-      {
-       "titulo": "El pueblo también",
-       "texto": "Una multitud de Getsemaní presionó a la Junta para que firmara la declaración."
-      },
-      {
-       "titulo": "La Reconquista",
-       "texto": "En 1815 llegó Pablo Morillo, sitió Cartagena y recuperó el territorio para el rey."
-      },
-      {
-       "titulo": "Fusilamientos",
-       "texto": "Muchos líderes criollos fueron fusilados, como Francisco José de Caldas en 1816."
-      }
      ],
-     "ideas": [
-      {
-       "t": "Cambio",
-       "d": "De 1810 a 1811 se pasó de reconocer al rey a declarar la independencia absoluta en Cartagena."
-      },
-      {
-       "t": "Causa probable",
-       "d": "La desunión de las provincias pudo debilitarlas frente al ejército de Morillo."
-      },
-      {
-       "t": "Otras voces",
-       "d": "La independencia no la hicieron solo los firmantes: también la gente de los barrios populares."
-      }
-     ],
-     "pensar": "Si hubieras vivido en 1812, ¿habrías preferido un solo gobierno en Santafé o provincias con más autonomía? ¿Por qué?"
+     "libre": true
     },
     {
      "id": "e12",
@@ -1509,8 +1656,79 @@
        "t": "El puerto todavía es del rey. Lo que pase en Boyacá tardará más de un año en cambiar las cosas aquí."
       }
      ],
-     "mision": "Ordena los hechos. Cuando sabes qué pasó antes, entiendes por qué pasó lo demás.",
-     "boton": "¡Voy a averiguarlo!"
+     "mision": "Cruza el páramo y pisa los hechos en su orden.",
+     "boton": "¡A jugar!"
+    },
+    {
+     "id": "a3",
+     "tipo": "aventura",
+     "nivel": "paramo",
+     "titulo": "El paso de Pisba",
+     "insignia": "Caminante del páramo",
+     "regla": "Sube el páramo antes de que te gane el frío. Solo aguanta la piedra de lo que pasó después.",
+     "companeros": [
+      {
+       "n": "Un llanero",
+       "t": "Soy del llano. Nunca había sentido este frío."
+      },
+      {
+       "n": "Un soldado",
+       "t": "Perdí los zapatos en el río. Sigo descalzo."
+      },
+      {
+       "n": "Una mujer de la tropa",
+       "t": "Yo cocino y cuido a los heridos. También voy."
+      }
+     ],
+     "pasos": [
+      {
+       "antes": "la Junta de Santafé",
+       "ok": "Cartagena se independiza",
+       "no": "Batalla de Boyacá",
+       "pista": "La batalla fue mucho después, al final de esta campaña.",
+       "ex": "Cartagena se declaró independiente en 1811, un año después de la Junta."
+      },
+      {
+       "antes": "Cartagena se independiza",
+       "ok": "Morillo sitia Cartagena",
+       "no": "Muere Bolívar",
+       "pista": "Bolívar todavía tenía mucho camino por delante.",
+       "ex": "En 1815 Morillo vino a recuperar lo que se había perdido."
+      },
+      {
+       "antes": "Morillo sitia Cartagena",
+       "ok": "Cruzan el páramo",
+       "no": "La Junta de Santafé",
+       "pista": "La Junta fue el comienzo. Ya la pasaste.",
+       "ex": "En 1819 el ejército salió de los Llanos y subió por Pisba."
+      },
+      {
+       "antes": "cruzan el páramo",
+       "ok": "Pantano de Vargas",
+       "no": "Constitución de Cúcuta",
+       "pista": "Para hacer una Constitución, primero había que ganar.",
+       "ex": "El 25 de julio de 1819, al bajar del páramo."
+      },
+      {
+       "antes": "Pantano de Vargas",
+       "ok": "Puente de Boyacá",
+       "no": "Sitio de Cartagena",
+       "pista": "Ese sitio ya había pasado, en 1815.",
+       "ex": "El 7 de agosto de 1819 quedó abierto el camino a Santafé."
+      }
+     ],
+     "exito": "¡Cruzaron! El camino a Santafé quedó abierto.",
+     "cierre": "Pisaste cada hecho en su orden y el camino aguantó. Y cuando otros te acompañaron, el frío avanzó más despacio.",
+     "idea": {
+      "q": "¿Qué te mostró el frío del páramo?",
+      "ok": "Que la victoria costó esfuerzo de mucha gente",
+      "bad": [
+       "Que Bolívar ganó él solo",
+       "Que cruzar fue fácil y rápido"
+      ],
+      "pista": "¿Qué cambió cuando ibas acompañado?",
+      "ex": "La campaña la hicieron llaneros, soldados y mujeres. Muchos nombres no se conocen."
+     }
     },
     {
      "id": "e05",
@@ -1765,8 +1983,56 @@
        "t": "El 31 de diciembre de 1822 empezó en Ciénaga otra rebelión a favor del rey. No todos estaban de acuerdo con el cambio."
       }
      ],
-     "mision": "Conoce las razones de las dos orillas. No se trata de decir quién era bueno, sino de entender por qué pensaban así.",
-     "boton": "¡Voy a averiguarlo!"
+     "mision": "Recorre el puerto con los ojos de dos personas que no pensaban igual.",
+     "boton": "¡A jugar!"
+    },
+    {
+     "id": "a4",
+     "tipo": "aventura",
+     "nivel": "miradas",
+     "titulo": "Dos miradas, un puerto",
+     "insignia": "Quien mira con otros ojos",
+     "regla": "Hay caminos que solo se ven con los ojos del otro. Cambia de mirada para avanzar.",
+     "miradas": [
+      {
+       "n": "Rosa",
+       "dice": "Soy de Mamatoco. Con el rey conservamos nuestro cacique.",
+       "r": [
+        "Conservar nuestro cacique",
+        "Pagar menos tributo",
+        "Decidir en nuestro pueblo",
+        "Que acabe la guerra"
+       ],
+       "muro": "Cartagena nos quiere mandar",
+       "muroTxt": "Para mí, esa ciudad es una pared. ¿Y para el otro?",
+       "fin": "Yo quería que mi pueblo siguiera decidiendo."
+      },
+      {
+       "n": "Tomás",
+       "dice": "Soy artesano. Quiero que nos gobernemos desde aquí.",
+       "r": [
+        "Gobernarnos desde aquí",
+        "Que nos escuchen",
+        "Tener nuestras leyes",
+        "Que acabe la guerra"
+       ],
+       "fin": "Yo quería que nos escucharan. Los dos queríamos vivir mejor."
+      }
+     ],
+     "cofre": "El tributo bajó de 4 a 2 pesos",
+     "cofreTxt": "El papel dice: después de 1813, el tributo bajó de 4 a 2 pesos. Rosa tenía razones.",
+     "exito": "El mismo puerto, dos miradas. Hacían falta las dos.",
+     "cierre": "Con una sola mirada el camino se cortaba. Rosa y Tomás son inventados, pero sus razones se parecen a las que cuentan los historiadores.",
+     "idea": {
+      "q": "¿Por qué tuviste que cambiar de mirada?",
+      "ok": "Porque cada grupo veía razones que el otro no veía",
+      "bad": [
+       "Porque Rosa estaba equivocada",
+       "Porque los dos querían exactamente lo mismo"
+      ],
+      "pista": "¿Qué aparecía al cambiar?",
+      "ex": "Entender no es darle la razón a uno. Es ver por qué cada quien escogió su camino."
+     }
     },
     {
      "id": "e07",
@@ -1844,6 +2110,50 @@
        "ex": "Antonio Núñez era cacique de Mamatoco. Labatut, en cambio, mandaba las tropas de Cartagena que habían tomado la ciudad."
       }
      ]
+    },
+    {
+     "id": "e23",
+     "tipo": "cierre",
+     "titulo": "Bitácora: dos orillas",
+     "insignia": "Guardián de las otras voces",
+     "video": "capsula:m4",
+     "diapositivas": [
+      {
+       "titulo": "Santa Marta realista",
+       "texto": "Santa Marta se mantuvo fiel al rey y solo pasó a los patriotas en noviembre de 1820."
+      },
+      {
+       "titulo": "Los indígenas de Mamatoco",
+       "texto": "En 1813, dirigidos por el cacique Antonio Núñez, recuperaron Santa Marta para el rey."
+      },
+      {
+       "titulo": "Pedro Romero",
+       "texto": "Herrero de Getsemaní: encabezó a los lanceros que presionaron a la Junta de Cartagena en 1811."
+      },
+      {
+       "titulo": "Policarpa Salavarrieta",
+       "texto": "Espía y mensajera de los patriotas, fusilada en Santafé en 1817."
+      },
+      {
+       "titulo": "Antonia Santos",
+       "texto": "Apoyó a la guerrilla de Coromoro. Su fusilamiento en 1819 provocó la Batalla de Pienta."
+      }
+     ],
+     "ideas": [
+      {
+       "t": "Perspectiva",
+       "d": "Cada grupo tenía sus razones: los indígenas de Mamatoco buscaban defender su autonomía."
+      },
+      {
+       "t": "Evidencia",
+       "d": "Cuando las fuentes no coinciden, se comparan y se buscan más pruebas."
+      },
+      {
+       "t": "Hecho u opinión",
+       "d": "Un hecho se comprueba con fuentes; una opinión es lo que alguien piensa."
+      }
+     ],
+     "pensar": "¿De cuál de estas personas o comunidades te gustaría que se hablara más en tu colegio? ¿Por qué?"
     },
     {
      "id": "b1",
@@ -1926,51 +2236,8 @@
        "q": "Ahora escribe una razón de quienes querían la república.",
        "inicio": "Otras personas querían la república porque"
       }
-     ]
-    },
-    {
-     "id": "e23",
-     "tipo": "cierre",
-     "titulo": "Bitácora: dos orillas",
-     "insignia": "Guardián de las otras voces",
-     "video": "capsula:m4",
-     "diapositivas": [
-      {
-       "titulo": "Santa Marta realista",
-       "texto": "Santa Marta se mantuvo fiel al rey y solo pasó a los patriotas en noviembre de 1820."
-      },
-      {
-       "titulo": "Los indígenas de Mamatoco",
-       "texto": "En 1813, dirigidos por el cacique Antonio Núñez, recuperaron Santa Marta para el rey."
-      },
-      {
-       "titulo": "Pedro Romero",
-       "texto": "Herrero de Getsemaní: encabezó a los lanceros que presionaron a la Junta de Cartagena en 1811."
-      },
-      {
-       "titulo": "Policarpa Salavarrieta",
-       "texto": "Espía y mensajera de los patriotas, fusilada en Santafé en 1817."
-      },
-      {
-       "titulo": "Antonia Santos",
-       "texto": "Apoyó a la guerrilla de Coromoro. Su fusilamiento en 1819 provocó la Batalla de Pienta."
-      }
      ],
-     "ideas": [
-      {
-       "t": "Perspectiva",
-       "d": "Cada grupo tenía sus razones: los indígenas de Mamatoco buscaban defender su autonomía."
-      },
-      {
-       "t": "Evidencia",
-       "d": "Cuando las fuentes no coinciden, se comparan y se buscan más pruebas."
-      },
-      {
-       "t": "Hecho u opinión",
-       "d": "Un hecho se comprueba con fuentes; una opinión es lo que alguien piensa."
-      }
-     ],
-     "pensar": "¿De cuál de estas personas o comunidades te gustaría que se hablara más en tu colegio? ¿Por qué?"
+     "libre": true
     },
     {
      "id": "e19",
@@ -2383,8 +2650,67 @@
        "t": "Las calles son las mismas y el puerto es el mismo. Algo cambió, pero ¿cambió para todos?"
       }
      ],
-     "mision": "Compara la plaza antes y después. Busca qué cambió, qué siguió igual y para quién.",
-     "boton": "¡Voy a averiguarlo!"
+     "mision": "Averigua por qué la puerta de la república no se abre para todos.",
+     "boton": "¡A jugar!"
+    },
+    {
+     "id": "a5",
+     "tipo": "aventura",
+     "nivel": "torre",
+     "titulo": "La torre de los años",
+     "insignia": "Subidor de años",
+     "regla": "La puerta de la república no se abre para todos. Sube por las leyes que faltan: la altura son los años.",
+     "desde": 1821,
+     "puerta": "La república",
+     "personas": [
+      {
+       "n": "Don Vicente",
+       "t": "Tengo tierras y sé leer. Yo puedo votar."
+      },
+      {
+       "n": "José",
+       "t": "Mi mamá es esclavizada. Nací en 1822. ¿Soy libre?"
+      },
+      {
+       "n": "María",
+       "t": "Soy la mamá de José. A mí la ley no me liberó."
+      },
+      {
+       "n": "Manuela",
+       "t": "Ayudé en la guerra. ¿Por qué no puedo votar?"
+      }
+     ],
+     "leyes": [
+      {
+       "a": 1840,
+       "corto": "José 1840",
+       "t": "José cumple 18 años. Según la ley de 1821, ya no trabaja para el dueño de su mamá."
+      },
+      {
+       "a": 1852,
+       "corto": "Libertad 1852",
+       "t": "Desde el 1 de enero, María y todas las personas esclavizadas son libres."
+      },
+      {
+       "a": 1957,
+       "corto": "Voto 1957",
+       "t": "Las mujeres votan por primera vez en todo el país. Manuela ya no vivía para verlo."
+      }
+     ],
+     "entra": "Entra Don Vicente: tiene propiedad. A los demás la puerta no se les abre.",
+     "porque": "La república ya nació, pero José, María y Manuela siguen afuera.",
+     "exito": "La libertad no llegó a todos al mismo tiempo.",
+     "cierre": "Don Vicente entró en un segundo. Para que entrara Manuela tuviste que subir 136 años. Esa subida larga es lo que tardaron los derechos.",
+     "idea": {
+      "q": "¿Qué significaba la altura de la torre?",
+      "ok": "El tiempo que tardaron los derechos en llegar",
+      "bad": [
+       "La riqueza de cada persona",
+       "El número de batallas ganadas"
+      ],
+      "pista": "¿Qué número cambiaba mientras subías?",
+      "ex": "La independencia cambió el gobierno rápido. Los derechos llegaron poco a poco y no a todos a la vez."
+     }
     },
     {
      "id": "e24",
@@ -2564,6 +2890,50 @@
      ]
     },
     {
+     "id": "e29",
+     "tipo": "cierre",
+     "titulo": "Bitácora: ¿libres todos?",
+     "insignia": "Guardián de la república",
+     "video": "capsula:m5",
+     "diapositivas": [
+      {
+       "titulo": "Nace Colombia",
+       "texto": "El 17 de diciembre de 1819 la Ley Fundamental unió a Venezuela y la Nueva Granada."
+      },
+      {
+       "titulo": "Una Constitución",
+       "texto": "El 30 de agosto de 1821 se firmó en Cúcuta la Constitución de la república."
+      },
+      {
+       "titulo": "La guerra sigue",
+       "texto": "Santa Marta pasó a los patriotas en 1820 y Cartagena en 1821."
+      },
+      {
+       "titulo": "¿Libres todos?",
+       "texto": "En 1821 los hijos de mujeres esclavizadas nacían libres, con condiciones. La libertad de todos llegó en 1852."
+      },
+      {
+       "titulo": "Votar",
+       "texto": "Para votar había que tener propiedad u oficio útil. Las mujeres votaron por primera vez en 1957."
+      }
+     ],
+     "ideas": [
+      {
+       "t": "Cambio",
+       "d": "Se dejó de obedecer al rey y hubo una Constitución propia."
+      },
+      {
+       "t": "Continuidad",
+       "d": "La esclavitud y muchas desigualdades siguieron por años."
+      },
+      {
+       "t": "Ética",
+       "d": "Vale preguntarse si era justo compensar a los dueños y no a las personas esclavizadas."
+      }
+     ],
+     "pensar": "Para ti, ¿la independencia significó libertad para todas las personas? Explica tu respuesta con un ejemplo."
+    },
+    {
      "id": "l1",
      "tipo": "lente",
      "titulo": "La plaza, antes y después",
@@ -2642,51 +3012,8 @@
        "quien_ve": "artesana",
        "ex": "Muchas ayudaron en la guerra, como Policarpa. Aun así, votaron por primera vez en 1957."
       }
-     ]
-    },
-    {
-     "id": "e29",
-     "tipo": "cierre",
-     "titulo": "Bitácora: ¿libres todos?",
-     "insignia": "Guardián de la república",
-     "video": "capsula:m5",
-     "diapositivas": [
-      {
-       "titulo": "Nace Colombia",
-       "texto": "El 17 de diciembre de 1819 la Ley Fundamental unió a Venezuela y la Nueva Granada."
-      },
-      {
-       "titulo": "Una Constitución",
-       "texto": "El 30 de agosto de 1821 se firmó en Cúcuta la Constitución de la república."
-      },
-      {
-       "titulo": "La guerra sigue",
-       "texto": "Santa Marta pasó a los patriotas en 1820 y Cartagena en 1821."
-      },
-      {
-       "titulo": "¿Libres todos?",
-       "texto": "En 1821 los hijos de mujeres esclavizadas nacían libres, con condiciones. La libertad de todos llegó en 1852."
-      },
-      {
-       "titulo": "Votar",
-       "texto": "Para votar había que tener propiedad u oficio útil. Las mujeres votaron por primera vez en 1957."
-      }
      ],
-     "ideas": [
-      {
-       "t": "Cambio",
-       "d": "Se dejó de obedecer al rey y hubo una Constitución propia."
-      },
-      {
-       "t": "Continuidad",
-       "d": "La esclavitud y muchas desigualdades siguieron por años."
-      },
-      {
-       "t": "Ética",
-       "d": "Vale preguntarse si era justo compensar a los dueños y no a las personas esclavizadas."
-      }
-     ],
-     "pensar": "Para ti, ¿la independencia significó libertad para todas las personas? Explica tu respuesta con un ejemplo."
+     "libre": true
     },
     {
      "id": "e26",
@@ -2927,7 +3254,7 @@
   },
   {
    "id": "p02",
-   "est": "c1",
+   "est": "a1",
    "ico": "carta",
    "t": "El reclamo de Camilo Torres",
    "d": "España tenía 36 representantes y toda América solo 9."
@@ -2941,7 +3268,7 @@
   },
   {
    "id": "p04",
-   "est": "e16",
+   "est": "a2",
    "ico": "gente",
    "t": "La multitud de Getsemaní",
    "d": "Artesanos y trabajadores presionaron a la Junta de Cartagena."
@@ -2955,7 +3282,7 @@
   },
   {
    "id": "p06",
-   "est": "e06",
+   "est": "a3",
    "ico": "batalla",
    "t": "La batalla de Boyacá",
    "d": "El 7 de agosto de 1819 quedó abierto el camino a Santafé."
@@ -2969,7 +3296,7 @@
   },
   {
    "id": "p08",
-   "est": "b1",
+   "est": "a4",
    "ico": "carta",
    "t": "El tributo baja",
    "d": "Después de 1813 pasó de 4 a 2 pesos."
@@ -2997,7 +3324,7 @@
   },
   {
    "id": "p12",
-   "est": "l1",
+   "est": "a5",
    "ico": "carta",
    "t": "Libres en 1852",
    "d": "Solo ese año terminó la esclavitud para todas las personas."

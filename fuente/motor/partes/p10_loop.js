@@ -23,6 +23,7 @@ function loop(now) {
   else if (S.mode === 'ruta') { updateRuta(dt); renderer.render(sceneM, cam); }
   else if (S.mode === 'race') { updateRace(dt); renderer.render(sceneR, cam); }
   else if (S.mode === 'puente') { updateBridge(dt); renderer.render(sceneP, cam); }
+  else if (S.mode === 'aventura') { updateAventura(dt); if (AV.w) renderer.render(AV.w.s, cam); }
   else if (S.mode === 'mini' && ESC3D) { ESC3D.update(dt); if (ESC3D.render) ESC3D.render(); else renderer.render(ESC3D.scene, cam); }
   else if (S.mode === 'museo') { updateMuseo(dt); renderer.render(museoScene, cam); }
   else if (S.mode === 'camar') { updateCamAR(dt); if (camTex) { const v = $('arVideo'); if (v.videoWidth) coverFit(camTex, v.videoWidth, v.videoHeight); camScene.background = camTex; } else camScene.background = new THREE.Color(0x1B1530); renderer.render(camScene, cam); }

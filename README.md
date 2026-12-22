@@ -8,20 +8,20 @@ Ambiente virtual de aprendizaje gamificado sobre la Independencia de Colombia pa
 | `creador/` | Aplicativo maestro para docentes (crear, adaptar y empaquetar ambientes) | https://ingeogeek.github.io/ava-ruta-libertad/creador/ |
 | `descargas/` | Proyecto `.json` de la Ruta, versiones de un solo archivo y código de la hoja (Apps Script) | |
 
-## Contenido de la Ruta (versión 5, grado séptimo, juego individual)
+## Contenido de la Ruta (versión 6, grado séptimo, juego individual)
 
 Una gran pregunta recorre el juego: **¿por qué en la independencia no todos querían lo mismo?** El estudiante la responde al final con las pruebas que reunió en su morral.
 
-| Módulo | Habilidad | Reto nuevo |
+| Módulo | Habilidad | Se aprende jugando |
 |---|---|---|
-| 1. El rey está preso (Santafé) | Causas y consecuencias | Pista de las causas: el bloque que no encaja se desmorona |
-| 2. Una patria, muchos gobiernos (Cartagena) | Leer fuentes | El Archivo: quién lo escribió, qué dice y qué no dice |
-| 3. El camino a Boyacá (Llanos y páramo) | Ordenar en el tiempo | Puente del tiempo con pistas de relación y museo |
-| 4. Santa Marta entre dos orillas | Entender otras miradas | La balsa: solo navega si lleva las dos miradas |
-| 5. ¿Libres todos? | Cambio y continuidad | La misma plaza, antes y después |
+| 1. El rey está preso (Santafé) | Causas y consecuencias | El farol de la plaza: una chispa sin leña no prende |
+| 2. Una patria, muchos gobiernos (Cartagena) | Leer fuentes | Cazador de rumores: cada documento desarma lo que contradice |
+| 3. El camino a Boyacá (Llanos y páramo) | Ordenar en el tiempo | El paso de Pisba: solo aguanta la piedra de lo que pasó después |
+| 4. Santa Marta entre dos orillas | Entender otras miradas | Dos miradas: hay caminos que solo se ven con los ojos del otro |
+| 5. ¿Libres todos? | Cambio y continuidad | La torre de los años: la altura es lo que tardó cada derecho |
 | 6. El cabildo de las voces | Responder con pruebas | Cabildo individual y vitrina final |
 
-Son 28 estaciones obligatorias y 11 de práctica libre. Cada módulo abre con un barco que trae una noticia a Santa Marta. La carrera ya no premia la rapidez: se corre, se lee sin reloj y después se salta.
+Son 29 estaciones de ruta y 15 de práctica libre. Cada módulo abre con un barco que trae una noticia a Santa Marta. La carrera ya no premia la rapidez: se corre, se lee sin reloj y después se salta.
 
 Los lugares en 3D (`ruta-libertad/modelos/`) se modelaron en Blender con las rutinas de `fuente/modelos/`. Son recreaciones propias; las fotografías consultadas sirvieron solo para las proporciones. No se tomó ningún dato de Google Earth, porque sus condiciones no permiten extraer su 3D ni calcarlo.
 

@@ -29,6 +29,7 @@ const TIPOS = {
   puente: { n: 'Puente del tiempo', c: '#C08A4E', d: 'Ordenar hechos del más antiguo al más reciente.' },
   museo: { n: 'Museo', c: '#7A1F2B', d: 'Seis salas 3D de la Independencia con realidad aumentada.' },
   cierre: { n: 'Cierre del módulo', c: '#7C3AED', d: 'Cápsula de resumen (video o presentación narrada), ideas clave, repaso de los errores del módulo y una pregunta para pensar.' },
+  aventura: { n: 'Aventura de plataformas', c: '#E4572E', d: 'Nivel para correr y saltar donde la regla es la idea: farol (causas), rumores (fuentes), páramo (tiempo), miradas (perspectiva) o torre (cambio). Se editan los textos; el recorrido es fijo.' },
   noticia: { n: 'Noticia (llega el barco)', c: '#1D6F8F', d: 'Un barco trae una noticia en textos cortos y le da al estudiante una misión.' },
   cadena: { n: 'Pista de las causas', c: '#D9622B', d: 'Bloques de causa y consecuencia: el que no encaja se desmorona y aparece una pista.' },
   balsa: { n: 'La balsa de las dos orillas', c: '#0F8B8D', d: 'Clasificar razones de dos miradas, probarlas y escribir una frase de cada una.' },
@@ -38,6 +39,7 @@ const TIPOS = {
 };
 // valores de partida de los retos de la versión 5
 const RETOS = {
+  aventura: () => { const e = PLANTILLA.modulos.flatMap((m) => m.estaciones).find((x) => x.tipo === 'aventura') || {}; const { id, tipo, titulo, insignia, libre, ...r } = clone(e); return r; },
   noticia: () => ({ textos: [{ quien: 'El mensajero', t: '' }], mision: '', boton: '¡Vamos!' }),
   cadena: () => ({ instruccion: 'Elige el bloque que sigue. Si no encaja, se desmorona.', inicio: '', eslabones: [{ q: '¿Qué pasó por eso?', ok: '', bad: ['', ''], pista: '', ex: '', corto: '' }], final: '' }),
   balsa: () => ({ instruccion: '', pregunta: '¿Quién pudo dar esta razón?', orillas: ['Orilla 1', 'Orilla 2'], cajas: [{ t: '', l: 0, ex: '' }], pruebas: [{ lado: 0, q: '', ok: '', bad: ['', ''], pista: '', ex: '' }], frases: [{ q: '', inicio: '' }] }),
@@ -47,7 +49,7 @@ const RETOS = {
 };
 const MAT_TIPOS = { texto: 'Lectura', linea: 'Línea de tiempo', fuente: 'Fuente primaria', enlace: 'Enlace a una página', video: 'Video (enlace)' };
 const NIVELES_LECT = { literal: 'Literal (lo que dice el texto)', inferencial: 'Inferencial (lo que se deduce)', critico: 'Crítico (opinar con argumentos)' };
-const MAX_EST = 40;
+const MAX_EST = 60;
 const ETIQUETAS = ['HECHOS', 'LÍNEA DE TIEMPO', 'PERSONAJES', 'CONCEPTOS', 'RELEVANCIA HISTÓRICA', 'FUENTES COMO EVIDENCIA', 'CAMBIO Y CONTINUIDAD', 'CAUSA → CONSECUENCIA', 'PERSPECTIVA HISTÓRICA', 'DIMENSIÓN ÉTICA', 'OTRAS PERSPECTIVAS', 'FUENTES'];
 const SOMBREROS = { ninguno: 'Sin sombrero', vueltiao: 'Sombrero vueltiao (Caribe)', aguadeno: 'Sombrero aguadeño (paisa)', fieltro: 'Sombrero de fieltro (Boyacá)', llanero: 'Sombrero llanero', paja: 'Sombrero de paja', gorro_lana: 'Gorro de lana (páramo)', panoleta: 'Pañoleta', gorra: 'Gorra', boina: 'Boina', casco_minero: 'Casco minero con lámpara', casco_obra: 'Casco de obra', birrete: 'Birrete de grado', copa: 'Sombrero de copa', chaco: 'Chacó militar' };
 const PRENDAS = { ninguna: 'Ninguna', poncho: 'Poncho al hombro (paisa)', panuelo: 'Pañuelo rabo de gallo (llanero)', pollera: 'Pollera (falda amplia)', chaleco: 'Chaleco', bata: 'Bata (laboratorio o salud)' };
@@ -218,7 +220,7 @@ function xpMax() {
     if (e.tipo === 'encuesta') s += +pt.encuesta || 0;
     if (e.tipo === 'lectura') s += +pt.lectura || 0;
     if (e.tipo === 'carrera') s += Math.min(10, (e.preguntas || []).length) * ((+pt.acierto || 0) + (+pt.rapidez || 0) * (+e.tiempo || 15) * 0.6);
-    if (e.tipo === 'puente') s += +pt.puente || 0; if (e.tipo === 'cadena') s += (e.eslabones || []).length * (+pt.acierto || 0) + mj; if (e.tipo === 'cabildo') s += (e.rondas || []).length * (+pt.acierto || 0) + mj; if (e.tipo === 'balsa') s += (e.cajas || []).length * it * 2 + (e.pruebas || []).length * (+pt.acierto || 0) + mj; if (e.tipo === 'lente') s += (e.elementos || []).length * it * 3 + mj; if (e.tipo === 'vitrina') s += (+pt.acierto || 0) + mj; if (e.tipo === 'noticia') s += +pt.noticia || 0;
+    if (e.tipo === 'puente') s += +pt.puente || 0; if (e.tipo === 'cadena') s += (e.eslabones || []).length * (+pt.acierto || 0) + mj; if (e.tipo === 'cabildo') s += (e.rondas || []).length * (+pt.acierto || 0) + mj; if (e.tipo === 'balsa') s += (e.cajas || []).length * it * 2 + (e.pruebas || []).length * (+pt.acierto || 0) + mj; if (e.tipo === 'lente') s += (e.elementos || []).length * it * 3 + mj; if (e.tipo === 'vitrina') s += (+pt.acierto || 0) + mj; if (e.tipo === 'aventura') s += 5 * (+pt.acierto || 0); if (e.tipo === 'noticia') s += +pt.noticia || 0;
     if (e.tipo === 'museo') s += (+pt.museo || 0) * 6;
     if (e.tipo === 'cierre') s += (+pt.cierre || 0) + it * 1.5 + Math.min(6, (e.ideas || []).filter((x) => x.t).length) * it / 2 + (e.pensar ? it * 2 : 0) + 3 * it;
     const n = e.tipo === 'cestas' ? Math.min(24, (e.items || []).filter((x) => x.t).length) : e.tipo === 'parejas' ? Math.min(8, (e.pares || []).filter((x) => x.a && x.b).length) : e.tipo === 'vf' ? Math.min(15, (e.afirmaciones || []).filter((x) => x.t).length) : e.tipo === 'completar' ? huecos(e.texto).length : 0;
@@ -480,11 +482,11 @@ function editorEstacion(p, m, s) {
   c2.append(acts); p.append(c2);
 }
 // editor general de los retos: recorre los datos de la estación y muestra un campo para cada texto
-const CAMPO_N = { textos: 'Textos', quien: 'Quién habla', t: 'Texto', mision: 'Misión', boton: 'Texto del botón', instruccion: 'Instrucción', inicio: 'Inicio', eslabones: 'Bloques', q: 'Pregunta', ok: 'Respuesta correcta', bad: 'Respuestas falsas', pista: 'Pista', ex: 'Explicación', corto: 'Nombre corto del bloque', final: 'Frase final', pregunta: 'Pregunta guía', orillas: 'Orillas', cajas: 'Razones', l: 'Orilla (0, 1 o 2 = las dos)', pruebas: 'Pruebas', lado: 'Orilla (0 o 1)', frases: 'Frases para escribir', epocas: 'Épocas', elementos: 'Pistas', antes: 'Antes', despues: 'Después', r: 'Respuesta (0 cambió, 1 siguió igual, 2 solo para algunos)', quien_ve: 'Personaje que se muestra', para: '¿Para quién?', rondas: 'Personas', pj: 'Personaje (cabildante, miliciano, indigena, esclavizada)', nombre: 'Nombre', dice: 'Lo que dice', pide: 'Qué se pide' };
+const CAMPO_N = { nivel: 'Nivel (farol, rumores, paramo, miradas o torre)', regla: 'Regla del juego', lenos: 'Leños', dice: 'Lo que dice', falla: 'Aviso cuando la chispa se apaga', exito: 'Aviso al ganar', cierre: 'Lo que pasó en el juego', idea: 'Pregunta después de jugar', docs: 'Documentos', rumores: 'Rumores', doc: 'Código del documento que lo desmiente', puerta: 'Letrero de la puerta', pueblo: 'Frases de la gente', abre: 'Aviso al abrir', companeros: 'Compañeros', n: 'Nombre', pasos: 'Pasos', no: 'Opción falsa', miradas: 'Miradas', muro: 'Letrero del muro', muroTxt: 'Lo que dice ante el muro', fin: 'Lo que dice al final', cofre: 'Prueba del cofre', cofreTxt: 'Texto del cofre', desde: 'Año inicial', personas: 'Personas', leyes: 'Leyes', a: 'Año', entra: 'Aviso de entrada', porque: 'Aviso después de entrar', textos: 'Textos', quien: 'Quién habla', t: 'Texto', mision: 'Misión', boton: 'Texto del botón', instruccion: 'Instrucción', inicio: 'Inicio', eslabones: 'Bloques', q: 'Pregunta', ok: 'Respuesta correcta', bad: 'Respuestas falsas', pista: 'Pista', ex: 'Explicación', corto: 'Nombre corto del bloque', final: 'Frase final', pregunta: 'Pregunta guía', orillas: 'Orillas', cajas: 'Razones', l: 'Orilla (0, 1 o 2 = las dos)', pruebas: 'Pruebas', lado: 'Orilla (0 o 1)', frases: 'Frases para escribir', epocas: 'Épocas', elementos: 'Pistas', antes: 'Antes', despues: 'Después', r: 'Respuesta (0 cambió, 1 siguió igual, 2 solo para algunos)', quien_ve: 'Personaje que se muestra', para: '¿Para quién?', rondas: 'Personas', pj: 'Personaje (cabildante, miliciano, indigena, esclavizada)', nombre: 'Nombre', pide: 'Qué se pide' };
 function editorReto(c, o, dentro) {
   if (!dentro && o.tipo === 'cabildo') c.append(el('p', 'hint', 'Las respuestas son códigos de pruebas del morral: ' + ((P.pruebas || []).map((x) => `${x.id} = ${x.t}`).join(' · ') || 'este proyecto no tiene pruebas') + '.'));
   Object.keys(o).forEach((k) => { if (['id', 'tipo', 'titulo', 'insignia', 'libre'].includes(k) && !dentro) return; const v = o[k], n = CAMPO_N[k] || k;
-    if (typeof v === 'number') c.append(campo(n, o, k, { tipo: 'number', min: 0, max: 2 }));
+    if (typeof v === 'boolean') c.append(check(k === 'ok' ? 'Es leña buena (causa de antes)' : n, o, k)); else if (typeof v === 'number') c.append(campo(n, o, k, { tipo: 'number', min: 0, max: ['a', 'desde'].includes(k) ? 2100 : 2 }));
     else if (typeof v === 'string') c.append(campo(n, o, k, v.length > 60 || ['t', 'dice', 'mision', 'ex', 'pista', 'q'].includes(k) ? { tipo: 'area', filas: 2, max_len: 600 } : { max_len: 200 }));
     else if (Array.isArray(v) && v.every((x) => typeof x === 'string')) { const tx = { t: v.join('\n') }; c.append(campo(n + ' (una por línea)', tx, 't', { tipo: 'area', filas: Math.max(2, v.length), on: (z) => { o[k] = String(z).split('\n').map((x) => x.trim()).filter(Boolean); } })); }
     else if (Array.isArray(v)) { c.append(el('h3', '', n)); v.forEach((x, i) => { const b = itemBox(`${n} ${i + 1}`, filaAcciones(v, i)); editorReto(b, x, true); c.append(b); }); const mod = v[0] ? JSON.parse(JSON.stringify(v[0], (kk, z) => (typeof z === 'string' ? '' : z))) : null; if (mod) c.append(boton('+ Agregar', () => { v.push(clone(mod)); cambio(); pintar(); }, 'sb add')); }

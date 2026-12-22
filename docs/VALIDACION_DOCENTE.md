@@ -1,4 +1,4 @@
-# Lista de validación para la licenciada del equipo (versión 5)
+# Lista de validación para la licenciada del equipo (versiones 5 y 6)
 
 El contenido nuevo se escribió a partir de las lecturas de la versión 4, que también siguen pendientes de validación, y de fuentes secundarias. Antes de usarlo con estudiantes conviene revisar estos puntos.
 
@@ -13,6 +13,17 @@ El contenido nuevo se escribió a partir de las lecturas de la versión 4, que t
 | La balsa | Santa Marta y Cartagena eran puertos rivales desde antes | Redacción |
 | Archivo | «No menciona a Pedro Romero» (acta de Cartagena) y «casi todos criollos» (Junta de Santafé) | Contrastar con los documentos completos |
 | Lectura del módulo 2 | Muchos historiadores prefieren no usar el nombre «Patria Boba» | Redacción |
+
+## Hechos agregados en la versión 6 (aventuras)
+
+| Dónde | Afirmación | Qué revisar |
+|---|---|---|
+| La torre de los años | José, nacido en 1822, deja de trabajar para el dueño de su madre a los 18 años, en 1840 | Es lo que decía la ley de 1821. Revisar si en la práctica se cumplió y si leyes posteriores alargaron ese plazo |
+| La torre de los años | Las mujeres votan por primera vez en todo el país en 1957 | Redacción |
+| El paso de Pisba | Mujeres acompañaron a la tropa cocinando y cuidando heridos; soldados cruzaron descalzos | Fuente y redacción |
+| Cazador de rumores | Cada rumor lo desmiente un solo documento | Que ningún otro documento también sirva |
+
+Rosa, Tomás, José, María, Manuela y Don Vicente son inventados. En la torre no se juega como una persona esclavizada: el estudiante busca las leyes que faltaban.
 
 ## Voces inventadas
 
