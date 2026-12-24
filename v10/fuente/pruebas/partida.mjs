@@ -1,0 +1,3 @@
+// Juega la partida completa. ERR es la proporción de respuestas equivocadas: ERR=0.35 node pruebas/arnes.mjs pruebas/partida.mjs 390 844 1
+import { prepara, juega, entra } from './robot.mjs';
+export default async (p, { foto }) => { const e = +(process.env.ERR || 0); await entra(p, 'Robot ' + e); await prepara(p, { vel: 8 }); const r = await juega(p, { errores: e, hasta: 6, seg: 240, foto }); console.log(JSON.stringify(await p.evaluate(() => { const P = __J.est.p; return { sellos: P.sellos.length, puntos: P.puntos, pruebas: P.pruebas.length, reg: P.reg.length, credibilidad: P.credibilidad, trampas: P.trampas, fin: P.fin }; }))); };

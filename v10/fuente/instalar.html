@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>Instalar Ruta de la Libertad</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Código QR y pasos para instalar Ruta de la Libertad en el celular, sin tienda y sin cuenta.">
+<meta name="theme-color" content="#12183A">
+<link rel="icon" href="../iconos/icono-192.png">
+<style>/*FUENTES*/
+:root{--tinta:#12183A;--oro:#FFC93C;--teja:#D9512A;--teal:#1F7A80;--crema:#FFF8E8;--papel:#FBEBC4}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--tinta)}body{margin:0;font:700 18px/1.42 Nunito,system-ui,sans-serif;color:var(--tinta);background:var(--tinta);min-height:100svh}
+h1,h2,.bt,.n{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;line-height:1.05;margin:0}p,ol{margin:0}
+header{position:relative;min-height:min(46svh,430px);background:#5DB4DA url(../arte/portada.webp) 50% 100%/cover;display:flex;align-items:flex-end;padding:14px 18px}
+header::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,24,58,0) 45%,rgba(18,24,58,.72) 100%)}
+h1{position:relative;z-index:1;color:#fff;font-size:clamp(42px,8vw,84px);-webkit-text-stroke:8px var(--tinta);paint-order:stroke fill;line-height:.92}h1 em{font-style:normal;color:var(--oro)}
+main{max-width:1120px;margin:0 auto;padding:22px 18px 40px;display:grid;gap:20px}
+.caja{background:var(--crema);border-radius:24px;padding:20px}
+.caja h2{font-size:26px;margin-bottom:12px}
+.qr{display:grid;gap:12px;justify-items:center;text-align:center}.qr svg{width:min(100%,430px);height:auto;border-radius:14px;display:block}
+.dir{font:800 clamp(17px,2.200vw,24px)/1.2 'Baloo 2',sans-serif;word-break:break-word}
+ol{list-style:none;padding:0;display:grid;gap:12px}li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}.n{width:40px;height:40px;border-radius:50%;background:var(--oro);display:grid;place-items:center;font-size:22px}
+li small{display:block;font-size:16px;color:#3B4168;margin-top:2px}
+.bt{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 20px 8px;border-radius:16px;background:var(--oro);color:var(--tinta);font-size:20px;text-decoration:none;border:3px solid var(--tinta);box-shadow:0 4px 0 var(--tinta);touch-action:manipulation;cursor:pointer}.bt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}.bt.b{background:#fff;font-size:18px}
+.bt:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+.fila{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.fila .bt{flex:1 1 210px}
+.sin{background:var(--papel)}
+@media(min-width:900px) and (orientation:landscape){body{font-size:20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;padding:20px;align-items:start}header{min-height:0;height:44svh;border-radius:24px;overflow:hidden;grid-column:1}h1{font-size:clamp(44px,5.200vw,84px)}main{display:contents}.caja{padding:24px 26px}.caja h2{font-size:30px}.qr{grid-column:2;grid-row:1/4;position:sticky;top:20px;min-height:calc(100svh - 40px);align-content:center}.qr svg{width:min(100%,68svh)}li small{font-size:17px}}
+@media print{body,html{background:#fff}body{display:block;padding:0}header{min-height:0;height:70mm;border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{display:block;padding:8mm 0 0}.caja{background:none;padding:0;margin-bottom:7mm;break-inside:avoid}.qr{min-height:0;position:static}.qr svg{width:84mm}.fila,.sin{display:none}.n{border:2px solid var(--tinta);-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:13pt}li small{font-size:11pt}@page{size:letter portrait;margin:14mm}}
+</style>
+</head>
+<body>
+<header><h1>Ruta de la <em>Libertad</em></h1></header>
+<main>
+<section class="caja qr"><h2>Apunten con la cámara</h2><!--QR--><p class="dir"><!--DIR--></p></section>
+<section class="caja"><h2>Tres pasos y listo</h2>
+<ol>
+<li><span class="n">1</span><span>Abre el enlace.<small>Android: con Chrome. iPhone: con Safari.</small></span></li>
+<li><span class="n">2</span><span>Toca «Instalar».<small>En iPhone: botón Compartir y luego «Agregar a inicio».</small></span></li>
+<li><span class="n">3</span><span>Escribe el código de tu grupo y un apodo.<small>No escribas tu nombre. Después de abrirlo una vez, funciona sin internet.</small></span></li>
+</ol>
+<div class="fila"><a class="bt" href="../">Abrir el juego</a></div></section>
+<section class="caja sin"><h2>¿No hay internet en el salón?</h2><p>Descarga antes el juego en un solo archivo de <!--PESO-->. Pásalo por WhatsApp, cable, memoria USB o Quick Share y ábrelo con Chrome.</p>
+<div class="fila"><a class="bt b" href="../descargas/Ruta_de_la_Libertad_V10.html" download>Descargar el archivo</a><button class="bt b" type="button" onclick="print()">Imprimir esta hoja</button></div></section>
+</main>
+</body>
+</html>

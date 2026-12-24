@@ -8,6 +8,12 @@ Ambiente virtual de aprendizaje gamificado sobre la Independencia de Colombia pa
 | `creador/` | Aplicativo maestro para docentes (crear, adaptar y empaquetar ambientes) | https://ingeogeek.github.io/ava-ruta-libertad/creador/ |
 | `descargas/` | Proyecto `.json` de la Ruta, versiones de un solo archivo y código de la hoja (Apps Script) | |
 
+## Versión 10 · El cronista del puerto
+
+**[Abrir la edición V10](v10/)** · [Jugar o instalar](https://ingeogeek.github.io/ava-ruta-libertad/v10/) · [Código QR para el salón](https://ingeogeek.github.io/ava-ruta-libertad/v10/instalar/) · [Guía docente](v10/docs/GUIA_DOCENTE.md)
+
+Se instala en el celular, funciona sin internet y guarda el avance. El estudiante recorre el puerto de Santa Marta en seis expedientes, reúne veinte pruebas y resuelve casos al estilo de los concursos de mérito, escritos para séptimo. Los enlaces de juego funcionan cuando la carpeta está en la rama que publica Pages.
+
 ## Versión 9 · Santa Marta en Roblox Studio y Blender
 
 **[Abrir la edición V9](v9/)** · [Juego para Roblox Studio](v9/roblox/Ruta_de_la_Libertad_V9.rbxl) · [Maqueta de Blender](v9/blender/Ruta_de_la_Libertad_V9.blend) · [Galería de 16 vistas](v9/docs/Ruta_de_la_Libertad_V9_Galeria.pdf)
