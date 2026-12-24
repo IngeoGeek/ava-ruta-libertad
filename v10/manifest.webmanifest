@@ -3,7 +3,6 @@
  "short_name": "Ruta Libertad",
  "description": "Con la brújula del cronista, ayuda a la gente del puerto y recupera las páginas que borró el Olvido.",
  "lang": "es-CO",
- "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "fullscreen",
@@ -17,6 +16,43 @@
  "categories": [
   "education",
   "games"
+ ],
+ "screenshots": [
+  {
+   "src": "arte/instalar_1.jpg",
+   "sizes": "585x1266",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "La portada, con Kuntur y tu personaje"
+  },
+  {
+   "src": "arte/instalar_2.jpg",
+   "sizes": "585x1266",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "La brújula señala a dónde ir"
+  },
+  {
+   "src": "arte/instalar_3.jpg",
+   "sizes": "585x1266",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Crea tu personaje"
+  },
+  {
+   "src": "arte/instalar_4.jpg",
+   "sizes": "585x1266",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "El correo de Tomás, uno de los diecisiete minijuegos"
+  },
+  {
+   "src": "arte/portada.webp",
+   "sizes": "1600x810",
+   "type": "image/webp",
+   "form_factor": "wide",
+   "label": "El puerto de Santa Marta"
+  }
  ],
  "icons": [
   {

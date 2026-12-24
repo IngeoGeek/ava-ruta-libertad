@@ -30,6 +30,7 @@ npm run publicar
 | `casos.js` | Las veinte preguntas de la historia y las frases del Olvido en la Gran Lectura |
 | `banco.js` | Las preguntas para repasar, las cinco de entrada, las cinco de salida y las de reserva |
 | `base.js` | Pruebas, fuentes, glosario, trucos y curiosidades |
+| `encuesta.js` | Las diecisiete frases de «Ayúdanos a mejorar», la escala y las preguntas abiertas |
 
 `validar` revisa que cada pregunta tenga cuatro opciones, una sola mejor respuesta, longitudes parejas y explicaciones completas, y que la historia no nombre lugares, personas o pruebas que no existen. `publicar` arma el juego y actualiza la carpeta `v10/`. Para leer todo el contenido en un documento se usa `node banco_md.mjs PREGUNTAS.md`, que no se subió al repositorio para no dejar las respuestas a la mano.
 
@@ -52,7 +53,7 @@ La primera descarga supera la meta de 3 MB que se fijó en la versión 5. La dif
 
 ## Datos
 
-El avance se guarda en el almacenamiento del navegador con la clave `rutaLibertadV10_2`. Solo incluye código de grupo, apodo, aspecto del personaje, respuestas, tiempos y estrellas. El juego no envía nada por su cuenta: el estudiante o la docente comparten un archivo cuando lo deciden. No se conectó la hoja de Google de versiones anteriores, porque su clave de escritura quedó visible en el repositorio y primero se debe cambiar.
+El avance se guarda en el almacenamiento del navegador con la clave `rutaLibertadV10_2`. Solo incluye código de grupo, apodo, aspecto del personaje, respuestas, tiempos y estrellas. Las respuestas de la encuesta se guardan aparte y sin el apodo: llevan una clave al azar, el grupo, quién responde, el tipo de dispositivo, las páginas recuperadas y los minutos jugados. Si se cambia una frase después de tener respuestas, conviene darle un código nuevo para no mezclar resultados. El juego no envía nada por su cuenta: el estudiante o la docente comparten un archivo cuando lo deciden. No se conectó la hoja de Google de versiones anteriores, porque su clave de escritura quedó visible en el repositorio y primero se debe cambiar.
 
 ## Pruebas realizadas
 
@@ -60,12 +61,15 @@ Se hicieron en Chrome, en un computador que imita la pantalla y los toques de un
 
 | Prueba | Resultado |
 |---|---|
-| Partida completa jugada por un robot: vertical (390 x 844) sin errores y con 30 % de respuestas equivocadas, horizontal (844 x 390) y computador (1366 x 768) con 20 %, y modo de movimiento reducido (412 x 915) con 12 % | Termina las seis páginas y los diecisiete minijuegos en todos los casos, sin errores del programa |
+| Partida completa jugada por un robot en la versión publicada: vertical (390 x 844) con 30 % de respuestas equivocadas, horizontal (844 x 390) y computador (1366 x 768) con 20 %. En la entrega anterior se probó además el modo de movimiento reducido (412 x 915) con 12 % | Termina las seis páginas y los diecisiete minijuegos en todos los casos, sin errores del programa |
 | Revisión de cada minijuego en 390 x 844, 360 x 640 y 844 x 390 | Textos y botones completos; en pantallas bajas las baldosas de colores pasan a una sola fila |
 | Toques y arrastres reales: caminar, girar la cámara, saltar, tomar objetos, mover el bote y la balsa, armar el florero, cambiar de carril, imprimir y tocar los tambores | Responden |
+| Gesto largo en «El correo de Tomás», en 390 x 844, 844 x 390 y 360 x 640 | Cambia un solo carril; dos gestos cambian dos y uno hacia arriba salta una vez |
+| Encuesta: responder, cerrar a medias y continuar, abrirla en mitad de un minijuego, ver los resultados en el panel y descargar la tabla | El juego espera, las respuestas se conservan y el panel cuenta solo la última de cada persona |
 | Salir a la portada a mitad de cada uno de los dieciséis minijuegos de la historia y volver | El puerto queda completo y el minijuego empieza de nuevo |
 | Validación del contenido | 66 preguntas sin errores; la mejor respuesta es la opción más larga en el 24 %, cerca de lo que daría el azar |
 | Recarga a mitad de página y recarga sin servidor | Conserva el avance y continúa donde iba |
+| Requisitos de instalación revisados por Chrome | La página se puede instalar, sin errores en el manifiesto, y con una identidad propia que no se confunde con la versión 6 |
 | Archivo único abierto desde el disco, sin red | Abre, guarda y no hace pedidos a internet |
 | Volumen de los 36 efectos, medido por computador | Ninguno se satura |
 

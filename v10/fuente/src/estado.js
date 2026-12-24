@@ -2,11 +2,13 @@
 import { RUTA, DUELOS } from '../contenido/casos.js';
 import { BANCO, PRE, POST } from '../contenido/banco.js';
 import { YO0 } from './elenco.js';
+import { FRASES } from '../contenido/encuesta.js';
 const CLAVE = 'rutaLibertadV10_2';
 export const TODOS = Object.fromEntries([...RUTA, ...BANCO, ...PRE, ...POST].map((q) => [q.id, q]));
-const vacio = () => ({ v: 1, partidas: {}, actual: null, docente: { pin: '1821', revisar: {}, libre: false, entrada: true }, ajustes: { musica: 0.75, efectos: 0.9, texto: 1, calma: false, zurdo: false, calidad: 'auto', voz: true, mudo: false } });
+const azar = (n) => Array.from({ length: n }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[(Math.random() * 31) | 0]).join('');
+const vacio = () => ({ v: 1, partidas: {}, actual: null, docente: { pin: '1821', revisar: {}, libre: false, entrada: true, encuesta: true }, enc: { resp: [], borr: {}, ref: {} }, ajustes: { musica: 0.75, efectos: 0.9, texto: 1, calma: false, zurdo: false, calidad: 'auto', voz: true, mudo: false } });
 export class Estado {
-  constructor() { this.persistente = true; let d = null; try { const k = CLAVE + '_p'; localStorage.setItem(k, '1'); localStorage.removeItem(k); d = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch { this.persistente = false; } const b = vacio(); this.d = d && d.v === 1 ? { ...b, ...d, docente: { ...b.docente, ...d.docente }, ajustes: { ...b.ajustes, ...d.ajustes } } : b; if (!d && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) this.d.ajustes.calma = true; }
+  constructor() { this.persistente = true; let d = null; try { const k = CLAVE + '_p'; localStorage.setItem(k, '1'); localStorage.removeItem(k); d = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch { this.persistente = false; } const b = vacio(); this.d = d && d.v === 1 ? { ...b, ...d, docente: { ...b.docente, ...d.docente }, enc: { ...b.enc, ...d.enc }, ajustes: { ...b.ajustes, ...d.ajustes } } : b; if (!d && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) this.d.ajustes.calma = true; }
   guarda() { try { localStorage.setItem(CLAVE, JSON.stringify(this.d)); this.persistente = true; } catch { this.persistente = false; } }
   get a() { return this.d.ajustes; }
   get p() { return this.d.partidas[this.d.actual] || null; }
@@ -15,6 +17,12 @@ export class Estado {
   // estrellas de cada minijuego: se guarda la mejor
   estrellas(id, n) { const j = this.p.juegos || (this.p.juegos = {}); if (!(j[id] >= n)) j[id] = n; this.guarda(); }
   get totalE() { return Object.values(this.p?.juegos || {}).reduce((a, b) => a + b, 0); }
+  // ---- «Ayúdanos a mejorar». La respuesta lleva una clave al azar en lugar del apodo: sirve para contar una sola vez a cada persona
+  _quien() { const r = this.d.enc.ref, k = this.d.actual || '-'; return r[k] || (r[k] = azar(8)); }
+  get borrador() { const b = this.d.enc.borr, k = this._quien(); return b[k] || (b[k] = { rol: this.p ? 'est' : null, r: {}, paso: 0, gusto: '', cambio: '' }); }
+  opina() { const b = this.borrador, k = this._quien(), p = this.p, chica = Math.min(screen.width, screen.height), x = { id: azar(12), ref: k, t: Date.now(), g: p?.grupo || 'libre', rol: b.rol || 'otro', pag: p ? Math.min(5, p.sellos.length) : 0, min: p ? Math.round(p.tiempo / 60) : 0, disp: matchMedia('(pointer:coarse)').matches ? (chica >= 600 ? 'tableta' : 'celular') : 'computador', r: b.r, gusto: b.gusto.trim().slice(0, 240), cambio: b.cambio.trim().slice(0, 240) }; this.d.enc.resp.push(x); delete this.d.enc.borr[k]; this.guarda(); return x; }
+  get opiniones() { return this.d.enc.resp; }
+  misOpiniones() { const k = this.d.enc.ref[this.d.actual || '-']; return k ? this.opiniones.filter((x) => x.ref === k) : []; }
   hecho(k) { return this.p.hechos.includes(k); }
   marca(k) { if (!this.hecho(k)) this.p.hechos.push(k); this.guarda(); }
   suma(n) { this.p.puntos += n; this.guarda(); return n; }
@@ -31,6 +39,10 @@ export function csv(partidas) {
   const q = (s) => '"' + String(s ?? '').replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""') + '"', L = [['grupo', 'apodo', 'momento', 'item', 'habilidad', 'dificultad', 'acierto_primer_intento', 'intentos', 'respuestas', 'estrellas', 'segundos', 'fecha', 'puntos_totales', 'paginas_recuperadas'].join(';')];
   for (const p of partidas) for (const r of p.reg) L.push([q(p.grupo), q(p.apodo), r.m, r.id, r.h || '', r.d || '', r.e ? (r.e[0] === 'ok' ? 1 : r.e[0] === 'omite' ? '' : 0) : '', r.e ? r.e.length : '', q((r.e || []).join(' > ')), r.k || '', r.s ?? '', fecha(r.t), p.puntos, p.sellos.length].join(';')); return '\ufeff' + L.join('\r\n');
 }
-export const paquete = (partidas) => JSON.stringify({ tipo: 'ruta-libertad-v10', fecha: new Date().toISOString(), partidas });
-export function une(est, txt) { const d = JSON.parse(txt); if (d.tipo !== 'ruta-libertad-v10' || !Array.isArray(d.partidas)) throw new Error('formato'); let n = 0; for (const p of d.partidas) { if (!p || typeof p.id !== 'string' || !Array.isArray(p.reg)) continue; const o = est.d.partidas[p.id]; if (!o || p.reg.length > o.reg.length) { est.d.partidas[p.id] = p; n++; } } est.guarda(); return n; }
+export const paquete = (partidas, encuestas = []) => JSON.stringify({ tipo: 'ruta-libertad-v10', fecha: new Date().toISOString(), partidas, encuestas });
+// une archivos de otros celulares. Devuelve cuántas partidas y cuántas respuestas de la encuesta eran nuevas
+export function une(est, txt) { const d = JSON.parse(txt); if (d.tipo !== 'ruta-libertad-v10' || !Array.isArray(d.partidas)) throw new Error('formato'); let n = 0, m = 0; for (const x of Array.isArray(d.encuestas) ? d.encuestas : []) { if (!x || typeof x.id !== 'string' || typeof x.ref !== 'string' || !x.r || typeof x.r !== 'object' || est.opiniones.some((y) => y.id === x.id)) continue; est.opiniones.push(x); m++; } for (const p of d.partidas) { if (!p || typeof p.id !== 'string' || !Array.isArray(p.reg)) continue; const o = est.d.partidas[p.id]; if (!o || p.reg.length > o.reg.length) { est.d.partidas[p.id] = p; n++; } } est.guarda(); return { n, m }; }
+// una sola respuesta por persona: la más reciente
+export function ultimas(L) { const u = {}; for (const x of L) if (!u[x.ref] || x.t > u[x.ref].t) u[x.ref] = x; return Object.values(u).sort((a, b) => a.t - b.t); }
+export function csvEncuesta(L) { const q = (s) => '"' + String(s ?? '').replace(/^([=+\-@\t\r])/, "'$1").replace(/[\r\n]+/g, ' ').replace(/"/g, '""') + '"', U = new Set(ultimas(L).map((x) => x.id)), rol = { est: 'estudiante', doc: 'docente', fam: 'familia', otro: 'otra' }; return '\ufeff' + [['persona', 'fecha', 'grupo', 'responde', 'dispositivo', 'paginas', 'minutos', ...FRASES.map(([k]) => k), 'lo_que_mas_gusto', 'que_cambiaria', 'ultima_respuesta'].join(';'), ...L.map((x) => [x.ref, fecha(x.t), q(x.g), rol[x.rol] || 'otra', x.disp || '', x.pag ?? '', x.min ?? '', ...FRASES.map(([k]) => (x.r[k] === 'na' ? 'NA' : x.r[k] || '')), q(x.gusto), q(x.cambio), U.has(x.id) ? 1 : 0].join(';'))].join('\r\n'); }
 export { DUELOS };

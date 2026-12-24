@@ -20,6 +20,10 @@ El contenido se escribió con base en las fuentes que cita el juego y todavía n
 | Pregunta E5d | El tributo se eliminó en 1821, volvió en 1828 y se eliminó otra vez en 1832 | Triana, *Legislación indígena nacional* | Fechas |
 | Curiosidad de una pluma | Muchos cargos del cabildo se podían comprar | Contexto general del periodo colonial | Agregar una fuente o retirarla |
 
+## La encuesta
+
+Las diecisiete frases de «Ayúdanos a mejorar» también requieren revisión: que un estudiante de séptimo las entienda a la primera lectura, que cada una pregunte por una sola cosa y que ninguna sugiera la respuesta. La [ficha de la encuesta](ENCUESTA.md) las reúne en una tabla.
+
 ## Lo que es inventado
 
 El Olvido, el Libro del Puerto, la Gran Lectura de 1823, la brújula de Kuntur y los viajes entre años son recursos de ficción. También lo son la torre del correo, las señales con faroles del fuerte, la balsa de las dos orillas, la ronda nocturna y la llegada del nombre de José al cabildo. La ley de 1821 sí ordenaba ese registro, pero no se tomó de un caso documentado. En los créditos del juego se advierte que los personajes que hablan son recreaciones didácticas; se debe decidir si esa advertencia es suficiente o si conviene decirlo también en clase.

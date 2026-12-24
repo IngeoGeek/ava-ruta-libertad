@@ -27,7 +27,21 @@ El panel se abre desde la portada con el botón «Soy docente». El PIN inicial 
 | 5 | Página 5: cambio y continuidad | A María, para que el nombre de su hijo quede en el registro | ¿Para quién cambió la vida en 1821 y para quién no? |
 | 6 | La Gran Lectura y cinco preguntas finales: argumentar con pruebas | A todo el puerto | ¿Qué parte de la respuesta contraria es razonable? |
 
-Cada una de las cinco páginas tiene entre 1400 y 1700 palabras, tres minijuegos y cuatro preguntas, por lo que se calculan unos veinte minutos de juego. Es una estimación a partir de la cantidad de texto y falta medirla con estudiantes. El avance queda guardado en cada paso, de modo que se puede cortar en cualquier momento.
+El avance queda guardado en cada paso, de modo que se puede cortar en cualquier momento.
+
+## Cuánto dura
+
+Una partida completa toma cerca de dos horas de juego. Un estudiante que lee rápido puede terminar en una hora y veinte minutos, y uno que lee despacio puede necesitar casi tres horas.
+
+| Parte | Palabras | Ritmo rápido | Ritmo medio | Ritmo pausado |
+|---|---|---|---|---|
+| Personaje, prólogo y cinco preguntas | 710 | 5 min | 8 min | 12 min |
+| Cada una de las cinco páginas | Entre 1650 y 1850 | 13 min | 18 min | 27 min |
+| La Gran Lectura | 1390 | 8 min | 12 min | 16 min |
+| Reconocimiento y cinco preguntas finales | 490 | 4 min | 5 min | 8 min |
+| **Total** | 11460 | 1 h 20 min | 2 h | 2 h 50 min |
+
+En clase equivale a seis sesiones con unos veinte minutos de juego y tiempo para conversar, como en la tabla anterior, o a tres sesiones seguidas de cincuenta minutos. El cálculo suma las palabras del recorrido principal, las distancias que se caminan, la duración de cada minijuego y un tiempo para pensar cada respuesta. Para la lectura se tomaron 230, 160 y 112 palabras por minuto, con base en los ritmos de lectura silenciosa que se registraron en estudiantes de sexto y octavo de Estados Unidos (Spichtig et al., 2017). Es una estimación y falta medirla con estudiantes; el panel muestra los minutos de cada uno.
 
 ## La historia tiene un norte
 
@@ -71,6 +85,12 @@ Para reunir los resultados de todo el curso, cada estudiante abre el menú, toca
 
 Las cinco preguntas de entrada y las cinco de salida tienen una por habilidad, así que orientan la conversación, pero son muy pocas para medir por sí solas un aprendizaje. Para la investigación se requieren el juicio de expertos, una prueba piloto y, posiblemente, un instrumento más largo; el juego conserva diez preguntas de reserva con ese propósito.
 
+## Encuesta «Ayúdanos a mejorar»
+
+En la portada y en el menú hay una encuesta de diecisiete frases que se responden con caritas, en una escala de cinco opciones que va de «Muy en desacuerdo» a «Muy de acuerdo». Pregunta por el entorno, la practicidad, la funcionalidad y lo que la persona siente que aprendió, y termina con dos preguntas abiertas. Se puede responder en cualquier momento, y el juego invita a hacerlo al final de la aventura; esa invitación se quita en «Opciones».
+
+No tiene nota ni guarda el apodo. En el panel, el botón «Encuesta» muestra el promedio de cada dimensión, la distribución de las respuestas y los comentarios. La [ficha de la encuesta](ENCUESTA.md) explica cómo leerla y qué falta para usarla en la investigación.
+
 ## Evaluación oral de la Gran Lectura
 
 Al terminar, cada estudiante recibe un reconocimiento con la respuesta que defendió. Se propone que la exponga en un minuto con dos pruebas y se valore de 0 a 2 en cada criterio.
@@ -97,3 +117,5 @@ El contenido está pendiente de validación por la licenciada del equipo, según
 Ministerio de Educación Nacional. (2016). *Derechos básicos de aprendizaje: Ciencias Sociales*. MEN.
 
 Seixas, P. y Morton, T. (2013). *The big six historical thinking concepts*. Nelson Education.
+
+Spichtig, A. N., Pascoe, J. P., Ferrara, J. D. y Vorstius, C. (2017). A comparison of eye movement measures across reading efficiency quartile groups in elementary, middle, and high school students in the U.S. *Journal of Eye Movement Research, 10*(4), 5. https://doi.org/10.16910/jemr.10.4.5

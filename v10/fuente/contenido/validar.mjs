@@ -77,6 +77,9 @@ for (const C of CAPS) {
 RUTA.forEach((q) => { if (usoQ[q.id] !== 1) E(q.id, `se usa ${usoQ[q.id] || 0} veces en la historia`); }); Object.keys(PRUEBAS).forEach((k) => { if (usoP[k] !== 1) E(k, `se entrega ${usoP[k] || 0} veces`); }); Object.keys(MINIS).forEach((k) => { if (k !== 'vientos' && usoM[k] !== 1) E(k, `minijuego usado ${usoM[k] || 0} veces`); });
 if (/m[eé]rito|concurso/i.test(JSON.stringify([CAPS, PROLOGO, MINIS, HAB, TRAMPAS, GLOSARIO, DUELOS, RUTA, BANCO, PRE, POST]))) E('texto', 'habla de mérito o de concurso');
 
+// ---- la encuesta: una idea por frase, en positivo, corta y con las mismas cinco opciones
+{ const { ESCALA, DIM, ABIERTAS, FRASES } = await import('./encuesta.js'), c = FRASES.map(([k]) => k); if (ESCALA.length !== 5) E('encuesta', 'la escala no tiene cinco opciones'); if (new Set(c).size !== c.length) E('encuesta', 'hay códigos repetidos'); for (const D of DIM) for (const [k, t] of D.it) { if (k[0] !== D.k) E(k, 'código de otra dimensión'); if (palabras(t) > 20) E(k, `frase de ${palabras(t)} palabras`); if (!/\.$/.test(t) || /[¿?]/.test(t)) E(k, 'debe ser una afirmación'); if (/\b(no|nunca|jamás|tampoco|difícil|mal)\b/i.test(t)) E(k, 'frase en negativo'); } if (ABIERTAS.length !== 2) A('encuesta', 'preguntas abiertas: ' + ABIERTAS.length); console.log(`Encuesta: ${FRASES.length} frases en ${DIM.length} dimensiones · la más larga tiene ${Math.max(...FRASES.map((f) => palabras(f[1])))} palabras`); }
+
 const T = [...RUTA, ...BANCO], Q = [...PRE, ...POST];
 const pct = (a, n) => Math.round((100 * a) / n);
 const rep = (n, l) => { console.log(`${n}: ${l.length} casos · correcta más larga ${pct(l.filter((q) => q._larga).length, l.length)} % · más corta ${pct(l.filter((q) => q._corta).length, l.length)} % · razón media ${(l.reduce((s, q) => s + q._r, 0) / l.length).toFixed(2)} · palabras por caso ${Math.round(l.reduce((s, q) => s + palabras(q.c), 0) / l.length)}`); };

@@ -12,10 +12,9 @@ Santa Marta, 1823. El puerto va a leer en voz alta su propia historia, pero el O
 | Proyectar el código QR en el salón | https://ingeogeek.github.io/ava-ruta-libertad/v10/instalar/ |
 | Llevar el juego sin internet | [Un solo archivo](descargas/Ruta_de_la_Libertad_V10.html) |
 | Preparar la clase | [Guía docente](docs/GUIA_DOCENTE.md) |
+| Conocer la encuesta para estudiantes | [Ficha de «Ayúdanos a mejorar»](docs/ENCUESTA.md) |
 | Revisar el contenido antes de usarlo | [Lista de validación](docs/VALIDACION_DOCENTE.md) |
 | Cambiar preguntas o entender el código | [Notas técnicas](docs/NOTAS_TECNICAS.md) |
-
-Los dos primeros enlaces funcionan cuando la carpeta `v10/` está en la rama que publica GitHub Pages.
 
 ## Instalar
 
@@ -26,6 +25,8 @@ En Android se abre el enlace con Chrome y se toca «Instalar». En iPhone se abr
 ![Creador de personaje, brújula, decisión en el mapa y baldosas de colores](imagenes/celular.jpg)
 
 Cada página abre con su norte, es decir, a quién hay que ayudar y qué falta averiguar. La tarjeta de arriba dice qué hacer, hacia qué punto cardinal queda y a cuántos metros; la brújula gira con la cámara y su aguja dorada señala el lugar. En algunos momentos el estudiante decide en el mapa a dónde ir, y el juego le explica por qué un lugar sirve y otro no. Los personajes se ayudan con minijuegos, con pruebas y con buenas razones. Cuando alguien recibe ayuda, el puerto recupera el color.
+
+Una partida completa toma cerca de dos horas y se puede cortar en cualquier momento, porque el avance queda guardado.
 
 | Página | Norte | Habilidad | Minijuegos |
 |---|---|---|---|
@@ -42,6 +43,10 @@ Cada página abre con su norte, es decir, a quién hay que ayudar y qué falta a
 ## Las preguntas
 
 La aventura comienza con cinco preguntas y termina con otras cinco parecidas, sin nota. En el camino hay veinte más, cada una dicha por un personaje que necesita una respuesta, y treinta y seis para repasar desde el Libro del Puerto. Las opciones equivocadas esconden un «truco del Olvido», que es una forma común de razonar mal: explicar todo con una sola causa, juzgar el pasado con ojos de hoy o creer algo solo porque tiene sello. No hay reloj, se puede intentar otra vez y cada opción trae su explicación.
+
+## Ayúdanos a mejorar
+
+Desde la portada o el menú, en cualquier momento, se responde con caritas una encuesta sobre el entorno, la practicidad y la funcionalidad del juego. Son diecisiete frases en una escala de cinco opciones y dos preguntas abiertas. No guarda el apodo, y la docente ve los resultados en su panel.
 
 ## Seis momentos del puerto
 
