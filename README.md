@@ -8,6 +8,14 @@ Ambiente virtual de aprendizaje gamificado sobre la Independencia de Colombia pa
 | `creador/` | Aplicativo maestro para docentes (crear, adaptar y empaquetar ambientes) | https://ingeogeek.github.io/ava-ruta-libertad/creador/ |
 | `descargas/` | Proyecto `.json` de la Ruta, versiones de un solo archivo y código de la hoja (Apps Script) | |
 
+## Versión 9 · Santa Marta en Roblox Studio y Blender
+
+**[Abrir la edición V9](v9/)** · [Juego para Roblox Studio](v9/roblox/Ruta_de_la_Libertad_V9.rbxl) · [Maqueta de Blender](v9/blender/Ruta_de_la_Libertad_V9.blend) · [Galería de 16 vistas](v9/docs/Ruta_de_la_Libertad_V9_Galeria.pdf)
+
+El recorrido comienza en el puerto de Santa Marta y termina ante el cabildo. Cada estudiante reúne 15 pruebas, revisa sus decisiones con cinco minijuegos y defiende una conclusión con dos fuentes. La [guía docente](v9/docs/GUIA_DOCENTE.md) incluye una ficha de registro. Las [notas técnicas](v9/docs/NOTAS_TECNICAS.md) describen el código y las pruebas pendientes en Studio.
+
+La V9 se abre en Roblox Studio y guarda el progreso durante la partida. Las instrucciones de instalación web y envío a Google Sheets de este documento corresponden a las versiones web.
+
 ## Versión 7 · Expediente Santa Marta
 
 La [edición de investigación](v7/) para séptimo se abre desde `v7/index.html`. Conserva la portada y la ruta 3D de la versión 6. Los cinco módulos y el cabildo se recorren en 27 estaciones. Incluye 15 pistas, cinco mesas de investigación y cinco minijuegos de recuperación. [Guía de clase, registro de resultados y edición portátil](v7/README.md).
