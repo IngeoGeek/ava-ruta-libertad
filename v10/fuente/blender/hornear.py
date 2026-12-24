@@ -2,7 +2,7 @@
 import bpy, sys, os, math, time, json, pickle, numpy as np
 import escena as E, mundo as W, cartas as C
 T = 2048; SPP = int(os.environ.get('SPP', '160')); SAL = E.SAL; t0 = time.time(); log = lambda *a: print(*a, round(time.time() - t0, 1), flush=True)
-sc = E.limpia(); m = W.construir(); b = m.b; suelo, plaza = W.pintar_suelo(), W.pintar_plaza(); R = C.preparar(b); rects = []; K = float(os.environ.get('DENS', '1.27'))
+sc = E.limpia(); m = W.construir(); b = m.b; suelo, plaza = W.pintar_suelo(), W.pintar_plaza(); R = C.preparar(b); rects = []; K = float(os.environ.get('DENS', '1.25'))
 for c, fs, uv, s, d in R: rects.append((('v', c), max(2, int(math.ceil(s[0] * d * K)) + 1), max(2, int(math.ceil(s[1] * d * K)) + 1)))
 xs, ys = m.tx, m.ty; bl = []; B = 11
 for i in range(0, len(xs) - 1, B):
@@ -48,7 +48,7 @@ nodo(mt, ims)
 w = E.cielo((1, 1, 1), 1.0); nt = w.node_tree; bg = nt.nodes['Background']; tc = nt.nodes.new('ShaderNodeTexCoord'); sx = nt.nodes.new('ShaderNodeSeparateXYZ'); gt = nt.nodes.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = 0.0; mx = nt.nodes.new('ShaderNodeMixRGB'); mx.inputs[1].default_value = (0.10, 0.19, 0.21, 1); mx.inputs[2].default_value = (1, 1, 1, 1); nt.links.new(tc.outputs['Generated'], sx.inputs[0]); nt.links.new(sx.outputs[2], gt.inputs[0]); nt.links.new(gt.outputs[0], mx.inputs[0]); nt.links.new(mx.outputs[0], bg.inputs[0])
 luz = E.sol((0, 0, 1), (1, 1, 1), 0.0); lam = E.lamparas(m.luces, 60.0, (1, 1, 1)); sc.cycles.samples = SPP; sc.cycles.use_denoising = False; sc.cycles.max_bounces = 5; sc.cycles.diffuse_bounces = 4; sc.cycles.sample_clamp_indirect = 6; bk = sc.render.bake; bk.use_pass_direct = True; bk.use_pass_indirect = True; bk.use_pass_color = False; bk.margin = 0; bk.use_clear = False
 from mathutils import Vector
-BASES = {'cielo': None, 'alba': ((0.80, -0.36, 0.40), 3.0), 'mediodia': ((0.28, -0.42, 0.86), 1.6), 'manana': ((0.50, -0.56, 0.62), 2.0), 'ocaso': ((-0.70, -0.60, 0.33), 4.0), 'faroles': 0}
+BASES = {'cielo': None, 'alba': ((0.50, 0.76, 0.40), 3.0), 'mediodia': ((0.28, -0.42, 0.86), 1.6), 'manana': ((0.50, -0.56, 0.62), 2.0), 'ocaso': ((-0.25, -0.92, 0.30), 4.0), 'faroles': 0}
 sel = os.environ.get('BASES'); 
 for n, v in BASES.items():
     if sel and n not in sel.split(','): continue

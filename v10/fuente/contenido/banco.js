@@ -1,6 +1,6 @@
-// Banco de práctica «Reto de mérito»: 36 casos (6 por habilidad, 2 por nivel), con casos de la vida diaria para transferir la habilidad.
-// Pruebas de entrada y salida: dos formas paralelas de 10 casos (2 por habilidad en 5 habilidades). Pendientes de juicio de expertos y pilotaje.
-// Formato igual al de casos.js: la primera opción es la correcta; el juego las baraja.
+// Preguntas para repasar: 36 (6 por habilidad, 2 por nivel). Aparecen dentro de cada página del Libro del Puerto, para estudiar.
+// Preguntas de entrada y de salida: cinco y cinco, una por habilidad, en dos formas paralelas. Pendientes de juicio de expertos y pilotaje.
+// Las otras cinco parejas quedan en RESERVA, por si la docente quiere cambiar alguna. La primera opción es la correcta; el juego las baraja.
 
 export const BANCO = [
   // ---------------------------------------------------------------- Causas y consecuencias
@@ -192,7 +192,7 @@ export const BANCO = [
 ];
 
 // ------------------------------------------------------------------ Prueba de entrada (A) y de salida (B)
-export const PRE = [
+const PA = [
   { id: 'PA1', h: 'C', d: 1, c: 'En una villa subieron tres impuestos entre enero y mayo. En junio, un guardia le quitó la mula a un campesino. Ese mismo día la gente rompió los avisos de los impuestos en la plaza.', p: 'Una explicación completa de la protesta diría que…',
     o: [['la gente ya estaba cansada de los impuestos, y lo de la mula la hizo estallar', null], ['todo pasó por la mula, porque antes de ese día la gente vivía muy contenta', 'una'], ['los impuestos subieron para castigar a la gente que protestó en junio', 'reves'], ['el guardia trabajaba para el gobierno, y la mula servía para llevar carga', 'cierto']] },
   { id: 'PA2', h: 'C', d: 2, c: 'En 1815 y 1816 el ejército del rey recuperó casi todas las ciudades. Varios jefes republicanos huyeron a los Llanos. Allí consiguieron caballos y soldados. En 1819 salieron de los Llanos hacia la cordillera y ganaron en Boyacá.', p: 'La consecuencia menos esperada de lo que pasó en 1815 y 1816 fue que…',
@@ -214,7 +214,7 @@ export const PRE = [
   { id: 'PA10', h: 'K', d: 2, c: 'Una ley nueva dice: «Nadie pagará este impuesto por ser indígena». La misma ley parte la tierra de la comunidad en lotes que cada familia puede vender.', p: 'Para la comunidad, la ley significa…',
     o: [['una mejora en los impuestos y un riesgo para su tierra', null], ['una mejora en todo, porque las leyes nuevas ayudan a todos', 'todos'], ['un daño en todo, porque ninguna ley nueva sirve para nada', 'salto'], ['un papel más, que alguien tendrá que leer en la plaza', 'cierto']] },
 ];
-export const POST = [
+const PB = [
   { id: 'PB1', h: 'C', d: 1, c: 'En un puerto escaseaba el trabajo desde hacía un año y los barcos pagaban cada vez menos. Un lunes, un capitán despidió a un cargador enfermo. Esa tarde todos los cargadores dejaron de trabajar.', p: 'Una explicación completa del paro diría que…',
     o: [['ya había malestar por el trabajo, y el despido fue lo que lo encendió', null], ['todo pasó por el despido, porque antes de ese lunes no había problemas', 'una'], ['los barcos empezaron a pagar menos porque los cargadores pararon', 'reves'], ['el capitán mandaba en el barco y los cargadores bajaban la mercancía', 'cierto']] },
   { id: 'PB2', h: 'C', d: 2, c: 'En 1816 las autoridades del rey castigaron con cárcel o muerte a muchos partidarios de la independencia. Querían que la gente tuviera miedo y obedeciera. En varios lugares, familias que antes no opinaban comenzaron a ayudar a los perseguidos.', p: 'La consecuencia menos esperada de los castigos fue que…',
@@ -236,3 +236,9 @@ export const POST = [
   { id: 'PB10', h: 'K', d: 2, c: 'Una ley nueva dice: «Los niños que nazcan desde hoy serán libres». La misma ley los obliga a trabajar para el dueño de su madre hasta que cumplan 18 años.', p: 'Para esas familias, la ley significa…',
     o: [['una promesa de libertad para los hijos y una larga espera', null], ['la libertad completa de padres e hijos desde ese mismo día', 'todos'], ['ningún cambio, porque los hijos trabajarían igual que antes', 'salto'], ['más papeles en la iglesia, donde se anotaban los bautizos', 'cierto']] },
 ];
+
+// una pregunta por habilidad: causas, fuentes, tiempo, otras miradas y cambio
+const CINCO = [1, 4, 6, 7, 9];
+export const PRE = CINCO.map((n) => PA.find((q) => q.id === 'PA' + n));
+export const POST = CINCO.map((n) => PB.find((q) => q.id === 'PB' + n));
+export const RESERVA = [...PA, ...PB].filter((q) => !PRE.includes(q) && !POST.includes(q));

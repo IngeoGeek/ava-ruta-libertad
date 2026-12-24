@@ -41,11 +41,16 @@ def esquina(v, c, col, fl):
     k = (v, c, int(col[0] * 255 + .5), int(col[1] * 255 + .5), int(col[2] * 255 + .5), int(fl[0]), int(fl[1])); i = mapa.get(k)
     if i is None: i = mapa[k] = len(K); K.append(k)
     return i
+CU = np.array([0xDD, 0xBB, 0x82]) / 255; ncu = [0]
+def cuerda_plaza(f, cs, fs):
+    """Marca las cuerdas de los banderines de la plaza para que no tapen la cámara cuando pasa cerca."""
+    p = V[list(f)].mean(0)
+    if abs(p[0]) < 16.2 and -9.2 < p[1] < 19.2 and 2.7 < p[2] < 4.05 and np.abs(np.array(cs[0][:3]) - CU).max() < 0.16 and int(fs[0][0]) == 0: fs[:] = [(4, int(q[1])) for q in fs]; ncu[0] += 1
 for f, col, c, fl, db in zip(b.f, b.col, b.carta, b.flag, b.dob):
-    cs = col if isinstance(col, list) else [col] * len(f); fs = fl if isinstance(fl, list) else [fl] * len(f); I = [esquina(v, c, cs[i], fs[i]) for i, v in enumerate(f)]
+    cs = col if isinstance(col, list) else [col] * len(f); fs = fl if isinstance(fl, list) else [fl] * len(f); cuerda_plaza(f, cs, fs); I = [esquina(v, c, cs[i], fs[i]) for i, v in enumerate(f)]
     for t in range(1, len(I) - 1): (T2 if db else T1).append((I[0], I[t], I[t + 1]))
 KA = np.array([k[0] for k in K]); pos = V[KA]; uv = np.array([UVj[(k[1], k[0])] for k in K], np.float64); col = np.array([k[2:5] for k in K], np.uint8); flg = np.array([k[5:7] for k in K], np.uint8); T1 = np.array(T1, np.int64); T2 = np.array(T2, np.int64) if T2 else np.zeros((0, 3), np.int64)
-print('esquinas', len(K), 'tri', len(T1), 'follaje', len(T2))
+print('cuerdas marcadas', ncu[0]); print('esquinas', len(K), 'tri', len(T1), 'follaje', len(T2))
 CX, CY = 34.0, 34.0; trozos = []; Pq = []; Uq = []; Cq = []; Gq = []; Iq = []
 def celda(t): c = pos[t].mean(1); return np.floor((c[:, 0] - W.X0) / CX).astype(int) * 100 + np.floor((c[:, 1] - W.Y0) / CY).astype(int)
 c1, c2 = celda(T1), celda(T2); base = 0; ib = 0

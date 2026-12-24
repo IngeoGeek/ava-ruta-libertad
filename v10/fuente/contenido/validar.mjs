@@ -1,7 +1,8 @@
 // Revisa el banco de casos con reglas de calidad. Uso: node validar.mjs   (sale con error si algo falla)
 import { HAB, TRAMPAS, FUENTES, PRUEBAS, GLOSARIO } from './base.js';
 import { RUTA, DUELOS, TESIS } from './casos.js';
-import { BANCO, PRE, POST } from './banco.js';
+import { BANCO, PRE, POST, RESERVA } from './banco.js';
+import { CAPS, SITIOS, MINIS, PROLOGO } from './historia.js';
 
 const errores = [], avisos = [];
 const E = (id, m) => errores.push(`${id}: ${m}`);
@@ -51,21 +52,35 @@ function caso(q, tipo) {
 }
 
 RUTA.forEach((q) => caso(q, 'ruta')); BANCO.forEach((q) => caso(q, 'banco'));
-[...PRE, ...POST].forEach((q) => caso(q, 'prueba'));
+[...PRE, ...POST, ...RESERVA].forEach((q) => caso(q, 'prueba'));
+if (PRE.length !== 5 || POST.length !== 5) E('entrada', 'deben ser cinco preguntas');
 
 for (const q of RUTA.filter((x) => x.par)) { const o = RUTA.find((x) => x.id === q.par); if (!o || o.par !== q.id) E(q.id, 'par contrastado mal enlazado'); }
 for (let c = 1; c <= 5; c++) if (RUTA.filter((q) => q.cap === c).length !== 4) E('cap' + c, 'debe tener 4 casos');
 for (let c = 1; c <= 5; c++) if (Object.values(PRUEBAS).filter((p) => p.cap === c).length !== 4) E('cap' + c, 'debe tener 4 pruebas');
 for (const h of 'CFTPKA') for (const d of [1, 2, 3]) { const n = BANCO.filter((q) => q.h === h && q.d === d).length; if (n !== 2) E('banco', `${h}${d}: ${n} casos`); }
 PRE.forEach((a, i) => { const b = POST[i]; if (a.h !== b.h || a.d !== b.d) E(a.id, 'forma paralela distinta'); if (a.o.map((x) => x[1]).join() !== b.o.map((x) => x[1]).join()) A(a.id, 'trampas en distinto orden que ' + b.id); });
-for (const u of DUELOS) { if (!u.prs.includes(u.pr)) E(u.id, 'prueba correcta fuera de la lista'); if (!u.trs.includes(u.tr)) E(u.id, 'trampa correcta fuera de la lista'); if (u.o.filter((o) => o[1]).length !== 1) E(u.id, 'debe tener una razón correcta'); u.prs.forEach((k) => PRUEBAS[k] || E(u.id, `prueba ${k}`)); const L = u.o.map((o) => o[0].length); if (Math.max(...L) / Math.min(...L) > 1.45) E(u.id, 'razones desparejas ' + L); }
+for (const u of DUELOS) { if (!u.prs.includes(u.pr)) E(u.id, 'prueba correcta fuera de la lista'); if (!TRAMPAS[u.tr]) E(u.id, 'truco desconocido'); if (u.o.filter((o) => o[1]).length !== 1) E(u.id, 'debe tener una razón correcta'); u.prs.forEach((k) => PRUEBAS[k] || E(u.id, `prueba ${k}`)); const L = u.o.map((o) => o[0].length); if (Math.max(...L) / Math.min(...L) > 1.45) E(u.id, 'razones desparejas ' + L); }
 for (const t of TESIS) t.si.forEach((k) => PRUEBAS[k] || E(t.id, `prueba ${k}`));
 for (const [k, p] of Object.entries(PRUEBAS)) { p.f.forEach((f) => FUENTES[f] || E(k, `fuente ${f}`)); if (palabras(p.x) > 62) A(k, `texto con ${palabras(p.x)} palabras`); for (const f of frases(p.x)) if (palabras(f) > 26) A(k, `frase larga (${palabras(f)}): ${f.slice(0, 60)}…`); }
+
+// ---- la historia: cada paso dice qué hacer y para qué; cada pregunta y cada prueba se usa una sola vez
+const usoQ = {}, usoP = {}, usoM = {}; const quita = (s) => s.replace(/\{([^{}|]*)\|([^{}|]*)\}/g, '$1').replace('{yo}', 'Colibrí');
+for (const C of CAPS) {
+  for (const k of ['t', 'anio', 'frase', 'norte', 'lugar']) if (!C[k]) E('cap' + C.n, 'falta ' + k);
+  const minis = C.pasos.filter((p) => p.tipo === 'mini'); if (C.n < 6 && minis.length !== 3) E('cap' + C.n, `tiene ${minis.length} minijuegos`);
+  C.pasos.forEach((p, i) => { const id = `cap${C.n}.${i}`; if (p.tipo !== 'mapa' && (!p.guia || !p.para)) E(id, 'falta decir qué hacer o para qué'); if (p.para && palabras(p.para) > 24) A(id, `el para qué tiene ${palabras(p.para)} palabras`);
+    if (p.tipo === 'mini') { usoM[p.id] = (usoM[p.id] || 0) + 1; if (!MINIS[p.id]) E(id, 'minijuego sin ficha: ' + p.id); (p.pr || []).forEach((k) => { usoP[k] = (usoP[k] || 0) + 1; }); } if (p.tipo === 'prueba') usoP[p.pr] = (usoP[p.pr] || 0) + 1; if (p.tipo === 'decide') { usoQ[p.id] = (usoQ[p.id] || 0) + 1; if (!p.bien) E(id, 'la decisión no cambia nada'); } if (p.tipo === 'escribe') p.casos.forEach((k) => { usoQ[k] = (usoQ[k] || 0) + 1; });
+    if (p.tipo === 'mapa') { if (p.ops.filter((o) => o[1]).length !== 1) E(id, 'debe haber un solo lugar correcto'); p.ops.forEach((o) => { if (!SITIOS[o[0]]) E(id, 'lugar desconocido ' + o[0]); if (!o[2]) E(id, 'lugar sin razón'); }); } });
+  for (const L of [C.intro, ...C.pasos.flatMap((p) => [p.dlg, p.fin, p.bien])]) for (const [q, t] of L || []) if (palabras(quita(t)) > 25) A('cap' + C.n, `${q} habla ${palabras(quita(t))} palabras: ${t.slice(0, 50)}…`);
+}
+RUTA.forEach((q) => { if (usoQ[q.id] !== 1) E(q.id, `se usa ${usoQ[q.id] || 0} veces en la historia`); }); Object.keys(PRUEBAS).forEach((k) => { if (usoP[k] !== 1) E(k, `se entrega ${usoP[k] || 0} veces`); }); Object.keys(MINIS).forEach((k) => { if (k !== 'vientos' && usoM[k] !== 1) E(k, `minijuego usado ${usoM[k] || 0} veces`); });
+if (/m[eé]rito|concurso/i.test(JSON.stringify([CAPS, PROLOGO, MINIS, HAB, TRAMPAS, GLOSARIO, DUELOS, RUTA, BANCO, PRE, POST]))) E('texto', 'habla de mérito o de concurso');
 
 const T = [...RUTA, ...BANCO], Q = [...PRE, ...POST];
 const pct = (a, n) => Math.round((100 * a) / n);
 const rep = (n, l) => { console.log(`${n}: ${l.length} casos · correcta más larga ${pct(l.filter((q) => q._larga).length, l.length)} % · más corta ${pct(l.filter((q) => q._corta).length, l.length)} % · razón media ${(l.reduce((s, q) => s + q._r, 0) / l.length).toFixed(2)} · palabras por caso ${Math.round(l.reduce((s, q) => s + palabras(q.c), 0) / l.length)}`); };
-rep('Ruta', RUTA); rep('Banco', BANCO); rep('Entrada y salida', Q); rep('Todo', [...T, ...Q]);
+rep('Ruta', RUTA); rep('Repaso', BANCO); rep('Entrada y salida', Q); rep('Todo', [...T, ...Q]);
 const tr = {}; for (const q of [...T, ...Q]) for (const o of q.o.slice(1)) tr[o[1]] = (tr[o[1]] || 0) + 1; console.log('Trampas:', JSON.stringify(tr));
 console.log('Por habilidad:', Object.keys(HAB).map((h) => h + ':' + [...T, ...Q].filter((q) => q.h === h).length).join(' '), '· por dificultad:', [1, 2, 3].map((d) => d + ':' + [...T, ...Q].filter((q) => q.d === d).length).join(' '));
 if (pct([...T, ...Q].filter((q) => q._larga).length, T.length + Q.length) > 30) E('banco', 'la correcta es la más larga en demasiados casos');

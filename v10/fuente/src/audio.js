@@ -1,4 +1,4 @@
-// Sonido sintetizado en el momento: música original por expediente, ambiente del puerto y efectos. Sin archivos.
+// Sonido sintetizado en el momento: música original para cada página, ambiente del puerto y efectos. Sin archivos.
 const mtof = (m) => 440 * 2 ** ((m - 69) / 12);
 // melodías originales: [nota MIDI o null, duración en pulsos]. ac: acordes por compás; pa: patrón de acompañamiento
 const TEMAS = {
@@ -12,7 +12,7 @@ const TEMAS = {
 const AC = { D: [50, 57, 62, 66], G: [43, 59, 62, 67], A: [45, 57, 61, 64], Bm: [47, 59, 62, 66], Em: [40, 59, 64, 67], Am: [45, 60, 64, 69], E: [40, 59, 64, 68], Dm: [50, 57, 62, 65], F: [41, 60, 65, 69], C: [48, 60, 64, 67], B: [47, 59, 63, 66], Gm: [43, 58, 62, 67], Bb: [46, 58, 62, 65] };
 
 // ajuste de volumen por efecto, medido para que ninguno tape la música ni se pierda en un parlante pequeño
-const NIVEL = { toque: 1.3, hoja: 2.4, bien: 0.72, racha: 0.66, casi: 0.8, prueba: 0.7, sello: 0.62, campana: 0.85, toma: 1.5, fuego: 1.5, farol: 1.6, crac: 0.75, agua: 1.4, ala: 1.7, pluma: 1.6, fanfarria: 0.72, aplauso: 6.5 };
+const NIVEL = { toque: 1.3, hoja: 2.4, bien: 0.72, racha: 0.66, casi: 0.8, prueba: 0.7, sello: 0.62, campana: 0.85, toma: 1.5, fuego: 1.5, farol: 1.6, crac: 0.75, agua: 1.4, ala: 1.7, pluma: 1.6, fanfarria: 0.72, aplauso: 6.5, tamA: 1.3, tamB: 1.3, clave: 3.6, color: 0.8, olvido: 0.9, puf: 1.2, prensa: 1, estrella: 0.8 };
 export class Sonido {
   constructor() { this.on = false; this.vm = 0.75; this.vf = 0.9; this.va = 0.8; this.cu = new Map(); this.tema = null; this.calma = 0; this.prox = 0; }
   arranca(Ctx = window.AudioContext || window.webkitAudioContext, ctx = null) {
@@ -81,6 +81,11 @@ export class Sonido {
       case 'rema': this._sis(t, 0.2, 0.6, 700, d, 'lowpass'); break; case 'ala': this._sis(t, 0.1, 0.14, 500, d, 'lowpass'); break; case 'pluma': [81, 86, 90, 93].forEach((m, i) => N('campana', m, i * 0.06, 1, 0.09)); break;
       case 'fanfarria': [[62, 0], [66, 0.16], [69, 0.32], [74, 0.48], [78, 0.8], [81, 0.96]].forEach(([m, a]) => { N('gaita', m, a, 0.5, 0.13); N('marimba', m + 12, a, 0.8, 0.18); }); this._golpe(t, 0.5, 80, d); this._golpe(t + 0.48, 0.5, 80, d); this._sis(t + 0.48, 0.1, 0.9, 6000, d); break;
       case 'aplauso': for (let i = 0; i < 46; i++) this._sis(t + Math.random() * 1.9, 0.05 + Math.random() * 0.05, 0.035, 1300 + Math.random() * 900, d, 'bandpass', 1.2); break;
+      case 'tamA': this._golpe(t, 1.0, 92, d); this._sis(t, 0.12, 0.05, 900, d, 'bandpass'); break; case 'tamB': this._golpe(t, 0.55, 210, d); this._sis(t, 0.26, 0.06, 2300, d, 'bandpass', 0.8); break; case 'clave': this._tono(1900, t, 0.035, 0.1, d); break;
+      case 'color': [62, 66, 69, 74, 78, 81, 86, 90].forEach((m, i) => { N('campana', m, i * 0.085, 2, 0.1); N('marimba', m, i * 0.085, 0.8, 0.16); }); this._sis(t, 0.1, 1.4, 5200, d); break;
+      case 'olvido': [45, 46, 40].forEach((m, i) => N('gaita', m, i * 0.22, 0.7, 0.13)); this._sis(t, 0.3, 1.1, 260, d, 'lowpass'); break; case 'puf': this._sis(t, 0.3, 0.2, 800, d, 'lowpass'); this._desliza(300, 720, t, 0.14, 0.12, 'sine', d); break;
+      case 'tono': N('campana', [69, 73, 76, 81][k] || 69, 0, 0.9, 0.2); N('marimba', [69, 73, 76, 81][k] || 69, 0, 0.5, 0.3); break; case 'prensa': this._golpe(t, 0.8, 74, d); this._sis(t, 0.32, 0.14, 700, d, 'lowpass'); this._sis(t + 0.12, 0.12, 0.1, 2600, d, 'bandpass'); break;
+      case 'galope': [0, 0.09, 0.2].forEach((q, i) => this._golpe(t + q, 0.16 - i * 0.03, 180 - i * 20, d)); break; case 'alto': N('gaita', 76, 0, 0.16, 0.16); N('gaita', 70, 0.17, 0.4, 0.16); break; case 'estrella': N('campana', 81 + k * 4, 0, 1, 0.16); N('marimba', 81 + k * 4, 0, 0.5, 0.26); break;
       case 'trueno': { const f = this._sis(t, 0.7, 2.6, 160, d, 'lowpass', 0.3); f.frequency.setValueAtTime(340, t); f.frequency.exponentialRampToValueAtTime(70, t + 2.2); break; }
     }
   }

@@ -1,10 +1,10 @@
 # Ruta de la Libertad · versión 10
 
-El cronista del puerto. Ciencias Sociales, grado séptimo.
+La brújula del cronista. Ciencias Sociales, grado séptimo.
 
-![Los seis personajes y Kuntur, el cóndor, en el muelle de Santa Marta](imagenes/portada.jpg)
+![Kuntur, los protagonistas y sus amigos en el muelle, mientras el Olvido borra los colores del puerto](imagenes/portada.jpg)
 
-El cabildo de Santa Marta busca cronista y el puesto se gana por mérito. El estudiante camina por el puerto, conversa con la gente, guarda pruebas en su morral y resuelve casos parecidos a los de un concurso, escritos para niños de 12 y 13 años. Al final defiende una tesis ante el cabildo: por qué en la independencia no todos querían lo mismo.
+Santa Marta, 1823. El puerto va a leer en voz alta su propia historia, pero el Olvido, una niebla inventada para el juego, arrancó cinco páginas del Libro del Puerto y dejó una sola frase: «Todos querían lo mismo». El estudiante crea su personaje, recibe la brújula de Kuntur y entra en cada página para devolverle la memoria a la gente. Al final responde la pregunta que sostiene toda la aventura: ¿por qué en la independencia no todos querían lo mismo?
 
 | Quiero | Dónde |
 |---|---|
@@ -13,7 +13,7 @@ El cabildo de Santa Marta busca cronista y el puesto se gana por mérito. El est
 | Llevar el juego sin internet | [Un solo archivo](descargas/Ruta_de_la_Libertad_V10.html) |
 | Preparar la clase | [Guía docente](docs/GUIA_DOCENTE.md) |
 | Revisar el contenido antes de usarlo | [Lista de validación](docs/VALIDACION_DOCENTE.md) |
-| Cambiar casos o entender el código | [Notas técnicas](docs/NOTAS_TECNICAS.md) |
+| Cambiar preguntas o entender el código | [Notas técnicas](docs/NOTAS_TECNICAS.md) |
 
 Los dos primeros enlaces funcionan cuando la carpeta `v10/` está en la rama que publica GitHub Pages.
 
@@ -21,29 +21,36 @@ Los dos primeros enlaces funcionan cuando la carpeta `v10/` está en la rama que
 
 En Android se abre el enlace con Chrome y se toca «Instalar». En iPhone se abre con Safari, se toca Compartir y luego «Agregar a inicio». Después de abrirlo una vez funciona sin internet y guarda el avance en el celular. Se entra con el código del grupo y un apodo, sin nombres, sin cuenta y sin publicidad.
 
-## Seis expedientes
+## Cómo se juega
+
+![Creador de personaje, brújula, decisión en el mapa y baldosas de colores](imagenes/celular.jpg)
+
+Cada página abre con su norte, es decir, a quién hay que ayudar y qué falta averiguar. La tarjeta de arriba dice qué hacer, hacia qué punto cardinal queda y a cuántos metros; la brújula gira con la cámara y su aguja dorada señala el lugar. En algunos momentos el estudiante decide en el mapa a dónde ir, y el juego le explica por qué un lugar sirve y otro no. Los personajes se ayudan con minijuegos, con pruebas y con buenas razones. Cuando alguien recibe ayuda, el puerto recupera el color.
+
+| Página | Norte | Habilidad | Minijuegos |
+|---|---|---|---|
+| Antes de salir | Aprender a ubicarse | Puntos cardinales | Los cuatro vientos |
+| 1. El pregonero sin voz | Devolverle la noticia completa de 1810 | Causas y consecuencias | Páginas al agua, El florero roto, La hoguera de las causas |
+| 2. El titular equivocado | Evitar que la imprenta publique una mentira | Fuentes como prueba | Tambores de Getsemaní, Papeles al viento, ¡A imprimir! |
+| 3. La noticia que llegó tarde | Ordenar lo que pasó hasta Boyacá | Tiempo histórico | Señales del fuerte, El correo de Tomás, El puente del tiempo |
+| 4. Las dos orillas | Escuchar a Mamatoco y a dos comerciantes | Otras miradas | Los linderos, La siembra, La balsa de las dos orillas |
+| 5. El nombre de José | Lograr que José quede en el registro | Cambio y continuidad | La ronda nocturna, La fila del voto, El reloj de los faroles |
+| 6. La Gran Lectura | Responderle al Olvido con pruebas | Argumentar | La Gran Lectura |
+
+![Ocho de los diecisiete minijuegos](imagenes/minijuegos.jpg)
+
+## Las preguntas
+
+La aventura comienza con cinco preguntas y termina con otras cinco parecidas, sin nota. En el camino hay veinte más, cada una dicha por un personaje que necesita una respuesta, y treinta y seis para repasar desde el Libro del Puerto. Las opciones equivocadas esconden un «truco del Olvido», que es una forma común de razonar mal: explicar todo con una sola causa, juzgar el pasado con ojos de hoy o creer algo solo porque tiene sello. No hay reloj, se puede intentar otra vez y cada opción trae su explicación.
+
+## Seis momentos del puerto
 
 ![Alba, mediodía, lluvia, atardecer, noche y mañana en el puerto](imagenes/seis_ambientes.jpg)
 
-| Expediente | Habilidad | Rumor que se pone a prueba | Reto |
-|---|---|---|---|
-| 1. El rey está preso | Causas y consecuencias | Un florero bastó para cambiar el gobierno | La hoguera de las causas |
-| 2. Dos actas, dos rumbos | Fuentes como prueba | Todas las provincias rompieron con el rey el mismo día | Papeles al viento |
-| 3. El camino a Boyacá | Tiempo histórico | Boyacá terminó la guerra en todas partes | El puente del tiempo |
-| 4. Las dos orillas | Otras miradas | Los que apoyaron al rey lo hicieron porque sí | La balsa de las dos orillas |
-| 5. ¿Libres todos? | Cambio y continuidad | Con la República todos quedaron libres e iguales | El reloj de los faroles |
-| 6. El cabildo de las voces | Argumentar con pruebas | | La audiencia |
-
-## Los casos
-
-![Conversación, caso, explicación y reto en un celular](imagenes/celular.jpg)
-
-Son 76: veinte en la ruta, treinta y seis en el concurso de práctica y dos pruebas de diez, una de entrada y otra de salida. Cada caso plantea una situación corta, una frase abierta y cuatro opciones. La mejor se apoya en las pruebas. Las otras tres esconden una trampa de razonamiento con nombre propio, como «Todos por uno» o «Reloj al revés». No hay reloj, se puede intentar otra vez y cada opción trae su explicación.
-
 ## Diferencias con la versión 9
 
-La V9 se juega en Roblox Studio y pierde el avance al salir. La V10 se instala en el celular, funciona sin internet y continúa donde se dejó. El puerto y los personajes se construyeron de nuevo, con seis momentos del día, y los casos piden decidir qué permite afirmar cada prueba.
+La V9 se juega en Roblox Studio y pierde el avance al salir. La V10 se instala en el celular, funciona sin internet y continúa donde se dejó. El puerto y los personajes se construyeron de nuevo, el estudiante crea su propio personaje y la historia tiene un hilo que explica cada recorrido.
 
 ## Pendiente
 
-El contenido espera la validación de la licenciada del equipo. Falta probar el juego en celulares reales y con estudiantes. Las pruebas de entrada y salida requieren juicio de expertos antes de usarse en la investigación.
+El contenido espera la validación de la licenciada del equipo. Falta probar el juego en celulares reales y con estudiantes. Las preguntas de entrada y de salida requieren juicio de expertos antes de usarse en la investigación.

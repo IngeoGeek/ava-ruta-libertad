@@ -1,7 +1,7 @@
 {
  "name": "Ruta de la Libertad",
  "short_name": "Ruta Libertad",
- "description": "Reúne pruebas y gana el puesto de cronista del puerto por mérito.",
+ "description": "Con la brújula del cronista, ayuda a la gente del puerto y recupera las páginas que borró el Olvido.",
  "lang": "es-CO",
  "id": "./",
  "start_url": "./",

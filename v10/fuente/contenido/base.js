@@ -1,4 +1,4 @@
-// Habilidades, trampas de razonamiento, glosario, fuentes y pruebas del morral.
+// Habilidades, trucos del Olvido (trampas de razonamiento), glosario, fuentes y pruebas del libro.
 // Todo hecho histórico sale de las fuentes de FUENTES. Las voces de personajes son recreaciones didácticas.
 
 export const HAB = {
@@ -75,6 +75,9 @@ export const GLOSARIO = {
   escribana: 'Persona encargada de escribir y guardar documentos.',
   cronista: 'Persona que escribe lo que pasó para que otros lo conozcan.',
   arrabal: 'Barrio en las afueras de la ciudad.',
+  parroquia: 'Iglesia que atiende a la gente de un lugar. Allí se anotaban los bautismos.',
+  aduana: 'Lugar donde se revisa y se cobra por lo que entra y sale de un puerto.',
+  parte: 'Informe corto que cuenta qué pasó en una batalla.',
 };
 
 // tipo: d documento de la época, r resumen histórico, v voz recreada, o objeto
@@ -104,7 +107,7 @@ export const PRUEBAS = {
     x: 'Agustín Gutiérrez, amigo de la Junta, le escribe a su hermano que casi todos detestan al gobernador. José María Martínez de Aparicio, funcionario del rey, informa a España que solo unos pocos amigos querían la Junta.',
     si: 'En 1810 había opiniones enfrentadas en la ciudad.', no: 'Ninguno de los dos habla por todos.' },
   P9: { cap: 3, t: 'El sitio de Cartagena', lugar: 'Pizarra del puerto', tipo: 'r', anio: '1815', local: 1, f: ['viloria', 'sitio'],
-    x: 'En julio de 1815 el general Pablo Morillo llega a Santa Marta con tropas del rey. Luego sitia a Cartagena durante 105 días, del 26 de agosto al 6 de diciembre. Hay hambre y enfermedades.',
+    x: 'En julio de 1815 el general Pablo Morillo llega a Santa Marta con tropas del rey. Luego sitia a Cartagena durante 105 días, hasta el 6 de diciembre. Hay hambre y enfermedades.',
     si: 'El ejército del rey volvió en 1815 y Cartagena resistió meses.', no: 'No cuenta cómo vivió el sitio cada familia.' },
   P10: { cap: 3, t: 'El paso de Pisba', lugar: 'Alforja mojada', tipo: 'r', anio: '1819', local: 0, f: ['pisba'],
     x: 'A comienzos de julio de 1819 el ejército de Bolívar sube de los Llanos al páramo de Pisba. Mueren soldados y caballos por el frío. En Socha, mujeres y hombres del pueblo les dan ropa.',
@@ -115,7 +118,7 @@ export const PRUEBAS = {
   P12: { cap: 3, t: 'El puente de Boyacá', lugar: 'Tomás, mensajero', tipo: 'v', anio: '1819', local: 1, f: ['boyaca', 'viloria'],
     x: 'El 7 de agosto vencimos junto al puente y quedó abierto el camino a Santafé. Vine hasta el mar para contarlo. Y mire: aquí en Santa Marta todavía ondea la bandera del rey.',
     si: 'Boyacá cambió el interior antes que la costa.', no: 'No dice cuándo cambió Santa Marta.' },
-  P13: { cap: 4, t: 'El pleito de los linderos', lugar: 'Mojón de Mamatoco', tipo: 'o', anio: '1810', local: 1, f: ['viloria'],
+  P13: { cap: 4, t: 'El pleito de los linderos', lugar: 'Don Manuel, cabildante', tipo: 'r', anio: '1810', local: 1, f: ['viloria'],
     x: 'En 1810 Mamatoco reclamó los límites de su tierra. Del otro lado estaba el coronel José Francisco Munive, que en la Junta pedía más autonomía. Un funcionario del rey, Martínez de Aparicio, apoyó a los indígenas.',
     si: 'Mamatoco tenía una razón concreta para confiar en una autoridad del rey.', no: 'No prueba que todos los pueblos indígenas pensaran igual.' },
   P14: { cap: 4, t: 'La cinta del cacique', lugar: 'Rosa de Mamatoco', tipo: 'v', anio: '1813', local: 1, f: ['viloria', 'nunez'],
@@ -128,7 +131,7 @@ export const PRUEBAS = {
     x: 'El 10 de noviembre de 1820 ganaron los republicanos en Ciénaga. Murieron unas 700 personas; la mayoría eran indígenas que peleaban por el rey. Al día siguiente las tropas republicanas entraron a Santa Marta.',
     si: 'La guerra siguió en el Caribe después de Boyacá.', no: 'No muestra qué pensaba la mayoría de la gente.' },
   P17: { cap: 5, t: 'La ley de 1821', lugar: 'Atril del archivo', tipo: 'd', anio: '1821', local: 0, f: ['partos'],
-    x: '«Serán libres los hijos de las esclavas que nazcan desde el día de la publicación de esta ley». Pero debían servir a los dueños de sus madres hasta los 18 años. Las madres seguían esclavizadas.',
+    x: '«Serán libres los hijos de las esclavas que nazcan desde el día de la publicación de esta ley». Sus nombres se escribirían en el registro del municipio y en los libros de la parroquia. Pero debían servir a los dueños de sus madres hasta los 18 años. Las madres seguían esclavizadas.',
     si: 'Hubo libertad para los recién nacidos, con una larga espera.', no: 'No liberó a las madres.' },
   P18: { cap: 5, t: '¿Quién puede votar?', lugar: 'Vitrina de la Constitución', tipo: 'd', anio: '1821', local: 0, f: ['const21'],
     x: 'La Constitución de 1821 deja votar a hombres libres, casados o mayores de 21 años, con una propiedad de 100 pesos o un taller propio. No votan los jornaleros ni los sirvientes. Las mujeres tampoco votaban.',
@@ -143,7 +146,7 @@ export const PRUEBAS = {
 export const TIPO = { d: 'Documento de la época, resumido', r: 'Resumen histórico', v: 'Voz recreada', o: 'Objeto y resumen' };
 
 export const CURIOSIDADES = [
-  'En la época, muchos cargos del cabildo se podían comprar. El concurso de este juego es inventado: aquí el puesto se gana por mérito.',
+  'La ley de 1821 mandaba escribir el nombre de los niños que nacían libres en el registro del municipio y en los libros de la parroquia.',
   'Cali, Pamplona y Socorro formaron juntas en los primeros días de julio de 1810, antes que Santafé.',
   'El Memorial de agravios se escribió en 1809, pero se imprimió muchos años después.',
   'En 1810 no existía la fotografía. Muchas pinturas de esos días se hicieron años más tarde.',

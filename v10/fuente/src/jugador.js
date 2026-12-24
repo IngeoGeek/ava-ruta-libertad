@@ -1,4 +1,4 @@
-// Control del aprendiz: palanca táctil, teclado, cámara, choques y camino automático («Seguir a Kuntur»).
+// Control del aprendiz: palanca táctil, teclado, cámara, choques y rutas a pie. manual: el minijuego mueve al personaje.
 import { Vector3 } from 'three';
 
 // ---------------------------------------------------------------- entrada
@@ -30,13 +30,14 @@ export class Rutas {
 
 // ---------------------------------------------------------------- jugador y cámara
 export class Jugador {
-  constructor(esc, per, ent, rutas) { this.esc = esc; this.p = per; this.e = ent; this.rutas = rutas; this.vy = 0; this.suelo = true; this.yaw = 0; this.cab = 0.34; this.dist = 5.4; this.dQ = 5.4; this.dA = 5.4; this.circ = []; this.auto = null; this.libre = true; this.foco = new Vector3(); this.cp = new Vector3(); this.cm = null; this.paso = 0; this.kv = 1; this.cine = null; this.quieto = 0; this.altCam = 1.18; this.sac = 0; this.v = [0, 0]; }
+  constructor(esc, per, ent, rutas) { this.esc = esc; this.p = per; this.e = ent; this.rutas = rutas; this.vy = 0; this.suelo = true; this.yaw = 0; this.cab = 0.34; this.dist = 5.4; this.dQ = 5.4; this.dA = 5.4; this.circ = []; this.auto = null; this.libre = true; this.foco = new Vector3(); this.cp = new Vector3(); this.cm = null; this.paso = 0; this.kv = 1; this.cine = null; this.quieto = 0; this.altCam = 1.18; this.manual = null; this.sac = 0; this.v = [0, 0]; }
   en(x, z, rum = 0) { this.p.pon(x, z, rum); this.yaw = rum + Math.PI; this.vy = 0; this.auto = null; this.foco.set(x, this.p.pos.y + this.altCam, z); this.v = [0, 0]; }
   // ir solo hasta un punto; devuelve promesa
   ve(x, z, { r = 0.5, vel = 4.6, calla = false } = {}) { this.auto?.ok?.(false); const c = this.rutas.busca(this.p.pos.x, this.p.pos.z, x, z); return new Promise((ok) => { if (!c) { ok(false); return; } this.auto = { c, i: 1, r, vel, ok, calla, t: 0, u: [this.p.pos.x, this.p.pos.z] }; }); }
   para() { if (this.auto) { const a = this.auto; this.auto = null; a.ok(false); } }
   salta() { if (this.suelo && this.libre) { this.vy = 5.6; this.suelo = false; this.alSaltar?.(); } }
   actualiza(dt) {
+    if (this.manual) { this.e.saltar = false; this.manual(dt); this._camara(dt); return; }
     const { esc, p, e } = this, P = p.pos; let [ix, iy] = this.libre ? e.lee() : [0, 0], vx = 0, vz = 0; const mov = Math.hypot(ix, iy); if (this.libre && e.saltar) this.salta(); e.saltar = false;
     if (mov > 0.02) { if (this.auto && !this.auto.calla) this.para(); const a = this.yaw, fx = -Math.sin(a), fz = -Math.cos(a), rx = Math.cos(a), rz = -Math.sin(a), v = (mov > 0.82 ? 4.9 : 1.3 + 3.2 * mov) * this.kv; vx = (rx * ix - fx * iy) / mov * v; vz = (rz * ix - fz * iy) / mov * v; }
     if (this.auto) { const A = this.auto, q = A.c[A.i]; A.t += dt; const dx = q[0] - P.x, dz = q[1] - P.z, L = Math.hypot(dx, dz), fin = A.i === A.c.length - 1; if (L < (fin ? A.r : 0.55)) { if (fin) { this.auto = null; A.ok(true); } else A.i++; } else { vx = (dx / L) * A.vel; vz = (dz / L) * A.vel; if (A.t > 1.1) { if (Math.hypot(P.x - A.u[0], P.z - A.u[1]) < 0.35) { const f = A.c[A.c.length - 1], n = this.rutas.busca(P.x + (Math.random() - 0.5) * 0.9, P.z + (Math.random() - 0.5) * 0.9, f[0], f[1]); A.mal = (A.mal || 0) + 1; if (n && A.mal < 6) { A.c = n; A.i = 1; } else { this.auto = null; A.ok(false); } } A.t = 0; A.u = [P.x, P.z]; } } }

@@ -7,7 +7,7 @@
     "validar": "node contenido/validar.mjs",
     "armar": "node build.mjs",
     "publicar": "node contenido/validar.mjs && node publicar.mjs",
-    "banco": "node banco_md.mjs BANCO_DE_CASOS.md"
+    "preguntas": "node banco_md.mjs PREGUNTAS.md"
   },
   "dependencies": {
     "@fontsource/alegreya": "^5.3.1",
