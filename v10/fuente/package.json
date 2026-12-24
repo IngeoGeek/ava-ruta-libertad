@@ -1,0 +1,21 @@
+{
+  "name": "ruta-v10",
+  "version": "10.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validar": "node contenido/validar.mjs",
+    "armar": "node build.mjs",
+    "publicar": "node contenido/validar.mjs && node publicar.mjs",
+    "preguntas": "node banco_md.mjs PREGUNTAS.md"
+  },
+  "dependencies": {
+    "@fontsource/alegreya": "^5.3.1",
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "qrcode-generator": "^2.0.4",
+    "three": "^0.188.0"
+  }
+}
