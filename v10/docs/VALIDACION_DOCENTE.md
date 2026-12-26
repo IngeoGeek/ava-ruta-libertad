@@ -34,6 +34,8 @@ El puerto, la plaza, el fuerte y el pueblo de Mamatoco son una recreación libre
 
 Jacinta, don Lucas, doña Beatriz, Fermín, Tomás, el lancero de Getsemaní, Rosa, don Manuel, Inés, Pacho, el centinela, el capitán, el pregonero, María y José son personajes inventados. El juego marca sus testimonios como «Voz recreada». Se debe revisar que el trato sea digno, sobre todo en Rosa, don Manuel y María, y que ninguna frase haga hablar a una comunidad entera. No se juega en ningún momento como una persona esclavizada.
 
+Ahora todos hablan con voz sintética. Se escogieron voces serenas para Rosa, don Manuel y María, sin imitar un acento ni exagerar una emoción. Se debe confirmar de oído que ninguna resulte burlesca, que los nombres propios se pronuncien bien (Mamatoco, Bonda, Getsemaní, Labatut, Salcedo) y que la voz corresponda a la edad y al carácter de cada personaje. Cualquier voz se puede cambiar sin tocar el juego.
+
 Se sugiere revisar con especial cuidado tres minijuegos. «La fila del voto» pone al estudiante a aplicar una regla injusta para que la descubra, por lo que requiere una conversación de cierre. «La ronda nocturna» presenta la búsqueda del registro de José como una aventura y no debe leerse como un juego sobre la esclavitud. «La balsa de las dos orillas» atribuye frases a personas de ambos lados y conviene confirmar que ninguna quede ridiculizada.
 
 ## Personaje del estudiante

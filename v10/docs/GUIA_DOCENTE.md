@@ -12,6 +12,10 @@ Cada página se concentra en una habilidad del pensamiento histórico (Seixas y 
 
 Se recomienda abrir el juego una vez con internet en cada celular e instalarlo. La página `instalar/` muestra un código QR para proyectar o imprimir. Si el salón no tiene conexión, se reparte el archivo único por WhatsApp, cable o Quick Share, y cada estudiante lo abre con Chrome.
 
+El juego instalado se actualiza solo. Cada vez que se abre con internet busca la versión más reciente, la descarga en segundo plano y la aplica en la portada, sin borrar el avance ni interrumpir una partida. Al final de «Ajustes» se lee qué versión tiene cada celular, dato útil para confirmar que todo el grupo juega la misma. El archivo único no se actualiza, por lo que se debe repartir otra vez cuando haya cambios.
+
+Con wifi se guardan además las voces de todas las páginas. Con datos móviles, en Android, solo se descargan las de la página que se está jugando y la siguiente, y en «Ajustes» hay un botón para guardarlas todas. Todas suman 11 MB. Si el salón no tiene conexión, conviene abrir el juego con wifi unos minutos el día anterior.
+
 Al entrar, el estudiante crea su personaje (niña o niño, seis tonos de piel, cabello, ropa y accesorios) y escribe el código del grupo, por ejemplo 7A, y un apodo. No se piden nombres ni otros datos personales (Ley 1581 de 2012), y los resultados se quedan en el dispositivo hasta que el estudiante o la docente los envíen. El aspecto se puede cambiar en cualquier momento desde el menú.
 
 El panel se abre desde la portada con el botón «Soy docente». El PIN inicial es 1821 y se cambia en «Opciones». Es un seguro sencillo para que los estudiantes no entren por curiosidad y no reemplaza una clave.
@@ -41,13 +45,21 @@ Una partida completa toma cerca de dos horas de juego. Un estudiante que lee rá
 | Reconocimiento y cinco preguntas finales | 490 | 4 min | 5 min | 8 min |
 | **Total** | 11460 | 1 h 20 min | 2 h | 2 h 50 min |
 
-En clase equivale a seis sesiones con unos veinte minutos de juego y tiempo para conversar, como en la tabla anterior, o a tres sesiones seguidas de cincuenta minutos. El cálculo suma las palabras del recorrido principal, las distancias que se caminan, la duración de cada minijuego y un tiempo para pensar cada respuesta. Para la lectura se tomaron 230, 160 y 112 palabras por minuto, con base en los ritmos de lectura silenciosa que se registraron en estudiantes de sexto y octavo de Estados Unidos (Spichtig et al., 2017). Es una estimación y falta medirla con estudiantes; el panel muestra los minutos de cada uno.
+En clase equivale a seis sesiones con unos veinte minutos de juego y tiempo para conversar, como en la tabla anterior, o a tres sesiones seguidas de cincuenta minutos. El cálculo suma las palabras del recorrido principal, las distancias que se caminan, la duración de cada minijuego y un tiempo para pensar cada respuesta. Para la lectura se tomaron 230, 160 y 112 palabras por minuto, con base en los ritmos de lectura silenciosa que se registraron en estudiantes de sexto y octavo de Estados Unidos (Spichtig et al., 2017). Las voces hablan a 158 palabras por minuto en promedio, casi igual al ritmo medio, por lo que escucharlas completas no alarga esa estimación. Es un cálculo y falta medirlo con estudiantes; el panel muestra los minutos de cada uno.
 
 ## La historia tiene un norte
 
 Al abrir una página aparecen la frase falsa que dejó el Olvido y el norte de esa página. Durante el recorrido, la tarjeta de arriba dice qué hacer y al tocarla explica para qué. En cada página, salvo la cuarta, hay un momento en que el estudiante escoge en el mapa a dónde ir. Si escoge un lugar que no ayuda, el juego le dice por qué: en el fuerte se guarda pólvora y no papeles, por ejemplo. Conviene detenerse en esas decisiones, pues obligan a pensar dónde se encuentra la información y no solo a seguir una flecha.
 
 Una decisión equivocada tiene una consecuencia: aparecen jirones de niebla que hay que atrapar antes de volver a decidir. No se pierden puntos ni se devuelve la historia.
+
+## Las voces
+
+Los personajes hablan, al igual que el narrador y Kuntur. También habla el personaje del estudiante, con voz de niña o de niño según el que se haya creado. El texto está siempre en pantalla y aparece al ritmo de la voz; con un toque se completa y con otro se pasa a la frase siguiente, de modo que nadie está obligado a esperar. Quien prefiera leer en silencio puede bajar el volumen de las voces sin perder información.
+
+En las pruebas y en las crónicas, el botón «Escuchar» reproduce la voz grabada. En las preguntas lee la situación y las opciones con la voz del celular. Este apoyo sirve sobre todo a los estudiantes que leen con dificultad, para quienes conviene activar además «Pasar los diálogos solos al terminar la voz». En el salón se recomienda usar audífonos o jugar con el volumen bajo.
+
+Las voces son sintéticas: las hizo un programa de inteligencia artificial a partir de los textos del juego y no imitan a ninguna persona. Los créditos lo indican, y puede ser una buena ocasión para conversar con el grupo sobre lo que se recrea y lo que se documenta.
 
 ## La brújula y el mapa
 
@@ -104,7 +116,7 @@ Al terminar, cada estudiante recibe un reconocimiento con la respuesta que defen
 
 ## Adaptaciones
 
-En «Ajustes» se amplía el texto, se reduce el movimiento, se cambia la palanca para zurdos y se activa el botón «Escuchar», que lee en voz alta con la voz del celular. Las palabras subrayadas con puntos abren su significado. En «Opciones», la docente puede dejar abiertas todas las páginas o quitar las preguntas de entrada y salida.
+En «Ajustes» se amplía el texto, se reduce el movimiento, se cambia la palanca para zurdos se regula el volumen de las voces y se decide si se oye la del personaje propio. El botón «Escuchar» lee en voz alta los textos largos. Las palabras subrayadas con puntos abren su significado. En «Opciones», la docente puede dejar abiertas todas las páginas o quitar las preguntas de entrada y salida.
 
 Si hay pocos celulares, se proyecta una pregunta y el grupo vota con cuatro tarjetas: triángulo, círculo, cuadrado y rombo, las mismas figuras que marcan las opciones en la pantalla.
 

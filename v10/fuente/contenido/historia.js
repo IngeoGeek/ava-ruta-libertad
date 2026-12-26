@@ -18,7 +18,7 @@ export const PROLOGO = {
   cine: ['Santa Marta, 1823. Hoy es la Gran Lectura: el puerto va a escuchar su propia historia.', 'Pero anoche llegó el Olvido. Arrancó cinco páginas del Libro del Puerto y se llevó las voces, los colores y las razones.', 'Solo dejó una frase escrita: «Todos querían lo mismo».'],
   dlg: [['escribana', '¡Por fin, {yo}! Soy Beatriz, la escribana, y hoy te necesito más que nunca.'], ['escribana', 'Mira el Libro del Puerto: le faltan cinco páginas. Donde falta una página, la gente olvida por qué hizo lo que hizo.'], ['yo', '¿Y si no aparecen?'], ['escribana', 'Esta tarde solo leeremos la frase del Olvido. Y será lo único que el puerto recuerde.'], ['kuntur', '¡Eso no va a pasar! Soy Kuntur, y en mi cuello va la brújula del cronista.'], ['kuntur', 'La punta roja busca el norte. La aguja dorada busca la página que falta.'], ['escribana', 'Ese es tu norte: recuperar las cinco páginas y responder una pregunta que nadie ha podido responder.']],
   antes: [['escribana', 'Antes de salir, cinco preguntas. No tienen nota: quiero ver cómo piensas hoy.']],
-  brujula: [['kuntur', 'Ahora, a ubicarse. El mar queda al occidente: por allá se oculta el sol. La Sierra queda al oriente: por allá sale.'], ['kuntur', 'El fuerte está al norte. El río y Mamatoco, al sur. ¿{Listo|Lista}? Yo grito un rumbo y tú corres.']],
+  brujula: [['kuntur', 'Ahora, a ubicarse. El mar queda al occidente: por allá se oculta el sol. La Sierra queda al oriente: por allá sale.'], ['kuntur', 'El fuerte está al norte. El río y Mamatoco, al sur. ¿Vamos? Yo grito un rumbo y tú corres.']],
   fin: [['kuntur', '¡Ya no te pierdes! La primera página se abrió en 1810. Toma aire… ¡y salta!']],
 };
 
@@ -99,7 +99,7 @@ export const CAPS = [
       doc('P16', [88.2, 12.4], { obj: 'pergamino', op: [88.9, 13.2, 0.98], base: 'atril', luz: [89, 12, 12], guia: 'Lee el parte junto a la capilla', para: 'La campana suena a duelo. Falta saber qué pasó en 1820.', dlg: [['kuntur', 'Este parte es de noviembre de 1820. Léelo despacio. Aquí hubo familias que perdieron a alguien.']],
         act: { modo: 'subraya', pide: 'Toca la frase que explica por qué para muchas familias no hubo fiesta.', fr: ['El 10 de noviembre de 1820 ganaron los republicanos en Ciénaga.', 'Murieron unas 700 personas; la mayoría eran indígenas que peleaban por el rey.', 'Al día siguiente las tropas republicanas entraron a Santa Marta.'], ok: [1], fb: ['Eso dice quién ganó. ¿Quién perdió a alguien?', 'Sí. Una misma batalla puede ser fiesta y duelo.', 'Eso pasó después. Busca lo que costó.'] } }),
       doc('P15', [54.4, -3.6], { con: 'ines', mira: 'O', obj: 'tela', op: [55.4, -2.6, 0], luz: [55, -2, 11], guia: 'Conversa con Inés cerca del río', para: 'Inés y su vecina venden lo mismo y no piensan igual. Eso desmiente la frase del Olvido.', dlg: [['ines', 'Telas de Cartagena, de Jamaica y de aquí. Bueno, si es que logran pasar.'], ['ines', 'Mi vecina y yo tenemos el mismo problema y no pensamos igual. ¿Quieres saber por qué?']],
-        act: { modo: 'pregunta', op: [['¿Qué espera usted y qué espera su vecina?', 1, 'Ella, que el rey premie al puerto. Yo, que manden autoridades de aquí. Y las dos, vender.'], ['¿Verdad que todas las comerciantes quieren al rey?', 0, 'Aquí tienes una que no. ¿Ves? Ese «todas» te falló.'], ['¿Cuánto vale la tela azul?', 0, 'Te la dejo barata. Pero tu crónica sigue sin respuesta.']] } }),
+        act: { modo: 'pregunta', op: [['¿Qué espera usted y qué espera su vecina?', 1, 'Ella espera que el rey premie al puerto. Yo, que manden autoridades de aquí. Y las dos, vender.'], ['¿Verdad que todas las comerciantes quieren al rey?', 0, 'Aquí tienes una que no. ¿Ves? Ese «todas» te falló.'], ['¿Cuánto vale la tela azul?', 0, 'Te la dejo barata. Pero tu crónica sigue sin respuesta.']] } }),
       decide('E4b', [56.4, 2.6], { con: 'ines', mira: 'O', guia: 'Inés te pone a prueba', para: 'Hay que contar lo que piensan las dos vecinas sin inventar nada.', dlg: [['ines', 'A ver, cronista. ¿Qué escribirías de nosotras dos?']], bien: [['ines', 'Así es: el mismo problema y dos salidas. Se lo voy a leer a mi vecina.']] }),
       mini('balsa', [49.9, 2.6], { con: 'remero', guia: 'Baja por el río en la balsa de las dos orillas', para: 'Hay voces en las dos orillas esperando que alguien las recoja.', luz: [47, 0, 60], dlg: [['remero', 'Soy Pacho, el balsero. Bajamos hasta el mar y recogemos voces por el camino.'], ['remero', 'Yo digo una frase y tú decides en cuál orilla está quien la diría. ¡Y cuidado con los troncos!']] }),
       escribe(['E4c', 'E4d'], [0, 10.5], { guia: 'Escribe la página en la plaza', para: 'Entender a alguien no es darle la razón. Es conocer sus razones.' }),
@@ -243,3 +243,39 @@ export const FAROLES = {
 export const CONCEDE = ['Que las personas tomaban sus decisiones sin saber cómo iba a terminar la historia.', 'Que todavía me faltan voces: casi no hay cartas de mujeres, artesanos ni pueblos indígenas.', 'Que otra persona, con las mismas pruebas, podría darle más peso a otra razón.'];
 
 export const PLUMAS = [[0, -59.2], [-30.4, -43.6], [-68.6, 7.2], [-29.5, 38.6], [44.2, 20.6], [96, 17.6], [79.5, 23.4], [31, -23.6], [18.4, 38.4], [58.6, -30.0]];
+// Lo que se dice en la Gran Lectura y dentro de los minijuegos. Está aquí para que el texto y su voz salgan del mismo sitio.
+// Los pares [título, frase] se ven en la tarjeta de arriba y se dicen seguidos.
+export const LECTURA = {
+  abre: [['olvido', '¿Otra vez ese libro? Yo ya escribí la única frase que hace falta: «Todos querían lo mismo».'], ['escribana', 'No le grites, {yo}. Respóndele con una prueba y di qué muestra.']],
+  muestra: (t, r) => `«${t}» muestra que ${r}.`,
+  pide: [['olvido', 'Está bien… no todos querían lo mismo. ¿Y por qué? Eso nadie lo ha podido responder.'], ['escribana', 'Esa es la pregunta de todo el libro, {yo}. Escoge tu respuesta y apóyala con dos pruebas.']],
+  dos: (a, b) => `Lo muestran «${a}» y «${b}».`,
+  dosVoz: 'Y estas dos pruebas lo muestran.',
+  reconoce: (c) => 'Y reconozco algo: ' + c[0].toLowerCase() + c.slice(1),
+  cae: [['olvido', 'Con tantas voces… ya no quepo aquí.']],
+  fin: [['escribana', 'El puerto ya no tiene una sola frase: tiene muchas voces. Y tú las escuchaste.'], ['fermin', 'Ya aprendí: antes de repetir, pregunto.'], ['kuntur', '¡Lo lograste, {yo}! Desde hoy esta brújula también es tuya.']],
+  post: [['escribana', 'Antes del paseo, cinco preguntas parecidas a las del comienzo. Tampoco tienen nota: quiero ver cómo piensas ahora.']],
+};
+export const DICE = {
+  pagina: (n, t) => (n === 6 ? 'De vuelta en 1823. ' : `Página ${n}. `) + t + '.',
+  rumbo: (t) => `¡Al ${t}!`,
+  sigue: (r) => `Queda al ${r}. ¡Sigue mi luz!`,
+  aqui: '¡Es aquí mismo!',
+  gira: 'Gira hasta que la aguja dorada quede arriba en tu brújula. ¡Por ahí es!',
+  jirones: ['¡El Olvido se aprovecha!', 'Atrapa los jirones de niebla.'],
+  vientos: { norte: 'La letra N de tu brújula marca el norte.', sur: 'El sur queda al contrario de la N.', oriente: 'El oriente está del lado de la Sierra.', occidente: 'El occidente está del lado del mar.', fin: ['¡Listo!', 'Ya sabes dónde quedan los cuatro rumbos.'] },
+  aguas: { otra: (a) => `Esa hoja es de ${a}. Buscas las de 1808.`, fin: ['¡Completo!', 'Ocho hojas de 1808, todavía secas.'] },
+  hoguera: { fin: ['¡Arde!', 'La leña llevaba años ahí. La chispa solo la encendió.'] },
+  papeles: { si: 'Sí tiene prueba. Busca en las actas.', no: 'Esa acta no dice eso. Revisa las actas.' },
+  tambores: { va: (n) => `¡${n}!`, casi: 'Casi. Escucha la clave…' },
+  imprenta: { pasos: ['¡Tinta!', '¡Papel!', '¡Palanca!'], sale: '¡Recién salido!' },
+  senales: { otra: 'Esa luz va después. Empieza otra vez.', fin: ['¡Señal completa!', 'De 1815 a agosto de 1819.'] },
+  correo: { va: (r) => `¡${r}! Por ahí fue.`, guia: (r) => `Sigue a Kuntur: el camino es ${r}.`, fin: '¡Boyacá! Se abrió el camino a Santafé.' },
+  puente: { agua: ['¡Al agua! No pasa nada: así se aprende. Las tablas que aguantaron ya están bien puestas.', '¡Al agua! No pasa nada: así se aprende.', '¡Otra vez al agua! Mira cuál se rompió.'], rompe: (q) => `Se rompió «${q.t}». ${q.b} Va más adelante.`, ayuda: (m, q) => `Te ayudo: en el lugar ${m} va «${q.t}». ${q.b}` },
+  linderos: { fuera: 'Te saliste del rumbo. Vuelve a la piedra y mira la brújula.', fin: ['¡Se cerró el lindero!', 'Doce pasos por nueve pasos.'] },
+  siembra: { ini: ['Amarillo: siembra.', 'Rojo: maleza, no lo toques.'], fin: ['¡Surco sembrado!', 'Nueve matas de maíz.'] },
+  balsa: { ini: 'La corriente nos lleva al mar. ¡Esquive los troncos!', si: '¡Esa voz sube a la balsa!', no: 'Mmm, no era.', fin: '¡Llegamos al mar! Seis voces, dos orillas.' },
+  sigilo: { ini: ['Mira la ronda.', 'Son tres guardias con farol. Los barriles te esconden.'], alto: '«¡Alto! ¿Quién anda ahí?». Vuelve al último escondite.', altoVoz: '¡Alto! ¿Quién anda ahí?', vieron: 'Te vieron. Espera a que la luz mire para otro lado.', fin: ['¡Llegaste!', 'El papel está a salvo.'] },
+  fila: { quien: (g) => `${g.n}. ${g.t}`, fin: (a, b) => [`Votaron ${a} de ${b}.`, 'Las demás personas quedaron por fuera.'] },
+  faroles: { fin: [['kuntur', '1821, 1832, 1840, 1852, 1957. La luz no les llegó a todos al mismo tiempo.'], ['maria', 'Cuando escriba «libertad», ponga siempre para quién y desde cuándo.']] },
+};

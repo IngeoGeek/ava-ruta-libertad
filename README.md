@@ -4,7 +4,7 @@ Ambiente virtual de aprendizaje gamificado sobre la Independencia de Colombia pa
 
 | Carpeta | Qué es | Enlace |
 |---|---|---|
-| `v10/` | **Versión 10, «La brújula del cronista»**: juego 3D para séptimo, instalable en el celular y usable sin internet | https://ingeogeek.github.io/ava-ruta-libertad/v10/ |
+| `v10/` | **Versión 10, «La brújula del cronista»**: juego 3D para séptimo con voces, instalable en el celular y usable sin internet | https://ingeogeek.github.io/ava-ruta-libertad/v10/ |
 | `ruta-libertad/` | Versión 6 del ambiente para estudiantes, instalable en el celular y usable sin internet | https://ingeogeek.github.io/ava-ruta-libertad/ruta-libertad/ |
 | `creador/` | Aplicativo maestro para docentes (crear, adaptar y empaquetar ambientes) | https://ingeogeek.github.io/ava-ruta-libertad/creador/ |
 | `descargas/` | Proyecto `.json` de la Ruta, versiones de un solo archivo y código de la hoja (Apps Script) | |
@@ -13,7 +13,7 @@ Ambiente virtual de aprendizaje gamificado sobre la Independencia de Colombia pa
 
 **[Jugar o instalar](https://ingeogeek.github.io/ava-ruta-libertad/v10/)** · [Código QR para el salón](https://ingeogeek.github.io/ava-ruta-libertad/v10/instalar/) · [Guía docente](v10/docs/GUIA_DOCENTE.md) · [Encuesta «Ayúdanos a mejorar»](v10/docs/ENCUESTA.md) · [Todo sobre la V10](v10/)
 
-Se instala en el celular desde el navegador, funciona sin internet y guarda el avance. El estudiante crea su personaje, sigue una brújula por el puerto de Santa Marta y ayuda a la gente con diecisiete minijuegos para recuperar las cinco páginas que borró el Olvido. Al final responde por qué en la independencia no todos querían lo mismo. Una partida completa toma cerca de dos horas y se puede cortar en cualquier momento. El contenido está pendiente de validación por la licenciada del equipo.
+Se instala en el celular desde el navegador, funciona sin internet, guarda el avance y se actualiza sola. Los personajes y el narrador hablan, con voces sintéticas propias, y el texto siempre queda en pantalla. El estudiante crea su personaje, sigue una brújula por el puerto de Santa Marta y ayuda a la gente con diecisiete minijuegos para recuperar las cinco páginas que borró el Olvido. Al final responde por qué en la independencia no todos querían lo mismo. Una partida completa toma cerca de dos horas y se puede cortar en cualquier momento. El contenido está pendiente de validación por la licenciada del equipo.
 
 Las siguientes secciones corresponden a la versión 6, que se mantiene en sus carpetas originales.
 

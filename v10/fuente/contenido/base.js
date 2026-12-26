@@ -157,3 +157,6 @@ export const CURIOSIDADES = [
   'En 1853 la provincia de Vélez aprobó el voto de las mujeres, 104 años antes de que votaran en todo el país.',
   'Kuntur significa cóndor en quechua. En la Sierra Nevada de Santa Marta todavía vuelan cóndores.',
 ];
+// quién dice cada testimonio cuando se escucha la prueba; las demás las lee el narrador
+export const QUIEN_CUENTA = { P3: 'jacinta', P7: 'lancero', P12: 'tomas', P14: 'rosa', P15: 'ines', P20: 'maria' };
+export const DICHOS = (P) => `Qué dice: ${P.si} Qué no dice: ${P.no}`;
