@@ -2,6 +2,8 @@
 
 La brújula del cronista. Ciencias Sociales, grado séptimo.
 
+Versión 10.1, del 26 de diciembre de 2026: hablan todos los personajes y el narrador, y la aplicación instalada se actualiza sola.
+
 ![Kuntur, los protagonistas y sus amigos en el muelle, mientras el Olvido borra los colores del puerto](imagenes/portada.jpg)
 
 Santa Marta, 1823. El puerto va a leer en voz alta su propia historia, pero el Olvido, una niebla inventada para el juego, arrancó cinco páginas del Libro del Puerto y dejó una sola frase: «Todos querían lo mismo». El estudiante crea su personaje, recibe la brújula de Kuntur y entra en cada página para devolverle la memoria a la gente. Al final responde la pregunta que sostiene toda la aventura: ¿por qué en la independencia no todos querían lo mismo?
@@ -18,7 +20,7 @@ Santa Marta, 1823. El puerto va a leer en voz alta su propia historia, pero el O
 
 ## Instalar
 
-En Android se abre el enlace con Chrome y se toca «Instalar». En iPhone se abre con Safari, se toca Compartir y luego «Agregar a inicio». Después de abrirlo una vez funciona sin internet y guarda el avance en el celular. Se entra con el código del grupo y un apodo, sin nombres, sin cuenta y sin publicidad.
+En Android se abre el enlace con Chrome y se toca «Instalar». En iPhone se abre con Safari, se toca Compartir y luego «Agregar a inicio». Después de abrirlo una vez funciona sin internet, guarda el avance en el celular y se actualiza solo cuando hay una versión nueva. Se entra con el código del grupo y un apodo, sin nombres, sin cuenta y sin publicidad.
 
 ## Cómo se juega
 
@@ -39,6 +41,10 @@ Una partida completa toma cerca de dos horas y se puede cortar en cualquier mome
 | 6. La Gran Lectura | Responderle al Olvido con pruebas | Argumentar | La Gran Lectura |
 
 ![Ocho de los diecisiete minijuegos](imagenes/minijuegos.jpg)
+
+## Las voces
+
+Hablan los quince personajes de la historia, Kuntur, el Olvido, el narrador y el personaje que crea cada estudiante. El texto aparece al ritmo de la voz y siempre queda en pantalla, de modo que también se puede jugar en silencio. Son voces sintéticas, hechas con inteligencia artificial, y no imitan a ninguna persona.
 
 ## Las preguntas
 

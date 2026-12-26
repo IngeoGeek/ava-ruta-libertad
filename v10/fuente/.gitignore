@@ -1,3 +1,10 @@
 node_modules/
 dist/
 salida/
+voces/
+voces_taller/caja/
+voces_taller/puestas/
+voces_taller/elenco/
+voces_taller/guion.json
+voces_taller/verifica_*.json
+__pycache__/

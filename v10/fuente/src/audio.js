@@ -14,18 +14,20 @@ const AC = { D: [50, 57, 62, 66], G: [43, 59, 62, 67], A: [45, 57, 61, 64], Bm: 
 // ajuste de volumen por efecto, medido para que ninguno tape la música ni se pierda en un parlante pequeño
 const NIVEL = { toque: 1.3, hoja: 2.4, bien: 0.72, racha: 0.66, casi: 0.8, prueba: 0.7, sello: 0.62, campana: 0.85, toma: 1.5, fuego: 1.5, farol: 1.6, crac: 0.75, agua: 1.4, ala: 1.7, pluma: 1.6, fanfarria: 0.72, aplauso: 6.5, tamA: 1.3, tamB: 1.3, clave: 3.6, color: 0.8, olvido: 0.9, puf: 1.2, prensa: 1, estrella: 0.8 };
 export class Sonido {
-  constructor() { this.on = false; this.vm = 0.75; this.vf = 0.9; this.va = 0.8; this.cu = new Map(); this.tema = null; this.calma = 0; this.prox = 0; }
+  constructor() { this.on = false; this.vm = 0.75; this.vf = 0.9; this.va = 0.8; this.vv = 1; this.bajo = false; this.cu = new Map(); this.tema = null; this.calma = 0; this.prox = 0; }
   arranca(Ctx = window.AudioContext || window.webkitAudioContext, ctx = null) {
     if (this.c) { if (this.c.state === 'suspended') this.c.resume?.(); return; } if (!Ctx && !ctx) return; try { const c = (this.c = ctx || new Ctx({ latencyHint: 'interactive' })), g = (v, d) => { const n = c.createGain(); n.gain.value = v; n.connect(d); return n; };
-      this.lim = c.createDynamicsCompressor(); this.lim.threshold.value = -12; this.lim.ratio.value = 6; this.lim.connect(c.destination); this.M = g(this.mudo ? 0 : 0.9, this.lim); this.mus = g(0, this.M); this.fx_ = g(this.vf, this.M); this.amb = g(0, this.M);
+      this.lim = c.createDynamicsCompressor(); this.lim.threshold.value = -12; this.lim.ratio.value = 6; this.lim.connect(c.destination); this.M = g(this.mudo ? 0 : 0.9, this.lim); this.mus = g(0, this.M); this.fx_ = g(this.vf, this.M); this.amb = g(0, this.M); this.vz = g(this.vv * 1.25, this.M);
       const n = c.sampleRate * 3, b = (this.ruido = c.createBuffer(1, n, c.sampleRate)), d = b.getChannelData(0); let q = 0; for (let i = 0; i < n; i++) { q = 0.97 * q + 0.03 * (Math.random() * 2 - 1); d[i] = 0.5 * (Math.random() * 2 - 1) + q * 3.2; } for (let i = 0; i < 2000; i++) d[i] = d[i] * (i / 2000) + d[n - 2000 + i] * (1 - i / 2000);
       // eco corto de sala
       const L = c.sampleRate * 1.5, ir = c.createBuffer(2, L, c.sampleRate); for (let k = 0; k < 2; k++) { const e = ir.getChannelData(k); let s = 0; for (let i = 0; i < L; i++) { s += 0.35 * ((Math.random() * 2 - 1) - s); e[i] = s * Math.pow(1 - i / L, 3.2); } } this.rev = c.createConvolver(); this.rev.buffer = ir; const rg = g(0.55, this.mus); this.rev.connect(rg);
       this.capas = {}; const capa = (k, tipo, f, Q) => { const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.playbackRate.value = 0.8 + Math.random() * 0.3; const fl = c.createBiquadFilter(); fl.type = tipo; fl.frequency.value = f; fl.Q.value = Q; const v = g(0, this.amb); s.connect(fl); fl.connect(v); s.start(0, Math.random() * 2); this.capas[k] = { v: v.gain, f: fl.frequency }; }; capa('mar', 'lowpass', 620, 0.4); capa('rio', 'bandpass', 1500, 0.8); capa('viento', 'bandpass', 380, 0.9); capa('lluvia', 'highpass', 1900, 0.3); capa('fuego', 'bandpass', 900, 0.5); this.on = true; this._cero(); this._vol(); } catch { this.c = null; }
   }
   silencio(m) { this.mudo = m; if (this.c) this.M.gain.setTargetAtTime(m ? 0 : 0.9, this.c.currentTime, 0.05); }
-  volumen(m, f) { this.vm = m; this.vf = f; this._vol(); }
-  _vol() { if (!this.on) return; const t = this.c.currentTime; this.mus.gain.setTargetAtTime(this.vm * (this.calma ? 0.44 : 0.78), t, 0.6); this.fx_.gain.setTargetAtTime(this.vf, t, 0.05); this.amb.gain.setTargetAtTime(this.vf * (this.calma ? 0.4 : 0.72), t, 0.6); }
+  volumen(m, f, v = this.vv) { this.vm = m; this.vf = f; this.vv = v; this._vol(); }
+  // baja la música y el ambiente mientras alguien habla
+  baja(s) { if (this.bajo !== s) { this.bajo = s; this._vol(s ? 0.14 : 0.5); } }
+  _vol(k = 0.6) { if (!this.on) return; const t = this.c.currentTime, b = this.bajo; this.mus.gain.setTargetAtTime(this.vm * (b ? 0.24 : this.calma ? 0.44 : 0.78), t, k); this.fx_.gain.setTargetAtTime(this.vf, t, 0.05); this.vz.gain.setTargetAtTime(this.vv * 1.25, t, 0.05); this.amb.gain.setTargetAtTime(this.vf * (b ? 0.3 : this.calma ? 0.4 : 0.72), t, k); }
   modo(calma) { if (this.calma !== calma) { this.calma = calma; this._vol(); } }
   duerme(s) { if (!this.c) return; if (s) this.c.suspend?.(); else this.c.resume?.(); }
 

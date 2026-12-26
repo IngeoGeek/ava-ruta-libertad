@@ -68,6 +68,7 @@ p{margin:0}
 .globo{position:fixed;z-index:60;background:var(--tinta);color:#fff;border:2.500px solid var(--oro);border-radius:14px;padding:10px 13px;font-size:calc(15px*var(--k));line-height:1.35;animation:cae .18s var(--sal);pointer-events:none}.globo b{display:block;color:var(--oro);font-family:'Baloo 2',sans-serif}
 /* diálogo */
 .dlg{width:100%;max-width:640px;background:var(--crema);border:3px solid var(--tinta);border-radius:20px;padding:24px 16px 13px;position:relative;box-shadow:0 6px 0 rgba(10,14,40,.5);transform:translateY(18px);transition:transform .24s var(--sal);cursor:pointer}.velo.on>.dlg{transform:none}
+/* la voz terminó: el botón invita a seguir */.dlg.oido .bt.oro{animation:oido 1.1s ease-in-out infinite}@keyframes oido{50%{box-shadow:0 4px 0 var(--tinta),0 0 0 6px rgba(255,201,60,.55);filter:brightness(1.06)}}.calma .dlg.oido .bt.oro{animation:none}
 .dlg .nom{position:absolute;left:14px;top:-19px;background:var(--teja);color:#fff;border:3px solid var(--tinta);border-radius:12px;padding:5px 12px 4px;display:flex;gap:8px;align-items:baseline;font:800 16px/1.1 'Baloo 2',sans-serif;max-width:calc(100% - 28px)}.dlg .nom i{font:700 12.500px/1.1 Nunito,sans-serif;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dlg.mio .nom{background:var(--teal)}
 .dlg p{font-size:calc(18px*var(--k));line-height:1.42;min-height:calc(2.84em)}.w{opacity:0;animation:ap .16s forwards}@keyframes ap{to{opacity:1}}
 .fila{display:flex;align-items:center;gap:10px;margin-top:9px}.fila .pts{flex:1}

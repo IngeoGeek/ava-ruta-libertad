@@ -6,7 +6,7 @@ import { FRASES } from '../contenido/encuesta.js';
 const CLAVE = 'rutaLibertadV10_2';
 export const TODOS = Object.fromEntries([...RUTA, ...BANCO, ...PRE, ...POST].map((q) => [q.id, q]));
 const azar = (n) => Array.from({ length: n }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[(Math.random() * 31) | 0]).join('');
-const vacio = () => ({ v: 1, partidas: {}, actual: null, docente: { pin: '1821', revisar: {}, libre: false, entrada: true, encuesta: true }, enc: { resp: [], borr: {}, ref: {} }, ajustes: { musica: 0.75, efectos: 0.9, texto: 1, calma: false, zurdo: false, calidad: 'auto', voz: true, mudo: false } });
+const vacio = () => ({ v: 1, partidas: {}, actual: null, docente: { pin: '1821', revisar: {}, libre: false, entrada: true, encuesta: true }, enc: { resp: [], borr: {}, ref: {} }, ajustes: { musica: 0.75, efectos: 0.9, voces: 1, vozYo: true, solo: false, texto: 1, calma: false, zurdo: false, calidad: 'auto', voz: true, mudo: false } });
 export class Estado {
   constructor() { this.persistente = true; let d = null; try { const k = CLAVE + '_p'; localStorage.setItem(k, '1'); localStorage.removeItem(k); d = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch { this.persistente = false; } const b = vacio(); this.d = d && d.v === 1 ? { ...b, ...d, docente: { ...b.docente, ...d.docente }, enc: { ...b.enc, ...d.enc }, ajustes: { ...b.ajustes, ...d.ajustes } } : b; if (!d && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) this.d.ajustes.calma = true; }
   guarda() { try { localStorage.setItem(CLAVE, JSON.stringify(this.d)); this.persistente = true; } catch { this.persistente = false; } }

@@ -1,0 +1,22 @@
+{
+ "narra":     {"voz": "elenco/rl_narra.npz", "vel": 0.88, "eq": ["equalizer=f=190:t=q:w=1:g=1.5"]},
+ "kuntur":    {"voz": "elenco/rl_kuntur.npz", "vel": 1.02, "timbre": 2.6, "tono": 1.8, "graves": 120, "eq": ["equalizer=f=3000:t=q:w=1:g=2"]},
+ "escribana": {"voz": "elenco/rl_escribana.npz", "vel": 0.94, "timbre": -0.7},
+ "olvido":    {"voz": "elenco/rl_olvido.npz", "vel": 0.86, "timbre": -2.6, "graves": 55, "susurro": 0.42, "sala": [1.0, 0.38], "lufs": -17},
+ "pregonero": {"voz": "elenco/rl_pregonero.npz", "vel": 1.0, "timbre": 0.6, "eq": ["equalizer=f=2600:t=q:w=1:g=2"]},
+ "fermin":    {"voz": "elenco/rl_fermin.npz", "vel": 1.0, "timbre": 2.0, "graves": 130},
+ "capitan":   {"voz": "elenco/rl_capitan.npz", "vel": 0.88, "timbre": -1.0},
+ "editor":    {"voz": "elenco/rl_editor.npz", "vel": 1.05, "timbre": 0.8},
+ "tomas":     {"voz": "elenco/rl_tomas.npz", "vel": 1.02, "timbre": 2.2},
+ "lancero":   {"voz": "elenco/rl_lancero.npz", "vel": 0.93},
+ "centinela": {"voz": "elenco/rl_centinela.npz", "vel": 0.98, "timbre": -0.5},
+ "labrador":  {"voz": "elenco/rl_labrador.npz", "vel": 0.85, "timbre": 0.4},
+ "remero":    {"voz": "elenco/rl_remero.npz", "vel": 1.08},
+ "jacinta":   {"voz": "elenco/rl_jacinta.npz", "vel": 1.02, "timbre": 0.6},
+ "rosa":      {"voz": "elenco/rl_rosa.npz", "vel": 0.88, "timbre": -1.8},
+ "ines":      {"voz": "elenco/rl_ines.npz", "vel": 0.98, "timbre": 0.4},
+ "maria":     {"voz": "elenco/rl_maria.npz", "vel": 0.88, "lufs": -19},
+ "yo-nina":   {"voz": "elenco/rl_yo_nina.npz", "vel": 0.98, "timbre": 2.0, "tono": 1.8, "graves": 130},
+ "yo-nino":   {"voz": "elenco/rl_yo_nino.npz", "vel": 0.98, "timbre": 4.0, "tono": 3.6, "graves": 120},
+ "ronda":     {"voz": "elenco/rl_ronda.npz", "vel": 1.08, "sala": [0.5, 0.22]}
+}
