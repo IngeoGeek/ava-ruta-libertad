@@ -1,0 +1,13 @@
+// etiquetas que se tapan: recorre los 20 retos, mide los cruces entre etiquetas y saca fotos. node j.mjs etq.mjs W H D toque   (PAGS=0,1 ETAS=0,1,2,3)
+import { hace } from './lib.mjs';
+export default async (X) => {
+  const R = hace(X), { paso, foto, piloto, J, espera, entra } = R, PG = (process.env.PAGS || '0,1,2,3,4').split(',').map(Number), ET = (process.env.ETAS || '0,1,2,3').split(',').map(Number); let tot = 0, veces = 0, peor = 0;
+  const mide = () => J(() => { for (let i = 0; i < 40; i++) J.pan.etiquetas(); const N = [...document.querySelectorAll('.et')].filter((n) => n.style.opacity === '1' && !n.classList.contains('ido')).map((n) => { const r = n.getBoundingClientRect(); return { t: n.textContent.slice(0, 26), c: n.className, x: r.left, y: r.top, w: r.width, h: r.height }; }); const C = []; for (let i = 0; i < N.length; i++) for (let j = 0; j < i; j++) { const a = N[i], b = N[j], ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y); if (ox > 3 && oy > 3) C.push(`${a.t} × ${b.t} (${ox | 0}×${oy | 0})`); } for (const [q, nom] of [['.tar', 'TARJETA'], ['.st', 'SALTO'], ['.ac:not(.no)', 'ACCIÓN'], ['.kun', 'GLOBO'], ['.tips', 'CONSEJO'], ['.arr .cor', 'CORAZONES'], ['.arr .brj', 'BRÚJULA']]) for (const m of document.querySelectorAll(q)) { const r = m.getBoundingClientRect(); if (!r.width) continue; for (const a of N) { const ox = Math.min(a.x + a.w, r.right) - Math.max(a.x, r.left), oy = Math.min(a.y + a.h, r.bottom) - Math.max(a.y, r.top); if (ox > 3 && oy > 3) C.push(`${a.t} × ${nom} (${ox | 0}×${oy | 0})`); } } return { n: N.length, C }; });
+  if (process.env.K) await J((k) => document.documentElement.style.setProperty('--k', k), process.env.K);
+  for (const P of PG) for (const E of ET) {
+    await entra({ cap: P, eta: E, hab: 2 }); const ok = await piloto('s.reto&&s.vivo&&!s.q', { ver: false }); if (!ok) { console.log('no entró', P, E); continue; } await paso(1.6); await J(() => { for (let i = 0; i < 12; i++) J.pan.etiquetas(); }); await paso(1.4);
+    const L = []; for (const [dx, dz] of [[0, 0], [-2.2, 0.5], [2.2, 0.5], [0, -2]]) { await J(([dx, dz]) => { const r = J.reto; J.H.pon(r.X(dx), r.Z(2.2 + dz), Math.PI); }, [dx, dz]); await paso(1.1); const m = await mide(); veces++; tot += m.C.length; peor = Math.max(peor, m.C.length); if (m.C.length) L.push(`[${dx},${dz}] ` + m.C.join(' | ')); if ((dx === 0 && dz === 0) || process.env.TODAS) await foto(`e${P}${E}${dx || dz ? 'x' + dx + dz : ''}`); }
+    console.log(`p${P + 1} r${E + 1}`, L.length ? L.join('\n      ') : 'limpio');
+  }
+  console.log('cruces', tot, 'en', veces, 'vistas; peor', peor);
+};

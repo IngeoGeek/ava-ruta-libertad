@@ -1,0 +1,3 @@
+#!/bin/bash
+# prueba.sh guion W H dpr toque fotos...
+cd "$(dirname "$(readlink -f "$0")")" && node arma.mjs; G=$1; W=$2; H=$3; D=$4; Q=$5; shift 5; rm -f /tmp/f_*.png /tmp/h1.png; timeout 540 node pru/j.mjs pru/$G.mjs $W $H $D $Q 2>&1 | head -${LIN:-40}; L=(); for f in "$@"; do [ -f /tmp/f_$f.png ] && L+=(-i /tmp/f_$f.png); done; n=$((${#L[@]}/2)); [ $n -gt 1 ] && ffmpeg -loglevel error -y "${L[@]}" -filter_complex "$(for i in $(seq 0 $((n-1))); do printf "[$i]"; done)${PILA:-hstack}=$n" /tmp/h1.png; echo fotos $n

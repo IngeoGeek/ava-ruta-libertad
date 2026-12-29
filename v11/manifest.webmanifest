@@ -1,0 +1,75 @@
+{
+ "name": "Ruta de la Libertad",
+ "short_name": "Ruta Libertad",
+ "description": "Vuela con Kuntur a las islas de la memoria y devuelve las voces de la independencia que borró el Olvido.",
+ "lang": "es-CO",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#12183A",
+ "theme_color": "#12183A",
+ "categories": [
+  "education",
+  "games"
+ ],
+ "screenshots": [
+  {
+   "src": "arte/instalar_1.jpg",
+   "sizes": "585x1266",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "La portada, con Kuntur y tu personaje"
+  },
+  {
+   "src": "arte/instalar_2.jpg",
+   "sizes": "585x1266",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Dale al Tinajón la prueba que desmiente su rumor"
+  },
+  {
+   "src": "arte/instalar_3.jpg",
+   "sizes": "585x1266",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Vuela con Kuntur por el arco correcto"
+  },
+  {
+   "src": "arte/instalar_4.jpg",
+   "sizes": "585x1266",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "El color vuelve cuando la voz queda libre"
+  },
+  {
+   "src": "arte/portada.webp",
+   "sizes": "1600x810",
+   "type": "image/webp",
+   "form_factor": "wide",
+   "label": "Las islas de la memoria"
+  }
+ ],
+ "icons": [
+  {
+   "src": "iconos/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "iconos/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "iconos/icono-mascara-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
