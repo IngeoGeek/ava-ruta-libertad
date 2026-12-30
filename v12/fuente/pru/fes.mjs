@@ -6,7 +6,7 @@ export default async ({ p, J, paso, foto, espera, err, W }) => {
   await espera(300); await J((S) => { document.querySelector('#carga')?.remove(); document.querySelector('#avisos')?.replaceChildren(); J.est.entra('7A', 'Colibrí veloz'); J.est.marca('t-corre'); J.est.d.docente.formal = false; Math.random = ((s) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646)(S + 1); J.portada(); }, S);
   if (MO === 'fes') { await toca('A jugar', '.port .bt.oro'); await toca('Festival', '.fes'); await toca('Juntas y actas', '.te'); await toca('A jugar'); }
   if (MO === 'reto') { await toca('Reto del sal'); await toca('La chispa', '.gt button'); await f('listo'); await toca('A jugar'); }
-  if (MO === 'rep') { await J(() => { const E = J.est; window.__PREG.slice(0, 7).forEach((q) => E.anota(q, false)); E.guarda(); J.portada(); }); await toca('Repaso', '.fb2 .bt'); }
+  if (MO === 'rep') { await J(() => { const E = J.est; window.__PREG.slice(0, 7).forEach((q) => E.anota(q, false)); E.guarda(); J.portada(); }); await toca('¡A jugar!', '.port .bt.oro'); await espera(400); await toca('Repaso', '.hoja .rpa'); }
   let ju = 0, hoja = '';
   for (let k = 0; k < 6; k++) {
     let ok = false; for (let i = 0; i < 40; i++) { await espera(90); await paso(0.05); if (await J(() => !!J.pr && J.modo === 'juego' && !document.querySelector('.hoja'))) { ok = true; break; } } if (!ok) { console.log('no arrancó otro juego'); break; }

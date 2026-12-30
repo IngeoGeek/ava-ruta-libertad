@@ -39,13 +39,13 @@ El **Festival** es la opción principal. El estudiante escoge un tema, lee o esc
 
 **Uno solo** permite repetir cualquiera de los ocho juegos. El juego escoge primero lo que cada estudiante ha fallado o no ha visto.
 
-**Repaso** reúne lo fallado y lo que ya conviene recordar. Una pregunta que se acierta vuelve cada vez más tarde: a las doce horas, a los dos días, a los seis y a los quince. Una que se falla vuelve de inmediato. Este diseño se basa en la práctica espaciada (Cepeda et al., 2006) y en recuperar de memoria en lugar de releer (Roediger y Karpicke, 2006).
+**Repaso** está al final de «¡A jugar!» y reúne lo fallado y lo que ya conviene recordar. Una pregunta que se acierta vuelve cada vez más tarde: a las doce horas, a los dos días, a los seis y a los quince. Una que se falla vuelve de inmediato. Este diseño se basa en la práctica espaciada (Cepeda et al., 2006) y en recuperar de memoria en lugar de releer (Roediger y Karpicke, 2006).
 
 **Reto del salón** da un código de cinco letras y números. Con el mismo código todos juegan los mismos juegos y las mismas preguntas.
 
 **Aprende** tiene cinco tarjetas por tema, cada una con una pregunta, una respuesta breve y su fuente.
 
-**Salir** toma un toque: la ✕ de arriba a la izquierda. También se puede desde la pausa o con el botón «Atrás» de Android. Lo que iba a medias no se guarda ni cuenta como error: solo quedan registrados los juegos terminados.
+**Salir** toma un toque: la ✕ de arriba a la izquierda. También se puede desde la pausa o con el botón «Atrás» de Android. Lo que iba a medias no se guarda ni cuenta como error. Un juego suelto queda registrado al terminarlo; un festival o un reto, solo si se completa hasta el faro.
 
 ## Antes de la clase
 

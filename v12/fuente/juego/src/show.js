@@ -32,14 +32,14 @@ const fila3 = (L) => el('div.prog3', {}, L.map((id, i) => el('div', {}, el('span
 
 // ================================================================ el festival
 export async function festival(J, { tema = null, cod = null } = {}) {
-  const u = J.ui, e = J.est, fijo = !!cod, sem = fijo ? cod.sem : 1 + floor(random() * 9e5), P = programa(J, sem, fijo), S = (J.show = { puntos: 0, juegos: [], tema, cod: cod?.cod || null }), usa = [];
+  const u = J.ui, e = J.est, fijo = !!cod, sem = fijo ? cod.sem : 1 + floor(random() * 9e5), P = programa(J, sem, fijo), S = (J.show = { puntos: 0, juegos: [], tema, cod: cod?.cod || null }), usa = []; e.desde();
   for (const [i, id] of P.entries()) {
     const items = piezas(J, id, { tema, sem: fijo ? sem + i * 7919 : null, evita: usa }); usa.push(...items.map((q) => q.id)); const r = await J.corre(JUEGO[id].C, { items, sem: sem + i * 101 }); if (!r) { J.show = null; return; }
     const G = e.registra(r, fijo ? 'reto' : 'festival'); S.juegos.push(r); if (e.p) e.p.ult = [...(e.p.ult || []).filter((x) => x !== id), id].slice(-8); const s = P[i + 1]; if ((await resultado(J, r, G, { sig: s ? JUEGO[s].C.n : 'La final', va: [i + 1, P.length + 1] })) === 'sale') return J.volver();
   }
   // la final vuelve sobre lo que se escapó
   let F; const mal = S.juegos.flatMap((r) => r.items.filter((x) => x.ok !== 1).map((x) => x.q)); if (fijo) F = e.elige(PREG, 3, { temas: tema ? [tema] : null, sem: sem + 5, evita: usa }); else { F = baraja(mal).slice(0, 3).map((q) => comoM(q)); if (F.length < 3) F.push(...e.elige(PREG, 3 - F.length, { temas: tema ? [tema] : null, evita: [...usa, ...F.map((q) => q.id)] })); }
-  const r = await J.corre(JUEGO.faro.C, { items: F, sem: sem + 777 }); if (!r) { J.show = null; return; } const G = e.registra(r, fijo ? 'reto' : 'festival'); S.juegos.push(r); await cierre(J, S, G, mal); J.show = null; await J.volver(); if (fijo) { tabla(J, cod.cod); return; } if (S.otra) { escogeTema(J); return; } await invita(J);
+  const r = await J.corre(JUEGO.faro.C, { items: F, sem: sem + 777 }); if (!r) { J.show = null; return; } const G = e.registra(r, fijo ? 'reto' : 'festival'); S.juegos.push(r); e.firme(); await cierre(J, S, G, mal); J.show = null; await J.volver(); if (fijo) { tabla(J, cod.cod); return; } if (S.otra) { escogeTema(J); return; } await invita(J);
 }
 // al terminar: estrellas, puntos, la idea grande del tema y lo que falta repasar
 function cierre(J, S, G, mal) {

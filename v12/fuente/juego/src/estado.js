@@ -15,10 +15,19 @@ export const TODOS = Object.fromEntries([...TODO, ...PRE, ...POST].map((q) => [q
 const letras = (n) => Array.from({ length: n }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[(Math.random() * 31) | 0]).join('');
 const vacio = () => ({ v: 1, partidas: {}, actual: null, docente: { pin: '1821', oculta: {}, formal: true, encuesta: true }, enc: { resp: [], borr: {}, ref: {} }, retos: {}, ajustes: { musica: 0.7, efectos: 0.9, voces: 1, texto: 1, calma: false, lento: false, tranquilo: false, zurdo: false, calidad: 'auto', voz: true, mudo: false } });
 const junta = (b, d) => ({ ...b, ...d, docente: { ...b.docente, ...d.docente }, enc: { ...b.enc, ...d.enc }, retos: { ...d.retos }, ajustes: { ...b.ajustes, ...d.ajustes } });
+const LOGRO = ['puntos', 'est', 'juegos', 'items', 'reg', 'shows', 'tiempo', 'ult'];
 export class Estado {
-  constructor() { this.persistente = true; let d = null; try { const k = CLAVE + '_p'; localStorage.setItem(k, '1'); localStorage.removeItem(k); d = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch { this.persistente = false; } this.d = d && d.v === 1 ? junta(vacio(), d) : vacio(); if (!d && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) this.d.ajustes.calma = true; }
-  recibe(d) { if (!d || d.v !== 1 || Object.keys(this.d.partidas).length) return; this.d = junta(vacio(), d); }
-  guarda() { try { localStorage.setItem(CLAVE, JSON.stringify(this.d)); this.persistente = true; } catch { this.persistente = false; } }
+  constructor() { this.persistente = true; let d = null; try { const k = CLAVE + '_p'; localStorage.setItem(k, '1'); localStorage.removeItem(k); d = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch { this.persistente = false; } this.d = d && d.v === 1 ? junta(vacio(), d) : vacio(); if (!d && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) this.d.ajustes.calma = true; if (d) this.limpia(); else this.d.limpio = 1; }
+  recibe(d) { if (!d || d.v !== 1 || Object.keys(this.d.partidas).length) return; this.d = junta(vacio(), d); this.limpia(); }
+  // un festival o un reto cuenta completo o no cuenta. desde(): se recuerda cómo estaba; deshace(): se salió; firme(): terminó.
+  // mientras tanto, lo que se escribe en el dispositivo es lo de antes: cerrar la app a mitad tampoco deja nada
+  desde() { const p = this.p; this.foto = p ? { id: this.d.actual, v: JSON.stringify(Object.fromEntries(LOGRO.map((k) => [k, p[k]]))) } : null; }
+  deshace() { const f = this.foto; if (!f) return; this.foto = null; const p = this.d.partidas[f.id], v = JSON.parse(f.v); if (p) for (const k of LOGRO) if (k in v) p[k] = v[k]; else delete p[k]; this.guarda(); }
+  firme() { this.foto = null; this.guarda(); }
+  // las primeras copias de la versión 12 guardaban respuestas de juegos sin terminar: se quitan una sola vez
+  limpia() { if (this.d.limpio) return; for (const p of Object.values(this.d.partidas)) { if (!Array.isArray(p.reg) || !p.items || p.reg.length >= 4000) continue; const S = new Set(p.reg.map((r) => r.id)); for (const k of Object.keys(p.items)) if (!S.has(k)) delete p.items[k]; } this.d.limpio = 1; this.guarda(); }
+  _escribe() { const f = this.foto, p = f && this.d.partidas[f.id]; return p ? { ...this.d, partidas: { ...this.d.partidas, [f.id]: { ...p, ult: undefined, ...JSON.parse(f.v) } } } : this.d; }
+  guarda() { try { localStorage.setItem(CLAVE, JSON.stringify(this._escribe())); this.persistente = true; } catch { this.persistente = false; } }
   get a() { return this.d.ajustes; }
   get p() { return this.d.partidas[this.d.actual] || null; }
   static id(g, a) { return (g + '|' + a).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }

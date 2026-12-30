@@ -27,6 +27,10 @@ Salieron de la primera prueba del equipo: hacía falta poder salirse de una part
 
 En la versión publicada el 29 de diciembre, un robot que corría al lugar correcto y soltaba la palanca quedó mal en 32 de 35 rondas del mapa, porque un coco, el río u otro corredor lo sacaba antes de juzgar. Al correr de una canoa a otra, el mensaje se entregó sin querer en 8 de 56 ocasiones. Ninguno de los dos casos se repitió en la 12.1.
 
+## Cambios de la versión 12.2
+
+Al salir de una partida, la portada cambiaba «Aprende» por «Repaso» con un número. Había tres causas: respuestas a medias que guardó la primera versión 12, juegos ya registrados de un festival que se dejaba a la mitad y preguntas que tocaba repasar por tiempo. Ahora la portada tiene siempre los mismos botones y el repaso está al final de «¡A jugar!» y en el avance del estudiante. Un festival o un reto cuenta completo o no cuenta, incluso si se cierra la aplicación a la mitad (`desde()`, `deshace()` y `firme()` en `estado.js`). Al actualizar se quitan, una sola vez, las respuestas de juegos que nunca se terminaron; puntos, estrellas y juegos terminados se conservan.
+
 ## Qué contiene la carpeta
 
 | Ruta | Contenido |
