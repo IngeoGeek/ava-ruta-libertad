@@ -31,9 +31,11 @@ A diferencia de la versión 11, que cuenta una historia larga, esta sirve para s
 
 Los tiempos son de un robot que juega sin detenerse a leer, por lo que un estudiante tardará más. Falta medirlos en el salón.
 
+En todos los juegos, llegar es responder. Vale el sitio donde el estudiante queda parado cuando se acaba el tiempo, sin importar cómo llegó. Quien ya está en su respuesta, o se detiene a leer, queda a salvo: ni los otros corredores, ni los cocos, ni los balones, ni las barras lo mueven de ahí. Si un golpe lo saca de la correcta cuando ya había llegado, se le cuenta como acierto. En el mapa, además, no caen cocos dentro de los círculos. Mientras está en el suelo o en el agua el reloj espera, y quien no alcanza a pisar ninguna respuesta tiene unos segundos más, una sola vez. En las canoas, el mensaje se entrega al caminar hacia una canoa o al detenerse frente a ella; pasar de largo frente a otra no cuenta.
+
 ## Maneras de jugar
 
-El **Festival** es la opción principal. El estudiante escoge un tema, lee o escucha una idea corta, juega tres juegos de distinto tipo y termina en el faro, donde regresan las preguntas que se le escaparon. Al cerrar, la pantalla muestra la idea grande del tema y lo que falta por repasar. Con el robot dura cerca de cinco minutos si acierta todo y siete si falla siempre el primer intento.
+El **Festival** es la opción principal. El estudiante escoge un tema, lee o escucha una idea corta, juega tres juegos de distinto tipo y termina en el faro, donde regresan las preguntas que se le escaparon. Al cerrar, la pantalla muestra la idea grande del tema y lo que falta por repasar. Con el robot dura entre tres y seis minutos, según los juegos que salgan y cuánto falle; un estudiante lee y tarda más.
 
 **Uno solo** permite repetir cualquiera de los ocho juegos. El juego escoge primero lo que cada estudiante ha fallado o no ha visto.
 
@@ -43,9 +45,11 @@ El **Festival** es la opción principal. El estudiante escoge un tema, lee o esc
 
 **Aprende** tiene cinco tarjetas por tema, cada una con una pregunta, una respuesta breve y su fuente.
 
+**Salir** toma un toque: la ✕ de arriba a la izquierda. También se puede desde la pausa o con el botón «Atrás» de Android. Lo que iba a medias no se guarda ni cuenta como error: solo quedan registrados los juegos terminados.
+
 ## Antes de la clase
 
-El juego se abre en el navegador o se reparte en un solo archivo HTML por WhatsApp, cable o Quick Share, que se abre con Chrome y funciona sin internet. Al entrar, el estudiante crea su corredor y escribe un apodo y el código del grupo, por ejemplo 7A. No se piden nombres ni otros datos personales (Ley 1581 de 2012), y los resultados se quedan en el dispositivo hasta que alguien los envíe.
+El juego se abre en el navegador o se reparte en un solo archivo HTML por WhatsApp, cable o Quick Share, que se abre con Chrome y funciona sin internet. Al entrar, el estudiante crea su corredor y escribe un apodo y el código del grupo, por ejemplo 7A. No se piden nombres ni otros datos personales (Ley 1581 de 2012), y los resultados se quedan en el dispositivo hasta que alguien los envíe. Cuando hay una versión nueva, el juego instalado se actualiza solo al abrirlo con internet y conserva el avance; el archivo único hay que repartirlo de nuevo.
 
 El panel se abre en la portada con «Soy docente». El PIN inicial es 1821 y se cambia en «Opciones». Es un seguro sencillo y no reemplaza una clave.
 

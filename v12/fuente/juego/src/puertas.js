@@ -21,7 +21,7 @@ class Muro {
   }
   // alguien choca con una puerta
   toca(D, cu, nz) {
-    const c = cu.due, G = this.G; if (this.ab || nz < 0.4 || !c || G.fase !== 'corre') return; if (c.yo) { if (G.t - this.tx < 0.5) return; this.tx = G.t; if (G.act !== this.i) return; if (D.ok) { G.acierta(this, D); } else G.falla(this, D, c); } else if (c.prueba === this.i * 10 + D.k) { c.prueba = null; if (D.ok) this.abre(D); else { this.niega(D, c); G.ayuda(this, D); } }
+    const c = cu.due, G = this.G; if (this.ab || nz < 0.4 || !c || G.fase !== 'corre') return; if (c.yo) { if (c.est === 'tumbo') return; if (G.t - this.tx < 0.5) return; this.tx = G.t; if (G.act !== this.i) return; if (D.ok) { G.acierta(this, D); } else G.falla(this, D, c); } else if (c.prueba === this.i * 10 + D.k) { c.prueba = null; if (D.ok) this.abre(D); else { this.niega(D, c); G.ayuda(this, D); } }
   }
   niega(D, c) { D.va = -5; D.gris = 1; D.o.material.uniforms.uTin.value.set(0.62, 0.62, 0.72, 0.35); c.rebote(D.s, 0, 0, 1, 7.4); this.G.M.par.chispas(c.x, c.y + 1, this.z + 0.4, 10, '#FFFFFF', 3); this.tr[D.k] = 1; }
   abre(D) { this.ab = true; D.s.off = true; D.cae = 0.0001; const { M, J } = this.G; J.son.fx('puerta'); if (!this.G.ser) M.par.confeti(D.x, this.y + 2, this.z, 26); M.par.aro(D.x, this.y + 1.5, this.z + 0.4, '#FFE27A', 2.6, 0.5); for (const q of this.p) if (q !== D) q.o.material.uniforms.uTin.value.set(0.5, 0.5, 0.6, 0); }

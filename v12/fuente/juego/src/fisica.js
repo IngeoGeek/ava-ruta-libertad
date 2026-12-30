@@ -48,13 +48,13 @@ export class Cuerpo {
     for (let i = 0; i < n; i++) { this.x += dx / n; this.y += dy / n; this.z += dz / n; for (let k = 0; k < 3 && this._saca(); k++); }
     // baja una rampa sin despegarse
     if (era && !this.piso && !this.salto) { const y = this.y; this.y -= 0.2; this._saca(true); if (!this.piso) this.y = y; }
-    if (this.piso) { const s = this.piso; s.vel(this.x, this.y, this.z, V0); if (!era) { this.vx -= V0[0]; this.vz -= V0[2]; } this.gx = V0[0]; this.gy = V0[1]; this.gz = V0[2]; this.aire = 0; if (this.vy < 0) this.vy = 0; } else { if (era) { this.piso = era; this.despega(); this.vy = max(this.vy, -0.4); } this.aire += dt; }
+    if (this.piso) { const s = this.piso; s.vel(this.x, this.y, this.z, V0); if (this.agarra && s.loma && s.cinta) { V0[0] -= s.cinta[0]; V0[2] -= s.cinta[1]; } if (!era) { this.vx -= V0[0]; this.vz -= V0[2]; } this.gx = V0[0]; this.gy = V0[1]; this.gz = V0[2]; this.aire = 0; if (this.vy < 0) this.vy = 0; } else { if (era) { this.piso = era; this.despega(); this.vy = max(this.vy, -0.4); } this.aire += dt; }
   }
   _saca(solo = false) {
     let hubo = false; for (const s of S0) {
       if (s.off) continue; for (let q = 0; q < 2; q++) {
         const r = q ? this.r2 : this.r, h = q ? this.h2 : r; if (!s.toca(this.x, this.y + h, this.z, r)) continue; const { d, x: nx, y: ny, z: nz } = C;
-        if (s.sensor) { this.alEntrar?.(s); continue; } if (solo && !(q === 0 && ny > 0.55)) continue; if (s.pasa?.(this)) continue;
+        if (s.sensor) { this.alEntrar?.(s); continue; } if (solo && !(q === 0 && ny > 0.55)) continue; if (s.pasa?.(this)) continue; if (this.salvo && s.golpe) { if (s.alFirme) s.alFirme(this, nx, ny, nz); else this.due?.aguanta?.(); continue; }
         s.vel(this.x - nx * r, this.y + h - ny * r, this.z - nz * r, V0); const va = V0[0] * nx + V0[1] * ny + V0[2] * nz, vp = (this.vx + this.gx) * nx + this.vy * ny + (this.vz + this.gz) * nz, ce = va - vp;
         if (q === 0 && ny > 0.55) { this.y += d / ny; if (s.bota && vp < 0.5 && !solo) { this.rebota?.(s, 0, 1, 0, s.bota); hubo = true; continue; } if (vp < 0.6 || solo) { this.piso = s; this.nx = nx; this.ny = ny; this.nz = nz; } }
         else { this.x += nx * d; this.y += ny * d; this.z += nz * d; if (ny < -0.6) this.techo = true; const w = this.vx * nx + this.vz * nz; if (w < 0) { this.vx -= nx * w; this.vz -= nz * w; } if (ny < -0.5 && this.vy > 0) this.vy = 0; }

@@ -1,8 +1,8 @@
 # Notas técnicas · Ruta de la Libertad, versión 12
 
-## Estado al 29 de diciembre de 2026
+## Estado al 30 de diciembre de 2026
 
-La versión 12, «Los juegos de la bahía», se publicó el 29 de diciembre de 2026 en la carpeta `v12/` de este repositorio. Las versiones 10 y 11 siguen en sus mismas direcciones y no se tocaron.
+La versión 12, «Los juegos de la bahía», se publicó el 29 de diciembre de 2026 en la carpeta `v12/` de este repositorio. La 12.1, del 30 de diciembre, corrige lo que se cuenta más abajo. Las versiones 10 y 11 siguen en sus mismas direcciones y no se tocaron.
 
 | Para | Dirección |
 |---|---|
@@ -11,6 +11,21 @@ La versión 12, «Los juegos de la bahía», se publicó el 29 de diciembre de 2
 | Descargar el archivo único | https://ingeogeek.github.io/ava-ruta-libertad/v12/descargas/Ruta_de_la_Libertad_V12.html |
 
 El banco de preguntas con las respuestas y los archivos con el timbre de cada voz no se subieron; los tiene el equipo. Faltan tres cosas: probar el juego en celulares reales, la validación de la licenciada del equipo y oír las voces para decidir si alguna frase se repite.
+
+## Cambios de la versión 12.1
+
+Salieron de la primera prueba del equipo: hacía falta poder salirse de una partida sin más, y en el mapa a veces quedaba mal una respuesta correcta porque algo corría al personaje.
+
+| Qué | Cómo quedó |
+|---|---|
+| Salir | Un toque en la ✕, en la pausa o en «Atrás» de Android saca de la partida de inmediato. Lo que iba a medias no se guarda |
+| Respuesta correcta marcada como mala | Vale donde el corredor termina parado. Quien ya llegó, o se detiene a leer, no se mueve aunque algo lo golpee, y el reloj espera mientras alguien está en el suelo o en el agua |
+| El mapa gigante | Caen entre 30 y 40 % menos cocos y nunca cerca de los círculos |
+| Las canoas | El mensaje se entrega al caminar hacia una canoa o al detenerse frente a ella, no al pasar de largo |
+| ¡Al color! | Antes de caer tiemblan todas las baldosas. Antes temblaban solo las equivocadas, lo que delataba la respuesta |
+| Menús | La pausa tiene «Salir» y «Seguir» grandes, los resultados tienen ✕ y la barra de arriba cabe en pantallas de 320 y 360 píxeles |
+
+En la versión publicada el 29 de diciembre, un robot que corría al lugar correcto y soltaba la palanca quedó mal en 32 de 35 rondas del mapa, porque un coco, el río u otro corredor lo sacaba antes de juzgar. Al correr de una canoa a otra, el mensaje se entregó sin querer en 8 de 56 ocasiones. Ninguno de los dos casos se repitió en la 12.1.
 
 ## Qué contiene la carpeta
 
@@ -63,7 +78,9 @@ Cada juego es un archivo que define su pista y sus reglas (`torre.js`, `tiempo.j
 | Aplicación, sin las voces | 1.4 MB, sin comprimir |
 | Voces | 8.5 MB en seis archivos, uno por tema y uno de Kuntur |
 | Archivo único, con las voces | 12.6 MB |
-| Llamadas de dibujo por cuadro | 78 como máximo |
+| Llamadas de dibujo por cuadro | 82 como máximo |
+
+Los juegos de pararse en la respuesta (torre, color, balancín y mapa) declaran `zona(c)`, que dice en cuál respuesta está parado un corredor, y `buena(z)`, que dice si es la correcta. Con eso la base decide todo lo demás: `abrigo()` deja a salvo a quien ya llegó y soltó la palanca, `escoge()` recuerda el último sitio al que llegó por su cuenta, `plazo()` corre el reloj, que se detiene mientras alguien está en el suelo o en el agua, y `quedo()` juzga. La regla es que quien termina parado en la correcta acertó, y quien ya había llegado y algo lo sacó, también. En las canoas, `quiere()` distingue a quien camina hacia una canoa o se detiene frente a ella de quien solo pasa. `atras.js` atiende el botón «Atrás» del celular.
 
 La primera descarga cumple la meta de 3 MB que se fijó en la versión 5. La calidad de imagen baja sola si el celular se demora en dibujar: primero reduce sombras y corredores, y luego la resolución.
 
@@ -107,15 +124,19 @@ Se hicieron en Chrome, en un computador que imita la pantalla y los toques de un
 
 | Prueba | Resultado |
 |---|---|
-| Los ocho juegos hasta el final, jugados por un robot, en vertical (390 x 844) | Terminan sin errores del programa |
+| Los ocho juegos hasta el final, jugados por un robot, en vertical (390 x 844 y 320 x 568) | Terminan sin errores del programa |
 | Los juegos en horizontal (844 x 390) y en computador (1280 x 720) | Terminan sin errores del programa |
-| Festival fallando siempre el primer intento, y reto acertando todo | Cerca de siete y de cinco minutos. Lo fallado vuelve en el faro |
+| Festival acertando todo y fallando siempre el primer intento | Cerca de tres y de seis minutos. Lo fallado vuelve en el faro |
 | El mismo código de reto en tres jugadores con avances distintos | Los mismos juegos y las mismas preguntas |
-| Caídas en momentos al azar | El corredor vuelve a la pista en menos de un segundo en casi todos los juegos, y en seis como máximo en la torre |
+| Caídas en momentos al azar | El corredor vuelve a la pista en menos de dos segundos. Solo se queda más en el agua al final de la torre, cuando todo se desploma |
 | Uso sin internet: se abre una vez, se apaga el servidor y se vuelve a abrir | Abre, conserva el avance y suenan las voces |
-| Actualización: se cambia la versión del servidor | Se aplica sola y conserva el avance |
+| Actualización: se pasa de la versión publicada a la 12.1 con avance guardado | Se aplica sola y conserva apodo, estrellas, puntos y preguntas |
 | Archivo único abierto desde el disco | Abre y suenan las voces |
 | Menús, tarjetas, encuesta, preguntas de entrada y salida, y panel docente con siete estudiantes de prueba | Funcionan |
+| Un robot que juega como persona en torre, color, balancín y mapa: llega y suelta la palanca, llega sobre el tiempo, suelta en la orilla o lo tumban en el camino (`persona.mjs`) | De 373 rondas en que llegó a la correcta, ninguna quedó mal. Las 87 en que se paró en la equivocada quedaron mal, como debe ser |
+| El mismo robot en canoas, puente, puertas y faro: se detiene a leer donde sea, cruza frente a otras canoas y recibe golpes | De 258 respuestas, ninguna que no hubiera escogido |
+| Salir de los ocho juegos en ocho momentos, por la ✕, por la pausa y con «Atrás» (`salir.mjs`) | 63 salidas sin fallas. No quedó nada guardado y la portada aparece en cerca de medio segundo |
+| Un robot que toca cualquier botón y corre para cualquier lado (`mono.mjs`) | 1300 toques en vertical, horizontal y computador, sin errores ni botones muertos |
 
 Los robots comprueban que nada se trabe. No dicen si un juego divierte, si la dificultad es adecuada ni si se mueve bien en un celular modesto o en iPhone. Eso solo se sabe jugándolo.
 
