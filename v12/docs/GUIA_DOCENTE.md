@@ -1,0 +1,121 @@
+# Guía docente · Ruta de la Libertad, versión 12 «Los juegos de la bahía»
+
+Ciencias Sociales, grado séptimo. Juego individual en celular, tableta o computador.
+
+## Propósito
+
+La versión 12 reúne ocho juegos cortos para aprender y repasar la independencia desde Santa Marta. El estudiante corre con su personaje por la bahía, junto a otros corredores que maneja el programa (hasta once, según la capacidad del celular), y contesta con el cuerpo: se para en el vidrio, en el lado o en el lugar que corresponde a la respuesta. Si se equivoca, el vidrio se quiebra, el piso se hunde o la canoa le devuelve el mensaje, y enseguida lee por qué.
+
+A diferencia de la versión 11, que cuenta una historia larga, esta sirve para sesiones de pocos minutos. Las dos se complementan: la 11 presenta el proceso y la 12 lo repasa. El contenido se organiza en cinco temas, cada uno asociado a una habilidad del pensamiento histórico (Seixas y Morton, 2013), en concordancia con el DBA 6 de séptimo (MEN, 2016).
+
+| Tema | Pregunta | Habilidad |
+|---|---|---|
+| La chispa | ¿Por qué empezó todo? | Causas y consecuencias |
+| Juntas y actas | ¿Qué dicen los papeles y qué no? | Fuentes como prueba |
+| El camino largo | ¿Qué pasó antes y qué pasó después? | Tiempo histórico |
+| Santa Marta y Mamatoco | ¿Por qué no todos querían lo mismo? | Otras miradas |
+| ¿Qué cambió? | Libertad, ¿para quién? | Cambio y continuidad |
+
+## Los ocho juegos
+
+| Juego | Qué hace el estudiante | Lo que obliga a pensar | Duración con un robot |
+|---|---|---|---|
+| La torre de vidrio | Se para en el vidrio de la respuesta. Los otros se quiebran y quien está encima cae un piso. La torre se inclina cada vez más | Escoger la mejor respuesta entre tres | 80 a 100 s |
+| El puente de vidrio | Pisa el hecho que pasó primero. El otro vidrio se rompe | Ordenar hechos y relacionarlos | 30 a 50 s |
+| ¡Al color! | Corre al color de la respuesta antes de que las demás baldosas se hundan | Escoger la mejor respuesta entre tres | 75 a 95 s |
+| El gran balancín | Decide si una frase es verdad o rumor, aunque la mayoría se vaya al otro lado | Distinguir una afirmación con pruebas de una que solo se repite | 75 a 105 s |
+| Cada cosa a su canoa | Recoge un mensaje, lo lee y lo lleva a la canoa que le toca | Clasificar causas, fuentes, bandos o cambios | 35 a 50 s |
+| El mapa gigante | Lee una pista y corre hasta el lugar, con el norte siempre arriba | Ubicar los hechos en el territorio | 80 a 125 s |
+| Las puertas del Rumor | Corre la pista y atraviesa la puerta de la respuesta | Escoger la mejor respuesta entre tres | 50 a 80 s |
+| La final: el faro | Sube mientras crece la marea y enciende la luz | Volver sobre lo que se escapó | 45 a 120 s |
+
+Los tiempos son de un robot que juega sin detenerse a leer, por lo que un estudiante tardará más. Falta medirlos en el salón.
+
+## Maneras de jugar
+
+El **Festival** es la opción principal. El estudiante escoge un tema, lee o escucha una idea corta, juega tres juegos de distinto tipo y termina en el faro, donde regresan las preguntas que se le escaparon. Al cerrar, la pantalla muestra la idea grande del tema y lo que falta por repasar. Con el robot dura cerca de cinco minutos si acierta todo y siete si falla siempre el primer intento.
+
+**Uno solo** permite repetir cualquiera de los ocho juegos. El juego escoge primero lo que cada estudiante ha fallado o no ha visto.
+
+**Repaso** reúne lo fallado y lo que ya conviene recordar. Una pregunta que se acierta vuelve cada vez más tarde: a las doce horas, a los dos días, a los seis y a los quince. Una que se falla vuelve de inmediato. Este diseño se basa en la práctica espaciada (Cepeda et al., 2006) y en recuperar de memoria en lugar de releer (Roediger y Karpicke, 2006).
+
+**Reto del salón** da un código de cinco letras y números. Con el mismo código todos juegan los mismos juegos y las mismas preguntas.
+
+**Aprende** tiene cinco tarjetas por tema, cada una con una pregunta, una respuesta breve y su fuente.
+
+## Antes de la clase
+
+El juego se abre en el navegador o se reparte en un solo archivo HTML por WhatsApp, cable o Quick Share, que se abre con Chrome y funciona sin internet. Al entrar, el estudiante crea su corredor y escribe un apodo y el código del grupo, por ejemplo 7A. No se piden nombres ni otros datos personales (Ley 1581 de 2012), y los resultados se quedan en el dispositivo hasta que alguien los envíe.
+
+El panel se abre en la portada con «Soy docente». El PIN inicial es 1821 y se cambia en «Opciones». Es un seguro sencillo y no reemplaza una clave.
+
+## Tres formas de usarlo en clase
+
+**Para abrir un tema (10 minutos).** Se proyecta una tarjeta de «Aprende», se pregunta al grupo qué opina antes de mostrar la respuesta y cada estudiante juega uno o dos juegos de ese tema.
+
+**Para practicar (20 minutos).** Se crea un reto desde el panel, se escribe el código en el tablero y cada quien juega a su ritmo. Al terminar se juntan los resultados y se conversa sobre la pregunta que más se falló.
+
+**Para cerrar (15 minutos).** En el panel se abre «Lo que más se les dificulta». Se lee la confusión más común en voz alta y el grupo da razones a favor y en contra, con una prueba.
+
+En casa se sugiere pedir un «Repaso» corto dos o tres veces por semana.
+
+## El reto del salón, paso a paso
+
+1. En el panel se toca «Crear un reto» y se escoge un tema, o «De todo».
+2. Se escribe el código en el tablero o se proyecta el código QR, que abre el reto de una vez.
+3. Cada estudiante toca «Reto del salón», escribe el código y juega los tres juegos y la final.
+4. Al terminar ve su resultado y un código QR. La docente lo apunta con la cámara de su celular y el puntaje entra solo a la tabla. Si no hay cámara o internet, se escribe el apodo y el código de resultado en «Agregar un resultado».
+
+El código de resultado lleva una clave que evita los puntajes inventados a la ligera, aunque no es un sistema de seguridad. La tabla muestra los cinco primeros y el puesto propio, para no exponer a quien va de último.
+
+## Puntos, estrellas y puesto
+
+Los puntos premian acertar, no correr: 100 en el primer intento, 60 en el segundo y 30 en el tercero, con 50 más por cada tres aciertos seguidos. Caerse o tropezar no quita puntos y nadie queda eliminado. El puesto en la carrera es parte de la diversión y no mide aprendizaje, por lo que no se recomienda usarlo para calificar.
+
+Con las estrellas se ganan gorros y bailes que no dan ninguna ventaja. Nada se compra con dinero.
+
+Mientras se lee una pregunta no hay reloj a la vista. El estudiante toca «¡Ya leí!» cuando está listo.
+
+## Qué mirar en el panel
+
+La tabla muestra por apodo los aciertos al primer intento, las estrellas, los festivales y las preguntas de entrada y salida. Debajo están los aciertos por tema y las preguntas que más se fallan, con la confusión más frecuente. Al tocar un apodo se ven sus preguntas por recuperar y sus últimas respuestas.
+
+Para reunir los resultados del curso, cada estudiante toca su apodo en la portada, luego «Enviar mi avance», y comparte el archivo. La docente usa «Unir resultados» y después «Tabla CSV», que se abre en Excel.
+
+En «Ver las preguntas» se lee cada una con su respuesta, su explicación y su fuente, y se puede sacar del juego la que no vaya con la clase. Ese cambio solo vale en ese dispositivo: en un reto, los celulares de los estudiantes la siguen mostrando.
+
+## Preguntas sobre hambre, muertes o esclavitud
+
+Veintidós preguntas tocan estos temas. En ellas el juego responde con calma: dice «Correcto», no celebra con saltos ni confeti, y el Rumor no se ríe de quien se equivoca. Un juego corto no alcanza para tratarlos, por lo que se recomienda conversarlos al cierre, en especial la ley de 1821, que dejó esclavizadas a las madres, y la batalla de Ciénaga, que para muchas familias fue un duelo. Las que no convengan al grupo se pueden sacar del juego desde el panel.
+
+## Cinco preguntas de entrada y cinco de salida
+
+Son opcionales y no tienen nota. Hay una por habilidad. Las de salida se abren solas cuando el estudiante ha jugado los cinco temas, o cuando la docente las activa en «Opciones». Con una sola pregunta por habilidad, sirven para orientar la conversación y no para medir por sí solas un aprendizaje. Para la investigación se requieren juicio de expertos y prueba piloto.
+
+## Encuesta «Ayúdanos a mejorar»
+
+Tiene diecisiete frases que se responden con caritas, de «Muy en desacuerdo» a «Muy de acuerdo», y está en la portada y en la pausa. No guarda el apodo. Tres frases cambiaron con respecto a la versión 11 (claves E5, P5 y A5), porque preguntaban por la brújula y por la historia; esas tres no se pueden comparar entre versiones.
+
+## Adaptaciones
+
+En «Ajustes» se amplía el texto, se da más tiempo para leer, se tranquilizan los obstáculos, se reduce el movimiento, se pasa el botón a la izquierda y se baja la calidad de imagen para celulares lentos. El botón del parlante lee la tarjeta y sus opciones. Cada respuesta tiene color y figura, de modo que no depende solo del color.
+
+En computador se corre con las flechas o con W, A, S y D, y se salta con la barra espaciadora. Otro toque en el aire lanza al corredor de cabeza.
+
+## Las voces
+
+Kuntur presenta cada juego y da las pistas, y un narrador lee las preguntas y las explicaciones. Son 719 frases y 33 minutos de audio, que se descargan a medida que se necesitan. El texto siempre está en pantalla. En el salón se recomienda usar audífonos o silenciar el juego en «Ajustes». Las voces son sintéticas, hechas con un programa de inteligencia artificial, y no imitan a ninguna persona.
+
+## Lo que falta
+
+El contenido está pendiente de validación por la licenciada del equipo, según la [lista de validación](VALIDACION_DOCENTE.md). El juego se probó con robots en un navegador que imita un celular; falta probarlo en teléfonos reales y con estudiantes.
+
+## Referencias
+
+Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T. y Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin, 132*(3), 354-380.
+
+Ministerio de Educación Nacional. (2016). *Derechos básicos de aprendizaje: Ciencias Sociales*. MEN.
+
+Roediger, H. L. y Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. *Psychological Science, 17*(3), 249-255.
+
+Seixas, P. y Morton, T. (2013). *The big six historical thinking concepts*. Nelson Education.

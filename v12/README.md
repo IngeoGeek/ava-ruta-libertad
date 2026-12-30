@@ -1,0 +1,52 @@
+# Ruta de la Libertad · versión 12
+
+Los juegos de la bahía. Ciencias Sociales, grado séptimo.
+
+![Kuntur y el corredor del estudiante frente a la bahía de Santa Marta](imagenes/portada.jpg)
+
+Ocho juegos de uno o dos minutos para aprender y repasar la independencia desde Santa Marta. Se corre, se salta y se responde con el cuerpo: hay que pararse en el vidrio, en el color o en el lugar de la respuesta. Si no era, el vidrio se quiebra, el piso se hunde o la puerta rebota, y enseguida se lee por qué. Nadie queda eliminado, y lo que se falla vuelve más tarde.
+
+| Quiero | Dónde |
+|---|---|
+| Jugar o instalar en el celular | https://ingeogeek.github.io/ava-ruta-libertad/v12/ |
+| Proyectar el código QR en el salón | https://ingeogeek.github.io/ava-ruta-libertad/v12/instalar/ |
+| Llevar el juego sin internet | [Un solo archivo](descargas/Ruta_de_la_Libertad_V12.html) |
+| Preparar la clase | [Guía docente](docs/GUIA_DOCENTE.md) |
+| Conocer la encuesta para estudiantes | [Ficha de «Ayúdanos a mejorar»](docs/ENCUESTA.md) |
+| Revisar el contenido antes de usarlo | [Lista de validación](docs/VALIDACION_DOCENTE.md) |
+| Cambiar preguntas o entender el código | [Notas técnicas](docs/NOTAS_TECNICAS.md) |
+
+## Instalar
+
+En Android se abre el enlace con Chrome y se toca «Instalar». En iPhone se abre con Safari, se toca Compartir y luego «Agregar a inicio». Después de abrirlo una vez funciona sin internet, guarda el avance en el celular y se actualiza solo cuando hay una versión nueva. Se entra con el código del grupo y un apodo, sin nombres, sin cuenta y sin publicidad.
+
+## Los juegos
+
+![Cuatro momentos: la torre, el puente, los ocho juegos y la portada](imagenes/celular.jpg)
+
+| Juego | Qué se hace |
+|---|---|
+| La torre de vidrio | Párate en el vidrio correcto o caes un piso |
+| El puente de vidrio | Pisa lo que pasó primero: lo demás se rompe |
+| ¡Al color! | Párate en el color de la respuesta antes de que el piso se hunda |
+| El gran balancín | Verdad a un lado, rumor al otro |
+| Cada cosa a su canoa | Lee el mensaje y llévalo a la canoa que le toca |
+| El mapa gigante | Corre hasta el lugar donde pasó |
+| Las puertas del Rumor | Solo la respuesta correcta se abre |
+| La final: el faro | Sube antes que la marea y enciende la luz |
+
+El **festival** junta tres juegos distintos y la final, en unos siete minutos. El **repaso** vuelve a preguntar lo que se falló. El **reto del salón** da un código para que todo el curso juegue las mismas preguntas.
+
+Las preguntas están en cinco temas: por qué empezó todo, qué dicen los papeles, qué pasó antes y después, por qué no todos querían lo mismo y qué cambió de verdad. Se lee sin reloj a la vista, y los puntos premian acertar, no correr.
+
+## Las voces
+
+Kuntur presenta los juegos y un narrador lee las preguntas y las explicaciones. El texto siempre está en pantalla. Son voces sintéticas, hechas con inteligencia artificial, y no imitan a ninguna persona.
+
+## Ayúdanos a mejorar
+
+Desde la portada o la pausa, en cualquier momento, se responde con caritas una encuesta sobre el entorno, la practicidad y la funcionalidad del juego. No guarda el apodo, y la docente ve los resultados en su panel.
+
+## Qué es real y qué es inventado
+
+Los hechos salen de las fuentes que cita el juego. El festival, los corredores, Kuntur y el Rumor son inventados. El contenido está pendiente de validación docente.

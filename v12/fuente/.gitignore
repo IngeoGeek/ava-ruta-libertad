@@ -1,0 +1,9 @@
+node_modules/
+dist/
+juego/voces/
+voces/caja/
+voces/puestas/
+voces/elenco/
+voces/guion.json
+voces/verifica_*.json
+__pycache__/

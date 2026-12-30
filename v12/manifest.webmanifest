@@ -1,0 +1,75 @@
+{
+ "name": "Ruta de la Libertad",
+ "short_name": "Ruta Libertad",
+ "description": "Juegos de pocos minutos para aprender y repasar la independencia desde Santa Marta.",
+ "lang": "es-CO",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "any",
+ "background_color": "#12183A",
+ "theme_color": "#12183A",
+ "categories": [
+  "education",
+  "games"
+ ],
+ "screenshots": [
+  {
+   "src": "arte/instalar_1.jpg",
+   "sizes": "585x1266",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "La torre de vidrio: los vidrios equivocados se quiebran"
+  },
+  {
+   "src": "arte/instalar_2.jpg",
+   "sizes": "585x1266",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "El puente de vidrio: pisa lo que pasó primero"
+  },
+  {
+   "src": "arte/instalar_3.jpg",
+   "sizes": "585x1266",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "Ocho juegos de uno o dos minutos"
+  },
+  {
+   "src": "arte/instalar_4.jpg",
+   "sizes": "585x1266",
+   "type": "image/jpeg",
+   "form_factor": "narrow",
+   "label": "La portada, con Kuntur y tu corredor"
+  },
+  {
+   "src": "arte/portada.webp",
+   "sizes": "1600x810",
+   "type": "image/webp",
+   "form_factor": "wide",
+   "label": "Los juegos de la bahía"
+  }
+ ],
+ "icons": [
+  {
+   "src": "iconos/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "iconos/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "iconos/icono-mascara-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
