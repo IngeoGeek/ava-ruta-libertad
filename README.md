@@ -4,7 +4,7 @@ Ambiente virtual de aprendizaje gamificado sobre la Independencia de Colombia pa
 
 | Carpeta | Qué es | Enlace |
 |---|---|---|
-| `v12/` | **Versión 12, «Los juegos de la bahía»**: ocho juegos de pocos minutos para aprender y repasar, con voces, instalable en el celular y usable sin internet | https://ingeogeek.github.io/ava-ruta-libertad/v12/ |
+| `v12/` | **Versión 12, «Los juegos de la bahía»**: ocho juegos de pocos minutos para aprender y repasar, con un álbum de láminas, voces y música, instalable en el celular y usable sin internet | https://ingeogeek.github.io/ava-ruta-libertad/v12/ |
 | `v11/` | **Versión 11, «Las islas de la memoria»**: juego 3D para séptimo con voces, instalable en el celular y usable sin internet | https://ingeogeek.github.io/ava-ruta-libertad/v11/ |
 | `v10/` | Versión 10, «La brújula del cronista»: juego 3D para séptimo con voces, instalable en el celular y usable sin internet | https://ingeogeek.github.io/ava-ruta-libertad/v10/ |
 | `ruta-libertad/` | Versión 6 del ambiente para estudiantes, instalable en el celular y usable sin internet | https://ingeogeek.github.io/ava-ruta-libertad/ruta-libertad/ |
@@ -15,7 +15,7 @@ Ambiente virtual de aprendizaje gamificado sobre la Independencia de Colombia pa
 
 **[Jugar o instalar](https://ingeogeek.github.io/ava-ruta-libertad/v12/)** · [Código QR para el salón](https://ingeogeek.github.io/ava-ruta-libertad/v12/instalar/) · [Guía docente](v12/docs/GUIA_DOCENTE.md) · [Encuesta «Ayúdanos a mejorar»](v12/docs/ENCUESTA.md) · [Todo sobre la V12](v12/)
 
-Son ocho juegos de uno o dos minutos. Se corre, se salta y se responde parándose en el vidrio, en el color o en el lugar correcto; si no era, el vidrio se quiebra, el piso se hunde o la puerta rebota, y enseguida se lee por qué. Nadie queda eliminado y lo que se falla vuelve más tarde. Un festival junta tres juegos y una final en unos siete minutos, y un código permite que todo el salón juegue las mismas preguntas. Se complementa con la versión 11: aquella cuenta la historia completa y esta la repasa. El contenido está pendiente de validación por la licenciada del equipo.
+Son ocho juegos de uno o dos minutos. Se corre, se salta y se responde parándose en el vidrio, en el color o en el lugar correcto; si no era, el vidrio se quiebra, el piso se hunde o la puerta rebota, y enseguida se lee por qué. Nadie queda eliminado y lo que se falla vuelve más tarde. Cada día hay un juego distinto de unos dos minutos, los aciertos llenan de color un álbum de veinticinco láminas y, de vez en cuando, una sorpresa cambia el juego. Un festival junta tres juegos y una final en unos siete minutos, y un código permite que todo el salón juegue las mismas preguntas. Se complementa con la versión 11: aquella cuenta la historia completa y esta la repasa. El contenido está pendiente de validación por la licenciada del equipo.
 
 ## Versión 11 · Las islas de la memoria
 

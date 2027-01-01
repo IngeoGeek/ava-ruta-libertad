@@ -1,0 +1,6 @@
+// salirse de un juego con sorpresa: la portada y el siguiente juego vuelven a verse como siempre
+export default async ({ p, J, paso, foto, espera }) => {
+  await p.evaluate(() => { document.querySelector('#carga')?.remove(); }); await J(() => { J.est.entra('7B', 'Colibrí', { g: 'nina' }); J.est.d.docente.encuesta = false; J.est.d.docente.formal = false; J.est.marca('t-corre'); });
+  const mide = () => J(() => JSON.stringify({ modo: J.modo, hora: J.M.horaN ?? null, cab: J.corr.map((c) => (c.p.esB ? 1 : 0)).join(''), real: J.corr.map((c) => (c.pReal ? 1 : 0)).join(''), esc: J.corr.map((c) => +(c.p.esc0 || 0).toFixed(2)).join() }));
+  for (const x of ['noche:colores', 'cabezones:torre', 'copiones:mapa', 'tallas:balancin']) { const [s, id] = x.split(':'); await J(([s, id]) => { window.__sor = s; window.__juego = id; J.pant?.remove(); J.pant = null; J.portada(); document.querySelector('.port .bt.oro').click(); }, [s, id]); for (let i = 0; i < 14; i++) { await espera(80); await paso(0.2); } await paso(3); const a = await mide(); await p.click('.sali', { timeout: 3000 }); for (let i = 0; i < 40; i++) { await espera(60); await paso(0.05); if (await J(() => J.modo === 'portada' && !!document.querySelector('.port'))) break; } await paso(0.6); await foto('q_' + s); console.log(s, 'en juego', a, '\n      al salir', await mide()); }
+};

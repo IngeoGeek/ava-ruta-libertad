@@ -24,7 +24,7 @@ const abre = async (url) => {
   if (!g) return baja(); const v = await Promise.race([fetch('version.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => j?.v || null).catch(() => null), plazo(1300)]); if (!v || v <= VER) return g; return (await Promise.race([baja().catch(() => null), plazo(6000)])) || g;
 };
 // una frase de voz es un pedazo del archivo: si ya está guardado se corta aquí; si no, se pide solo ese pedazo
-const pedazo = async (r) => { const x = await caches.match(r.url); if (!x) return fetch(r); const b = await x.blob(), m = /bytes=(\d+)-(\d*)/.exec(r.headers.get('range')) || [0, 0, ''], a = +m[1], z = Math.min(b.size - 1, m[2] ? +m[2] : b.size - 1); return new Response(b.slice(a, z + 1), { status: 206, headers: { 'content-type': 'audio/mpeg', 'content-range': `bytes ${a}-${z}/${b.size}`, 'content-length': String(z - a + 1) } }); };
+const pedazo = async (r) => { const x = await caches.match(r.url); if (!x) return fetch(r); const b = await x.blob(), m = /bytes=(\d+)-(\d*)/.exec(r.headers.get('range')) || [0, 0, ''], a = +m[1], z = Math.min(b.size - 1, m[2] ? +m[2] : b.size - 1); return new Response(b.slice(a, z + 1), { status: 206, headers: { 'content-type': 'audio/ogg', 'content-range': `bytes ${a}-${z}/${b.size}`, 'content-length': String(z - a + 1) } }); };
 self.addEventListener('fetch', (e) => {
   const r = e.request, u = new URL(r.url), base = new URL('./', location).pathname; if (r.method !== 'GET' || u.origin !== location.origin) return;
   if (r.headers.has('range')) { e.respondWith(pedazo(r)); return; }

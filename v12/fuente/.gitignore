@@ -7,3 +7,13 @@ voces/elenco/
 voces/guion.json
 voces/verifica_*.json
 __pycache__/
+voces/tomas/
+voces/medidas.json
+voces/elegidas.json
+voces/pide.json
+voces/*.npz
+sonido/VCSL/
+sonido/VSCO-2-CE/
+sonido/npm/
+sonido/pack/
+sonido/*.wav

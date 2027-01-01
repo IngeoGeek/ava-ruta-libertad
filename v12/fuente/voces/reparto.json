@@ -1,4 +1,12 @@
 {
- "narra": {"voz": "elenco/rl_narra.npz", "vel": 1.0, "eq": ["equalizer=f=190:t=q:w=1:g=1.5"]},
- "kuntur": {"voz": "elenco/rl_kuntur.npz", "vel": 1.05, "timbre": 2.6, "tono": 1.8, "graves": 120, "eq": ["equalizer=f=3000:t=q:w=1:g=2"]}
+ "narra": {
+  "voz": "elenco/rl_narra.npz",
+  "vel": 1.02,
+  "tomas": 1
+ },
+ "kuntur": {
+  "voz": "elenco/rl_kuntur.npz",
+  "vel": 1.07,
+  "tomas": 4
+ }
 }

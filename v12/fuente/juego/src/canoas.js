@@ -17,7 +17,7 @@ class Bulto {
 }
 
 export class Canoas extends Prueba {
-  static id = 'canoas'; static tipo = 'Encargo'; static n = 'Cada cosa a su canoa'; static corto = 'Lleva cada mensaje a la canoa que le toca'; static ic = 'canoa'; static voz = DICE.voz.canoas; static musica = 'fiesta'; static cuantas = 6; static ya = '¡A repartir!';
+  static id = 'canoas'; static tipo = 'Encargo'; static n = 'Cada cosa a su canoa'; static corto = 'Lleva cada mensaje a la canoa que le toca'; static ic = 'canoa'; static voz = DICE.voz.canoas; static musica = 'canoas'; static cuantas = 6; static ya = '¡A repartir!';
   arma() {
     const { P, M, J } = this, v = M.h > M.w; this.lineal = false; this.v = v; this.cupo = min(7, M.cal.riv); this.set = MIS[this.items[0].j]; const C = this.set.c, n = C.length, an = v ? 9.6 : 16, z0 = v ? 7.4 : 5, z1 = v ? -5 : -3.6, zc = (z0 + z1) / 2; this.an = an; this.z0 = z0; this.z1 = z1; P.punto(0, 0, z0 - 3.4); P.losa(0, 0, zc, an, z0 - z1, { t: 11, c: 'FFD98A', c2: 'FFD98A', h: 0.8 }); for (const s of [-1, 1]) P.baranda(s * (an / 2 - 0.1), z0, z1, 0, { c1: COL.mar, r: 0.28 }); this.tubo(z0 - 0.1, an / 2, COL.mar); this.F = this.baraja([0, 1, 2, 3]).slice(0, n); this.can = C.map((t, k) => this.canoa(k, n, t));
     // tres montones de mensajes
@@ -48,7 +48,7 @@ export class Canoas extends Prueba {
     for (const r of this.riv) this.guia(r, dt);
   }
   dibuja(dt) { this.J.K.sitio ||= this.v ? { x: -this.an / 2 + 0.6, y: 2.1, z: this.z1 - 3.6 } : { x: -this.an / 2 - 1.4, y: 2, z: -2 }; this.rum.mir = this.yo.c; this.rum.actualiza(dt); }
-  recoge(c, p) { const b = c.bul; b.pon(p.x, 0.8, p.z); b.est = 'mano'; c.toma(b); if (c.yo) { const q = this.items[this.k]; this.q = q; if (this.res[this.k].t0 == null) this.abre(this.k); this.tarj(q); this.J.son.fx('hoja'); this.J.voces.di('narra', q.q); } else { c.lec = 0.8 + random() * 2.2; c.q = this.baraja(this.set.it)[0]; c.fa = []; } }
+  recoge(c, p) { const b = c.bul; b.pon(p.x, 0.8, p.z); b.est = 'mano'; c.toma(b); if (c.yo) { const q = this.items[this.k]; this.q = q; if (this.res[this.k].t0 == null) this.abre(this.k); this.tarj(q); this.J.son.fx('hoja'); this.lanza(q.q); } else { c.lec = 0.8 + random() * 2.2; c.q = this.baraja(this.set.it)[0]; c.fa = []; } }
   // tapete de canoa donde está parado alguien
   tapete(c) { return this.can.find((p) => abs(p.x - c.x) < (this.v ? 1.25 : 1.5) && abs(p.z - c.z) < 1.15); }
   // se entrega a la canoa hacia la que se camina, o donde uno se detiene. Quien pasa de largo por un tapete, o recogió el mensaje parado encima (enc), lo conserva
@@ -59,7 +59,7 @@ export class Canoas extends Prueba {
     if (c.deb === q) return; const { J } = this, m = c.yo ? this.q : c.q, C = m.c ?? m[2], ok = C === q.k; c.deb = q; const b = c.lleva; if (c.yo && this.fall?.includes(q.k)) return; c.suelta(); b.vuela(q.x, 0.2, q.zc, 0.5, () => { q.vh = ok ? -2.2 : 2.6; if (ok) { b.o.visible = false; b.est = 'no'; if (c.yo) J.son.fx('chapuz', 0.4); } else { if (c.yo) J.son.fx('boing'); b.vuela(c.x, 0, c.z + 0.6, 0.6, null, 2.6); } }, 1.9);
     if (!c.yo) { if (ok) { c.pts++; c.fa = null; c.haz('alegre', 0.8); if (c.pts >= this.items.length) this.llega(c); } else c.fa.push(q.k); return; }
     const i = this.k, pts = this.responde(i, ok, q.t); await J.espera(0.42); if (!this.vivo || this.k !== i) return;
-    if (ok) { this.fall = null; this.elogio(pts, q.x, 1.2, q.zc); this.M.par.aro(q.x, 0.2, q.zc, '#FFE27A', 2.6, 0.5); this.alegra(0.9, false); this.rum.haz('susto'); this.k++; c.pts = this.k; J.pan.dice(m.por, 'ok', this.si + q.t); J.son.modo(0); J.voces.di('narra', m.por); this._puestos(true); if (this.k >= this.items.length) { await J.espera(1.7); if (!this.vivo) return; this.zarpa(); return; } const k = this.k; J.espera(4.2).then(() => { if (this.vivo && this.fase === 'corre' && this.k === k && !this.yo.lleva && this.yo.bul.est === 'no') this.tarj(null); }); }
+    if (ok) { this.fall = null; this.elogio(pts, q.x, 1.2, q.zc); this.M.par.aro(q.x, 0.2, q.zc, '#FFE27A', 2.6, 0.5); this.alegra(0.9, false); this.rum.haz('susto'); this.k++; c.pts = this.k; J.pan.dice(m.por, 'ok', this.si + q.t); J.son.modo(0); this.porque(m.por, true); this._puestos(true); if (this.k >= this.items.length) { await J.espera(1.7); if (!this.vivo) return; this.zarpa(); return; } const k = this.k; J.espera(4.2).then(() => { if (this.vivo && this.fase === 'corre' && this.k === k && !this.yo.lleva && this.yo.bul.est === 'no') this.tarj(null); }); }
     else { (this.fall ||= []).push(q.k); J.pan.opcion(q.k, 'no'); J.pan.grita('¡Esa no es!', 'mal', 0.9); this.burla(); J.cam.mueve(0.2); if (this.fall.length === 1 && !this.dA) { this.dA = true; J.kun(this.set.ay); } }
   }
   async zarpa() { const { J, yo } = this; J.pan.tarjeta(null); J.quieto = 1; for (const q of this.can) { q.sale = true; q.ida = 0.02; q.et.quita(); } J.son.fx('ola'); J.pan.grita('¡Todo entregado!', 'oro', 1.2);

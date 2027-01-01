@@ -47,5 +47,7 @@ export const TEMAS = [
     ] },
 ];
 // Preguntas sobre hambre, muertes, abusos o esclavitud. El juego las trata con calma: el acierto dice «Correcto», sin saltos ni confeti, y el Rumor no se ríe de quien se equivoca.
+// láminas que hablan de muertes, hambre o esclavitud (tema + posición): al ganarlas no hay fiesta
+export const LAM_SERIAS = ['30', '31', '43', '50', '51'];
 export const SOBRIAS = ['M301', 'M307', 'M402', 'M407', 'M501', 'M502', 'M506', 'M511', 'M512', 'R302', 'R407', 'R501', 'R502', 'R508', 'E11', 'E15', 'E17', 'E20', 'S5c', 'S6h', 'S7c', 'S7e'];
 export const TEMA = Object.fromEntries(TEMAS.map((t) => [t.k, t]));

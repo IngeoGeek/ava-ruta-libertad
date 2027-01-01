@@ -1,4 +1,4 @@
-// juega un festival completo con el robot: tres juegos y la final. MODO: fes (tema 2), reto (código), rep (repaso). F: fallas por juego
+// juega un festival completo con el robot: tres juegos y la final. MODO: fes (tema 2), reto (código), rep (repaso), hoy (el juego de hoy; REP=1 con algo por repasar). F: fallas por juego
 import { piloto } from './piloto.mjs';
 export default async ({ p, J, paso, foto, espera, err, W }) => {
   const F = +(process.env.F || 0), MO = process.env.MODO || 'fes', S = +(process.env.S || 5), f = async (k) => { await espera(260); await paso(0.15); await foto(`${MO}_${k}_${W}`); };
@@ -7,6 +7,7 @@ export default async ({ p, J, paso, foto, espera, err, W }) => {
   if (MO === 'fes') { await toca('A jugar', '.port .bt.oro'); await toca('Festival', '.fes'); await toca('Juntas y actas', '.te'); await toca('A jugar'); }
   if (MO === 'reto') { await toca('Reto del sal'); await toca('La chispa', '.gt button'); await f('listo'); await toca('A jugar'); }
   if (MO === 'rep') { await J(() => { const E = J.est; window.__PREG.slice(0, 7).forEach((q) => E.anota(q, false)); E.guarda(); J.portada(); }); await toca('¡A jugar!', '.port .bt.oro'); await espera(400); await toca('Repaso', '.hoja .rpa'); }
+  if (MO === 'hoy') { if (process.env.REP) await J(() => { const E = J.est; window.__PREG.slice(0, 2).forEach((q) => E.anota(q, false)); E.guarda(); }); await toca('¡A jugar!', '.port .bt.oro'); await espera(400); await f('lista'); await toca('El juego de hoy', '.dia'); }
   let ju = 0, hoja = '';
   for (let k = 0; k < 6; k++) {
     let ok = false; for (let i = 0; i < 40; i++) { await espera(90); await paso(0.05); if (await J(() => !!J.pr && J.modo === 'juego' && !document.querySelector('.hoja'))) { ok = true; break; } } if (!ok) { console.log('no arrancó otro juego'); break; }

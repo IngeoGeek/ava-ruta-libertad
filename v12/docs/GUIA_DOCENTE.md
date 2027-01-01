@@ -6,6 +6,8 @@ Ciencias Sociales, grado séptimo. Juego individual en celular, tableta o comput
 
 La versión 12 reúne ocho juegos cortos para aprender y repasar la independencia desde Santa Marta. El estudiante corre con su personaje por la bahía, junto a otros corredores que maneja el programa (hasta once, según la capacidad del celular), y contesta con el cuerpo: se para en el vidrio, en el lado o en el lugar que corresponde a la respuesta. Si se equivoca, el vidrio se quiebra, el piso se hunde o la canoa le devuelve el mensaje, y enseguida lee por qué.
 
+La actualización 12.5, del 1 de enero de 2027, agrega un álbum de láminas, un juego distinto cada día y sorpresas, y cambia las voces, la música y los sonidos. El contenido y las reglas de los juegos son los mismos.
+
 A diferencia de la versión 11, que cuenta una historia larga, esta sirve para sesiones de pocos minutos. Las dos se complementan: la 11 presenta el proceso y la 12 lo repasa. El contenido se organiza en cinco temas, cada uno asociado a una habilidad del pensamiento histórico (Seixas y Morton, 2013), en concordancia con el DBA 6 de séptimo (MEN, 2016).
 
 | Tema | Pregunta | Habilidad |
@@ -35,33 +37,37 @@ En todos los juegos, llegar es responder. Vale el sitio donde el estudiante qued
 
 ## Maneras de jugar
 
-El **Festival** es la opción principal. El estudiante escoge un tema, lee o escucha una idea corta, juega tres juegos de distinto tipo y termina en el faro, donde regresan las preguntas que se le escaparon. Al cerrar, la pantalla muestra la idea grande del tema y lo que falta por repasar. Con el robot dura entre tres y seis minutos, según los juegos que salgan y cuánto falle; un estudiante lee y tarda más.
+**El juego de hoy** aparece de primero en «¡A jugar!». Cambia cada día, dura unos dos minutos y mezcla hasta dos preguntas que tocaba repasar con otras nuevas. Sirve para pedir un hábito corto en casa. Quien falta un día no pierde nada.
+
+El **Festival** es la opción para una sesión de clase. El estudiante escoge un tema, lee o escucha una idea corta, juega tres juegos de distinto tipo y termina en el faro, donde regresan las preguntas que se le escaparon. Al cerrar, la pantalla muestra la idea grande del tema y lo que falta por repasar. Con el robot dura entre tres y seis minutos, según los juegos que salgan y cuánto falle; un estudiante lee y tarda más.
 
 **Uno solo** permite repetir cualquiera de los ocho juegos. El juego escoge primero lo que cada estudiante ha fallado o no ha visto.
 
-**Repaso** está al final de «¡A jugar!» y reúne lo fallado y lo que ya conviene recordar. Una pregunta que se acierta vuelve cada vez más tarde: a las doce horas, a los dos días, a los seis y a los quince. Una que se falla vuelve de inmediato. Este diseño se basa en la práctica espaciada (Cepeda et al., 2006) y en recuperar de memoria en lugar de releer (Roediger y Karpicke, 2006).
+**Repaso** está al final de «¡A jugar!» y reúne lo fallado y lo que ya conviene recordar. Una pregunta que se acierta vuelve cada vez más tarde: a las doce horas, a los dos días, a los seis y a los quince. Una que se falla vuelve de inmediato. Repetir la misma pregunta el mismo día no cuenta como haberla recordado, y no aplaza su regreso. Este diseño se basa en la práctica espaciada (Cepeda et al., 2006) y en recuperar de memoria en lugar de releer (Roediger y Karpicke, 2006).
 
 **Reto del salón** da un código de cinco letras y números. Con el mismo código todos juegan los mismos juegos y las mismas preguntas.
 
-**Aprende** tiene cinco tarjetas por tema, cada una con una pregunta, una respuesta breve y su fuente.
+**Mi álbum** tiene veinticinco láminas, cinco por tema, cada una con un dibujo, una pregunta, una respuesta breve y su fuente. Todas se pueden leer desde el primer día. Se llenan de color a medida que el estudiante acierta preguntas de ese tema: la primera pide dos, y la quinta, veintidós, de las cuales al menos cinco deben acertarse de nuevo seis horas después o más. Una página completa deja una estela de color al correr, que no da ninguna ventaja. Las láminas se ganan solo con aciertos, no hay sobres al azar y lo ganado no se pierde.
+
+**Las sorpresas** aparecen más o menos en uno de cada tres juegos, nunca la primera vez que se juega: se corre de noche o al atardecer, todos amanecen cabezones, los demás se visten igual que el estudiante o cambian de tamaño. Cambian lo que se ve, no las preguntas ni la dificultad. Cuando hay preguntas sobre hambre, muertes o esclavitud, solo cambia la hora del día.
 
 **Salir** toma un toque: la ✕ de arriba a la izquierda. También se puede desde la pausa o con el botón «Atrás» de Android. Lo que iba a medias no se guarda ni cuenta como error. Un juego suelto queda registrado al terminarlo; un festival o un reto, solo si se completa hasta el faro.
 
 ## Antes de la clase
 
-El juego se abre en el navegador o se reparte en un solo archivo HTML por WhatsApp, cable o Quick Share, que se abre con Chrome y funciona sin internet. Al entrar, el estudiante crea su corredor y escribe un apodo y el código del grupo, por ejemplo 7A. No se piden nombres ni otros datos personales (Ley 1581 de 2012), y los resultados se quedan en el dispositivo hasta que alguien los envíe. Cuando hay una versión nueva, el juego instalado se actualiza solo al abrirlo con internet y conserva el avance; el archivo único hay que repartirlo de nuevo.
+El juego se abre y se instala desde https://ingeogeek.github.io/ava-ruta-libertad/v12/. Para que el curso entre con la cámara, se proyecta el código QR de https://ingeogeek.github.io/ava-ruta-libertad/v12/instalar/. Si en el salón no hay internet, se reparte en un solo archivo HTML por WhatsApp, cable o Quick Share, que se abre con Chrome. Al entrar, el estudiante crea su corredor y escribe un apodo y el código del grupo, por ejemplo 7A. No se piden nombres ni otros datos personales (Ley 1581 de 2012), y los resultados se quedan en el dispositivo hasta que alguien los envíe. Cuando hay una versión nueva, el juego instalado se actualiza solo al abrirlo con internet y conserva el avance; el archivo único hay que repartirlo de nuevo.
 
 El panel se abre en la portada con «Soy docente». El PIN inicial es 1821 y se cambia en «Opciones». Es un seguro sencillo y no reemplaza una clave.
 
 ## Tres formas de usarlo en clase
 
-**Para abrir un tema (10 minutos).** Se proyecta una tarjeta de «Aprende», se pregunta al grupo qué opina antes de mostrar la respuesta y cada estudiante juega uno o dos juegos de ese tema.
+**Para abrir un tema (10 minutos).** Se proyecta una lámina de «Mi álbum», se pregunta al grupo qué opina antes de mostrar la respuesta y cada estudiante juega uno o dos juegos de ese tema.
 
 **Para practicar (20 minutos).** Se crea un reto desde el panel, se escribe el código en el tablero y cada quien juega a su ritmo. Al terminar se juntan los resultados y se conversa sobre la pregunta que más se falló.
 
 **Para cerrar (15 minutos).** En el panel se abre «Lo que más se les dificulta». Se lee la confusión más común en voz alta y el grupo da razones a favor y en contra, con una prueba.
 
-En casa se sugiere pedir un «Repaso» corto dos o tres veces por semana.
+En casa se sugiere pedir «El juego de hoy» dos o tres veces por semana.
 
 ## El reto del salón, paso a paso
 
@@ -78,11 +84,11 @@ Los puntos premian acertar, no correr: 100 en el primer intento, 60 en el segund
 
 Con las estrellas se ganan gorros y bailes que no dan ninguna ventaja. Nada se compra con dinero.
 
-Mientras se lee una pregunta no hay reloj a la vista. El estudiante toca «¡Ya leí!» cuando está listo.
+Mientras se lee una pregunta no hay reloj a la vista. El estudiante toca «¡Ya leí!» cuando está listo, y lo mismo hace con la explicación, después de dos o tres segundos. Si el tiempo se acaba y no alcanzó a escoger, la siguiente pregunta le da más tiempo; cuando vuelve a alcanzar, el tiempo regresa poco a poco a lo normal.
 
 ## Qué mirar en el panel
 
-La tabla muestra por apodo los aciertos al primer intento, las estrellas, los festivales y las preguntas de entrada y salida. Debajo están los aciertos por tema y las preguntas que más se fallan, con la confusión más frecuente. Al tocar un apodo se ven sus preguntas por recuperar y sus últimas respuestas.
+La tabla muestra por apodo los aciertos al primer intento, las estrellas, los festivales y las preguntas de entrada y salida. Debajo están los aciertos por tema y las preguntas que más se fallan, con la confusión más frecuente. Al tocar un apodo se ven sus láminas, sus preguntas por recuperar y sus últimas respuestas.
 
 Para reunir los resultados del curso, cada estudiante toca su apodo en la portada, luego «Enviar mi avance», y comparte el archivo. La docente usa «Unir resultados» y después «Tabla CSV», que se abre en Excel.
 
@@ -90,7 +96,7 @@ En «Ver las preguntas» se lee cada una con su respuesta, su explicación y su 
 
 ## Preguntas sobre hambre, muertes o esclavitud
 
-Veintidós preguntas tocan estos temas. En ellas el juego responde con calma: dice «Correcto», no celebra con saltos ni confeti, y el Rumor no se ríe de quien se equivoca. Un juego corto no alcanza para tratarlos, por lo que se recomienda conversarlos al cierre, en especial la ley de 1821, que dejó esclavizadas a las madres, y la batalla de Ciénaga, que para muchas familias fue un duelo. Las que no convengan al grupo se pueden sacar del juego desde el panel.
+Veintidós preguntas tocan estos temas. En ellas el juego responde con calma: dice «Correcto», no celebra con saltos ni confeti, y el Rumor no se ríe de quien se equivoca. Las cinco láminas sobre esos temas se entregan sin fiesta, «para leer con calma». Un juego corto no alcanza para tratarlos, por lo que se recomienda conversarlos al cierre, en especial la ley de 1821, que dejó esclavizadas a las madres, y la batalla de Ciénaga, que para muchas familias fue un duelo. Las que no convengan al grupo se pueden sacar del juego desde el panel.
 
 ## Cinco preguntas de entrada y cinco de salida
 
@@ -102,13 +108,13 @@ Tiene diecisiete frases que se responden con caritas, de «Muy en desacuerdo» a
 
 ## Adaptaciones
 
-En «Ajustes» se amplía el texto, se da más tiempo para leer, se tranquilizan los obstáculos, se reduce el movimiento, se pasa el botón a la izquierda y se baja la calidad de imagen para celulares lentos. El botón del parlante lee la tarjeta y sus opciones. Cada respuesta tiene color y figura, de modo que no depende solo del color.
+En «Ajustes» se amplía el texto, se da más tiempo para leer, se tranquilizan los obstáculos, se reduce el movimiento, se quita la vibración, se pasa el botón a la izquierda y se baja la calidad de imagen para celulares lentos. El botón del parlante lee la tarjeta y sus opciones. Cada respuesta tiene color y figura, de modo que no depende solo del color.
 
 En computador se corre con las flechas o con W, A, S y D, y se salta con la barra espaciadora. Otro toque en el aire lanza al corredor de cabeza.
 
 ## Las voces
 
-Kuntur presenta cada juego y da las pistas, y un narrador lee las preguntas y las explicaciones. Son 719 frases y 33 minutos de audio, que se descargan a medida que se necesitan. El texto siempre está en pantalla. En el salón se recomienda usar audífonos o silenciar el juego en «Ajustes». Las voces son sintéticas, hechas con un programa de inteligencia artificial, y no imitan a ninguna persona.
+Kuntur presenta cada juego y da las pistas, y un narrador lee las preguntas y las explicaciones. Son 808 frases y 36 minutos de audio, que se descargan a medida que se necesitan. El texto siempre está en pantalla. En el salón se recomienda usar audífonos o silenciar el juego en «Ajustes». Las voces son sintéticas, hechas con un programa de inteligencia artificial, y no imitan a ninguna persona.
 
 ## Lo que falta
 

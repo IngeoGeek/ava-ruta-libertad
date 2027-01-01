@@ -29,7 +29,7 @@ class Muro {
 }
 
 export class Puertas extends Prueba {
-  static id = 'puertas'; static tipo = 'Carrera'; static n = 'Las puertas del Rumor'; static corto = 'Solo la respuesta correcta se abre'; static ic = 'puerta'; static voz = DICE.voz.puertas; static cuantas = 5; static min = '2 min';
+  static id = 'puertas'; static musica = 'puertas'; static tipo = 'Carrera'; static n = 'Las puertas del Rumor'; static corto = 'Solo la respuesta correcta se abre'; static ic = 'puerta'; static voz = DICE.voz.puertas; static cuantas = 5; static min = '2 min';
   arma() {
     const P = this.P, n = this.items.length, PA = [['coral', 'mango', 'mar', 'lima'], ['rosa', 'uva', 'cielo', 'menta'], ['naranja', 'mar', 'mango', 'rosa'], ['lima', 'cielo', 'coral', 'uva']]; P.pal = PA[this.sem % 4]; this.muros = []; this.zonas = []; const S = escogeTramos(this.r, n);
     // salida
@@ -44,14 +44,14 @@ export class Puertas extends Prueba {
   // ---- cada paso
   regla(dt) { for (const m of this.muros) if (abs(m.z - this.yo.z) < 60) m.actualiza(dt); if (this.fase !== 'corre' && this.fase !== 'fin') return; for (const c of this.todos) if (!c.meta && c.z < this.zMeta && c.est !== 'agua') this.llega(c); if (this.fase !== 'corre') return; const y = this.yo, k = this.act + 1; if (k < this.muros.length && y.z < this.zonas[k] && (this.act < 0 || this.muros[this.act].ab)) this.pregunta(k); const m = this.muros[this.act]; if (m && !m.ab) this.apura(m); }
   dibuja(dt) { this.rum.mir = this.yo.c; this.rum.actualiza(dt); }
-  pregunta(i) { const { J } = this, m = this.muros[i], q = m.q; this.act = i; this.abre(i); m.t0 = this.t; m.lee = this.lectura(q.q, m.ops.map((o) => o[0])); m.ay = 0; J.pan.tarjeta({ tit: 'Corre a la puerta correcta', t: q.q, ops: m.ops.map((o, k) => ({ f: m.f[k], t: o[0] })), n: this.items.length, i, h: this.hist(), vz: [['narra', q.q]] }); J.son.modo(1); J.son.fx('hoja'); J.voces.di('narra', q.q); this.mudaR(i); }
+  pregunta(i) { const { J } = this, m = this.muros[i], q = m.q; this.act = i; this.abre(i); m.t0 = this.t; m.lee = this.lectura(q.q, m.ops.map((o) => o[0])); m.ay = 0; J.pan.tarjeta({ tit: 'Corre a la puerta correcta', t: q.q, ops: m.ops.map((o, k) => ({ f: m.f[k], t: o[0] })), n: this.items.length, i, h: this.hist(), vz: [['narra', q.q]] }); J.son.modo(1); J.son.fx('hoja'); this.lanza(q.q); this.mudaR(i); }
   acierta(m, D) { const { J, yo } = this, pts = this.responde(m.i, true); m.abre(D); this.elogio(pts, D.x, m.y + 2.4, m.z); this.alegra(0.7); this.rum.haz('susto'); J.son.fx('susto'); this.explica(m); this.mudaR(m.i + 1); }
   // se va a pintar el muro que sigue; después del último, huye
   mudaR(i) { const s = this.muros[i]; this.J.espera(0.35).then(() => { if (!this.vivo) return; if (s) this.rum.va(0, s.y + 4.5, s.z - 0.2, 2.2); else { this.rum.va(9, this.P.y + 12, this.zMeta - 18, 1.4); this.rum.haz('huye'); this.J.son.fx('huye'); } }); }
   falla(m, D, c) { const { J } = this; this.responde(m.i, false, m.ops[D.k][0]); m.niega(D, c); J.son.fx('muro'); J.cam.mueve(0.34); this.burla(); J.pan.opcion(D.k, 'no'); J.pan.grita(['¡Rebotaste!'], 'mal', 0.9); if (this.res[m.i].n === 1) J.kun(PISTA_H[m.q.h]); m.t0 = this.t; }
   // un rival probó y no era: la opción queda tachada
   ayuda(m, D) { if (this.act !== m.i) return; this.res[m.i].ay = (this.res[m.i].ay || 0) + 1; this.J.pan.opcion(D.k, 'no'); this.J.son.fx('boing', 0.5); }
-  explica(m) { const { J } = this; J.pan.dice(m.q.por, 'ok', this.si + m.q.ok); J.son.modo(0); J.voces.di('narra', m.q.por); const i = m.i; J.espera(this.oir(m.q.por, 3.4)).then(() => { if (this.act === i && this.vivo && this.fase === 'corre') J.pan.tarjeta(null); }); }
+  explica(m) { const { J } = this; J.pan.dice(m.q.por, 'ok', this.si + m.q.ok); J.son.modo(0); this.porque(m.q.por, true); const i = m.i; J.espera(this.oir(m.q.por, 3.4)).then(() => { if (this.act === i && this.vivo && this.fase === 'corre') J.pan.tarjeta(null); }); }
   // si nadie se decide, los rivales van probando: primero las falsas y al final la buena
   apura(m) { const e = this.t - m.t0 - m.lee * (this.J.est.a.lento ? 1.5 : 1), T = [7, 14, 23]; if (m.ay0 === undefined) m.ay0 = 0; const k = m.ay0; if (k > 2 || e < T[k]) return; const L = m.p.filter((D) => !D.ok && !m.tr[D.k]), D = k < 2 ? L[0] : m.p[m.b]; m.ay0++; if (!D) return; const r = this.riv.filter((c) => c.gI === m.i && !c.prueba && c.est === 'pie').sort((a, b) => abs(a.x - D.x) - abs(b.x - D.x))[0]; if (r) r.prueba = m.i * 10 + D.k; else if (k === 2) { m.abre(D); } if (k === 2) { this.omite(m.i); this.J.pan.racha(0); const f = () => { if (!m.ab) return false; this.J.pan.dice(m.q.por, '', 'Era esta: ' + m.q.ok); this.J.son.modo(0); this.J.espera(5).then(() => { if (this.act === m.i && this.vivo) this.J.pan.tarjeta(null); }); return true; }; this.J.cuando(f); } }
   // para las pruebas automáticas

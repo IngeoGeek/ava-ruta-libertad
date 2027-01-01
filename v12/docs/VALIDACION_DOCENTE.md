@@ -2,7 +2,7 @@
 
 El contenido se escribió con base en las fuentes que cita el juego y todavía no lo ha revisado un docente. Antes de usarlo con estudiantes, la licenciada del equipo debe confirmar los puntos de este documento. En el panel docente, «Ver las preguntas» permite leer cada una con su respuesta, su explicación y su fuente, y sacar del juego la que no convenga. El banco de preguntas, que tiene el equipo, las reúne todas con la clave que se usa aquí.
 
-La versión 12 no agrega fuentes. Repasa, en preguntas cortas, los mismos hechos de la versión 11, por lo que una corrección en esta lista también se debe hacer allá.
+La versión 12 no agrega fuentes, y la actualización 12.5 no cambia ninguna pregunta ni explicación. Repasa, en preguntas cortas, los mismos hechos de la versión 11, por lo que una corrección en esta lista también se debe hacer allá.
 
 ## Hechos que conviene contrastar con la fuente
 
@@ -20,7 +20,7 @@ La versión 12 no agrega fuentes. Repasa, en preguntas cortas, los mismos hechos
 | M305, R303, G11 | En Socha el pueblo le dio ropa al ejército que bajaba del páramo de Pisba | Radio Nacional de Colombia | Redacción |
 | R309, G13 | Las tropas republicanas llegaron a Santafé tres días después de Boyacá | Banrepcultural | Fecha |
 | E15, E16, M310, G18 | Batalla de Ciénaga el 10 de noviembre de 1820 y entrada a Santa Marta al día siguiente | Viloria (2014) | Fechas |
-| Tarjeta «¿Cómo se vivió 1820?» | Cerca de 700 muertos en Ciénaga, en su mayoría indígenas que peleaban por el rey | Viloria (2014) | Cifra y tono |
+| Lámina «¿Cómo se vivió 1820?» | Cerca de 700 muertos en Ciénaga, en su mayoría indígenas que peleaban por el rey | Viloria (2014) | Cifra y tono |
 | M509, E18, R507 | La rebelión de Ciénaga comenzó el 31 de diciembre de 1822 | Viloria (2014) | Fecha y propósito |
 | M503, M507, M508, S6 | Requisitos para votar en la Constitución de 1821 | Constitución de Cúcuta, art. 15 | El texto no excluye a las mujeres de forma expresa. El juego dice que no votaban |
 | M502, E20 | La ley de 1851 dejó libres a todas las personas esclavizadas desde el 1 de enero de 1852 | Ley de 21 de mayo de 1851 | Fecha |
@@ -39,6 +39,17 @@ M406 y el juego de canoas «La balanza de Mamatoco» (S5) parten del insulto «t
 
 Algunas opciones equivocadas son poco creíbles a propósito, como «Les regaló un barco de velas» en M401, para que las tres opciones quepan en una tarjeta de celular. Se debe revisar que no vuelvan demasiado fácil la pregunta. De las sesenta de opción múltiple, trece son de nivel 1, veintinueve de nivel 2 y dieciocho de nivel 3.
 
+## Los dibujos de las láminas
+
+La versión 12.5 convierte las veinticinco tarjetas en láminas con un dibujo cada una. Los textos son los mismos, pero los dibujos son nuevos y también se deben revisar. Son esquemas sencillos y no retratos ni reconstrucciones de la época. Conviene mirar con más cuidado estas láminas:
+
+| Lámina | Qué muestra | Qué revisar |
+|---|---|---|
+| 11, «¿Qué pasó en 1815?» | Barcos frente a una muralla | Que no se lea como una aventura de piratas: fue un sitio con hambre y enfermedades |
+| 16, «¿Qué defendía Mamatoco?» | Una casa de techo de palma entre linderos | Que la representación sea respetuosa |
+| 19, «¿Cómo se vivió 1820?» | Dos maneras de vivir el mismo día | El tono |
+| 21 y 22, sobre la ley de 1821 y el fin de la esclavitud | Una madre junto a un documento, y unas cadenas que se abren | El trato digno. Estas dos, la 11, la 12 y la 19 se entregan sin celebración |
+
 ## El tono
 
 Es la decisión más delicada de esta versión, porque el juego es una fiesta y el tema incluye hambre, muertes y esclavitud. Para cuidarlo, veintidós preguntas tienen un trato sobrio: el juego dice «Correcto», no hay saltos ni confeti, y el Rumor no se ríe de quien se equivoca. La lista está al comienzo del banco de preguntas. La licenciada debe decidir si ese cuidado basta, si falta alguna pregunta en la lista o si conviene sacar alguna del juego y trabajarla solo en clase.
@@ -51,7 +62,7 @@ El festival, los once corredores, Kuntur, el Rumor, la torre de vidrio, las cano
 
 ## Las voces
 
-Kuntur y el narrador son voces sintéticas. Se debe confirmar de oído que resulten agradables para el grupo y que los nombres propios se pronuncien bien, sobre todo Mamatoco, Bonda, Labatut, Getsemaní, Socha, Pisba y Cúcuta. Cualquier frase se puede volver a grabar sin tocar el juego.
+Kuntur y el narrador son voces sintéticas, escogidas de oído por el equipo, entre cuatro muestras para Kuntur y tres para el narrador. Se debe confirmar de oído que resulten agradables para el grupo y que los nombres propios se pronuncien bien, sobre todo Mamatoco, Bonda, Labatut, Getsemaní, Socha, Pisba y Cúcuta. Cualquier frase se puede volver a grabar sin tocar el juego.
 
 ## Preguntas de entrada y de salida
 
@@ -69,6 +80,7 @@ Tres frases de «Ayúdanos a mejorar» son nuevas, porque las de la versión 11 
 | Aprobar el trato sobrio y su lista de preguntas | El criterio de la licenciada |
 | Confirmar el nombre «Los juegos de la bahía» | El equipo |
 | Usar o no las preguntas de entrada y salida | El diseño de la investigación |
+| Aprobar los dibujos del álbum | Verlos en «Mi álbum» |
 | Aprobar las voces | Oírlas con el celular |
 
 ## Referencia

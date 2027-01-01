@@ -117,7 +117,7 @@ const FS = 'void main(){sal=vec4(1.);}';
 
 const tmp = { m: new Matrix4(), q: new Quaternion(), e: new Euler(), a: new Vector3(), b: new Vector3(), u: new Vector3(1, 1, 1), s: [0, 0, 0] };
 const cache = new Map(); let nSer = 0;
-export { PIV, CAB };
+export { PIV, CAB, NH };
 export class Personaje {
   constructor(esc, d) {
     this.esc = esc; this.d = d; this.n = d.n; this.i = nSer++; this.pos = new Vector3(); this.rum = 0; this.rumD = null; this.vel = 0; this.fase = Math.random() * 6; this.t = Math.random() * 20; this.andar = 0; this.habla = 0; this.gesto = null; this.tg = 0; this.aire = 0; this.carga = 0; this.sienta = 0; this.mira = null; this.mx = 0; this.my = 0; this.animo = d.animo ?? 0.5; this.parp = 2 + Math.random() * 3; this.esc0 = d.alto || 1; this.vis = true; this.incl = 0; this.trabajo = d.trabajo || null; this.luz = 1;

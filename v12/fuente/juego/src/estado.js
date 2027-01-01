@@ -6,6 +6,7 @@ import { SITIOS } from '../contenido/mapa.js';
 import { PRE, POST } from '../contenido/banco.js';
 import { FRASES } from '../contenido/encuesta.js';
 import { YO0, CREA } from './elenco.js';
+import { TEMAS } from '../contenido/temas.js';
 import { azar as semilla } from './malla.js';
 const CLAVE = 'rutaLibertadV12';
 // los mensajes de las canoas también son preguntas: S1a, S1b…
@@ -13,9 +14,14 @@ export const MENSAJES = JUEGOS.flatMap((j) => j.it.map(([k, q, c, por]) => ({ id
 export const TODO = [...PREG, ...RUMORES, ...HECHOS, ...SITIOS, ...MENSAJES];
 export const TODOS = Object.fromEntries([...TODO, ...PRE, ...POST].map((q) => [q.id, q]));
 const letras = (n) => Array.from({ length: n }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[(Math.random() * 31) | 0]).join('');
-const vacio = () => ({ v: 1, partidas: {}, actual: null, docente: { pin: '1821', oculta: {}, formal: true, encuesta: true }, enc: { resp: [], borr: {}, ref: {} }, retos: {}, ajustes: { musica: 0.7, efectos: 0.9, voces: 1, texto: 1, calma: false, lento: false, tranquilo: false, zurdo: false, calidad: 'auto', voz: true, mudo: false } });
+const vacio = () => ({ v: 1, partidas: {}, actual: null, docente: { pin: '1821', oculta: {}, formal: true, encuesta: true }, enc: { resp: [], borr: {}, ref: {} }, retos: {}, ajustes: { musica: 0.7, efectos: 0.9, voces: 1, texto: 1, calma: false, lento: false, tranquilo: false, zurdo: false, estela: true, vibra: true, calidad: 'auto', voz: true, mudo: false } });
 const junta = (b, d) => ({ ...b, ...d, docente: { ...b.docente, ...d.docente }, enc: { ...b.enc, ...d.enc }, retos: { ...d.retos }, ajustes: { ...b.ajustes, ...d.ajustes } });
-const LOGRO = ['puntos', 'est', 'juegos', 'items', 'reg', 'shows', 'tiempo', 'ult'];
+const LOGRO = ['puntos', 'est', 'juegos', 'items', 'reg', 'shows', 'tiempo', 'ult', 'album', 'dias'];
+// cuántas preguntas distintas de un tema hay que tener acertadas para cada lámina. La última pide además cinco recordadas dos veces seguidas
+export const LAMINA = [2, 5, 10, 16, 22], DOBLES = 5;
+// días de espera de cada caja de repaso
+const CAJA = [0, 0.5, 2, 6, 15];
+export const hoy = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 export class Estado {
   constructor() { this.persistente = true; let d = null; try { const k = CLAVE + '_p'; localStorage.setItem(k, '1'); localStorage.removeItem(k); d = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch { this.persistente = false; } this.d = d && d.v === 1 ? junta(vacio(), d) : vacio(); if (!d && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) this.d.ajustes.calma = true; if (d) this.limpia(); else this.d.limpio = 1; }
   recibe(d) { if (!d || d.v !== 1 || Object.keys(this.d.partidas).length) return; this.d = junta(vacio(), d); this.limpia(); }
@@ -26,6 +32,8 @@ export class Estado {
   firme() { this.foto = null; this.guarda(); }
   // las primeras copias de la versión 12 guardaban respuestas de juegos sin terminar: se quitan una sola vez
   limpia() { if (this.d.limpio) return; for (const p of Object.values(this.d.partidas)) { if (!Array.isArray(p.reg) || !p.items || p.reg.length >= 4000) continue; const S = new Set(p.reg.map((r) => r.id)); for (const k of Object.keys(p.items)) if (!S.has(k)) delete p.items[k]; } this.d.limpio = 1; this.guarda(); }
+  // al abrir el álbum por primera vez, las láminas que ya se tenían ganadas
+  estrena() { const p = this.p; if (p && !p.album) { this.pega(); this.guarda(); } }
   _escribe() { const f = this.foto, p = f && this.d.partidas[f.id]; return p ? { ...this.d, partidas: { ...this.d.partidas, [f.id]: { ...p, ult: undefined, ...JSON.parse(f.v) } } } : this.d; }
   guarda() { try { localStorage.setItem(CLAVE, JSON.stringify(this._escribe())); this.persistente = true; } catch { this.persistente = false; } }
   get a() { return this.d.ajustes; }
@@ -37,9 +45,10 @@ export class Estado {
   // ---- premios: solo cambian el aspecto
   premio(n) { return [...CREA.extra, ...CREA.baile].filter((x) => x[2] > 0 && x[2] <= n); }
   // ---- cajas de repaso: lo que se falla vuelve pronto; lo que se acierta, cada vez más tarde
-  anota(q, bien) { const p = this.p; if (!p || !q?.id) return; const o = p.items[q.id] || (p.items[q.id] = { n: 0, ok: 0, c: 0 }); o.n++; if (bien) { o.ok++; o.c = Math.min(4, o.c + 1); } else o.c = 0; o.f = bien ? 0 : 1; o.t = Date.now(); }
+  // Acertar lo mismo varias veces seguidas no es recordarlo: solo sube de caja si ya pasó al menos la mitad de la espera
+  anota(q, bien) { const p = this.p; if (!p || !q?.id) return; const o = p.items[q.id] || (p.items[q.id] = { n: 0, ok: 0, c: 0, t: 0 }), ah = Date.now(); o.n++; if (bien) { o.ok++; if (!o.c || (ah - o.t) / 864e5 >= CAJA[o.c] / 2) { o.c = Math.min(4, o.c + 1); o.t = ah; } } else { o.c = 0; o.t = ah; } o.f = bien ? 0 : 1; }
   // lo que conviene repasar: primero lo fallado, después lo que ya toca por tiempo
-  toca(filtro = () => true) { const p = this.p, H = this.d.docente.oculta, D = [0, 0.5, 2, 6, 15], ah = Date.now(); if (!p) return []; return TODO.filter((q) => { const o = p.items[q.id]; return o && !H[q.id] && filtro(q) && (o.f || (ah - o.t) / 864e5 > D[o.c]); }).sort((a, b) => { const x = p.items[a.id], y = p.items[b.id]; return y.f - x.f || x.c - y.c || x.t - y.t; }); }
+  toca(filtro = () => true) { const p = this.p, H = this.d.docente.oculta, D = CAJA, ah = Date.now(); if (!p) return []; return TODO.filter((q) => { const o = p.items[q.id]; return o && !H[q.id] && filtro(q) && (o.f || (ah - o.t) / 864e5 > D[o.c]); }).sort((a, b) => { const x = p.items[a.id], y = p.items[b.id]; return y.f - x.f || x.c - y.c || x.t - y.t; }); }
   fallados() { const p = this.p; return p ? this.toca((q) => p.items[q.id].f) : []; }
   // escoge n preguntas de una lista. sem: con semilla, todos reciben lo mismo; sin semilla, manda lo que cada quien necesita
   // las que sacó la docente se quitan al final: así, en un reto, su dispositivo solo cambia esas y las demás siguen iguales a las del salón
@@ -48,9 +57,18 @@ export class Estado {
     for (const q of O) { if (S.length >= n) break; if ((c[q.h] || 0) >= mh || (te[q.tema] || 0) >= mt) continue; S.push(q); c[q.h] = (c[q.h] || 0) + 1; te[q.tema] = (te[q.tema] || 0) + 1; } for (const q of O) { if (S.length >= n) break; if (!S.includes(q)) S.push(q); } return S;
   }
   // al terminar un juego. m: carrera, rapido, repaso o reto
-  registra(b, m) { const p = this.p; if (!p) return null; const t = Date.now(), j = p.juegos[b.juego] || (p.juegos[b.juego] = { n: 0, e: 0, pts: 0 }), antes = p.est; for (const r of b.items) if (r.n || r.ok) p.reg.push({ t, m, j: b.juego, id: r.id, h: r.h, tm: r.tema, r: r.ok === 9 ? 0 : r.ok || -1, n: r.n, s: r.s, ...(r.e?.length ? { e: r.e.slice(0, 4) } : {}) }); if (p.reg.length > 4000) p.reg.splice(0, p.reg.length - 4000); j.n++; j.e = Math.max(j.e, b.est); j.pts = Math.max(j.pts, b.puntos); p.est += b.est; p.puntos += b.puntos; p.tiempo += b.seg; this.guarda(); return this.premio(p.est).filter((x) => x[2] > antes); }
+  registra(b, m) { const p = this.p; if (!p) return null; const t = Date.now(), j = p.juegos[b.juego] || (p.juegos[b.juego] = { n: 0, e: 0, pts: 0 }), antes = p.est; for (const r of b.items) if (r.n || r.ok) p.reg.push({ t, m, j: b.juego, id: r.id, h: r.h, tm: r.tema, r: r.ok === 9 ? 0 : r.ok || -1, n: r.n, s: r.s, ...(r.e?.length ? { e: r.e.slice(0, 4) } : {}) }); if (p.reg.length > 4000) p.reg.splice(0, p.reg.length - 4000); j.n++; j.e = Math.max(j.e, b.est); j.pts = Math.max(j.pts, b.puntos); p.est += b.est; p.puntos += b.puntos; p.tiempo += b.seg; b.lam = this.pega(); if (m === 'hoy') { p.dias = [...new Set([...(p.dias || []), hoy()])].slice(-60); } this.guarda(); return this.premio(p.est).filter((x) => x[2] > antes); }
   // dominio de cada tema: qué parte de lo visto ya se acierta al primer intento
   dominio(k) { const p = this.p, L = TODO.filter((q) => q.tema === k), v = L.filter((q) => p?.items[q.id]), b = v.filter((q) => p.items[q.id].c >= 1); return { hay: L.length, vistos: v.length, bien: b.length, k: L.length ? b.reduce((s, q) => s + Math.min(1, p.items[q.id].c / 2), 0) / L.length : 0 }; }
+  // ---- álbum de láminas. Lo ganado no se pierde aunque después se falle
+  _gana(k) { const p = this.p; if (!p) return 0; let b = 0, d = 0; for (const q of TODO) { if (q.tema !== k) continue; const o = p.items[q.id]; if (o?.c >= 1) b++; if (o?.c >= 2) d++; } let n = 0; while (n < 5 && b >= LAMINA[n] && (n < 4 || d >= DOBLES)) n++; return n; }
+  pega() { const p = this.p, N = []; if (!p) return N; const A = (p.album ||= {}); for (const { k } of TEMAS) { const a = A[k] || 0, n = this._gana(k); for (let i = a; i < n; i++) N.push([k, i]); if (n > a) A[k] = n; } return N; }
+  laminas(k) { return this.p?.album?.[k] || 0; }
+  get nLam() { return TEMAS.reduce((s, t) => s + this.laminas(t.k), 0); }
+  // qué falta para la siguiente lámina de un tema
+  falta(k) { const n = this.laminas(k); if (n > 4) return ''; const { bien } = this.dominio(k), f = LAMINA[n] - bien; if (f > 0) return f === 1 ? 'Te falta acertar 1 pregunta de este tema' : `Te falta acertar ${f} preguntas de este tema`; return 'Acierta otro día las que ya sabes, para no olvidarlas'; }
+  // la estela: cada página completa deja su color al correr
+  get estela() { return this.a.estela === false ? [] : TEMAS.filter((t) => this.laminas(t.k) > 4).map((t) => t.c); }
   // ---- «Ayúdanos a mejorar». La respuesta lleva una clave al azar en lugar del apodo
   _quien() { const r = this.d.enc.ref, k = this.d.actual || '-'; return r[k] || (r[k] = letras(8)); }
   get borrador() { const b = this.d.enc.borr, k = this._quien(); return b[k] || (b[k] = { rol: this.p ? 'est' : null, r: {}, paso: 0, gusto: '', cambio: '' }); }

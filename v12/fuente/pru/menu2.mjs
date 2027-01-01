@@ -8,6 +8,6 @@ export default async ({ p, J, paso, foto, espera, W, H }) => {
   await toca('A jugar', '.port .bt.oro'); await f('entrada'); await toca('Responder'); await f('formal1'); await J(() => document.querySelectorAll('.op')[1].click()); await f('formal2'); for (let i = 0; i < 5; i++) { await J(() => document.querySelectorAll('.op')[0]?.click()); await toca('Seguir'); }
   await f('centro'); await J(() => { document.querySelector('.cu').scrollTop = 260; }); await f('centro2'); await toca('Festival', '.fes'); await f('temas'); await toca('Juntas y actas', '.te'); await f('antes'); await toca('Aprender más'); await f('tarjeta'); await toca('Otra'); await f('tarjeta2'); await X(); await espera(200); await X();
   await toca('Reto del sal'); await f('reto'); await toca('De todo', '.gt button'); await f('retolisto'); await X(); await X();
-  await toca('Aprende'); await f('aprende'); await X();
+  await toca('Mi álbum'); await f('aprende'); await X();
   await toca('Ajustes'); await f('ajustes'); await J(() => { document.querySelector('.cu').scrollTop = 900; }); await f('ajustes2'); await toca('De dónde sale'); await f('fuentes'); await X(); await X();
 };

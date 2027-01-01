@@ -11,6 +11,8 @@ for (const q of RUMORES) { pon(q.tema, 'narra', q.q); pon(q.tema, 'narra', q.por
 for (const q of HECHOS) { op(q.tema, q.q); pon(q.tema, 'narra', q.por); pon(q.tema, 'kuntur', q.pi); }
 for (const q of SITIOS) { pon(q.tema, 'narra', q.q); pon(q.tema, 'narra', q.por); }
 for (const s of JUEGOS) { pon(s.tema, 'kuntur', s.ay); s.c.forEach((t) => op(s.tema, t)); s.it.forEach(([, q, , por]) => { pon(s.tema, 'narra', q); pon(s.tema, 'narra', por); }); }
+// en el repaso y la final, las preguntas se arman con dos frases: la entrada va aparte (src/convierte.js las junta)
+for (const t of ['¿Verdad o rumor?', '¿Cuándo pasó?', ...JUEGOS.map((s) => s.q)]) pon(0, 'narra', t); for (const t of ['No hay cómo saberlo', 'Ninguna de las dos']) op(0, t); for (const q of HECHOS) op(q.tema, q.y);
 fs.writeFileSync(new URL('guion.json', import.meta.url), JSON.stringify(L, null, 0).replace(/\],\[/g, '],\n['));
 const c = {}, a = {}; for (const [n, q, t] of L) { (c[q] = c[q] || [0, 0])[0]++; c[q][1] += t.length; (a[n] = a[n] || [0, 0])[0]++; a[n][1] += t.length; }
 console.log(`${L.length} frases, ${L.reduce((s, x) => s + x[2].length, 0)} letras`); console.log(Object.entries(c).sort((x, y) => y[1][1] - x[1][1]).map(([k, v]) => `${k} ${v[0]}/${v[1]}`).join(' · ')); console.log('por archivo', Object.entries(a).map(([k, v]) => `v${k} ${v[0]}/${v[1]}`).join(' · '));

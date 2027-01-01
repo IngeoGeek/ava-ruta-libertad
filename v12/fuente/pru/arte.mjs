@@ -1,8 +1,9 @@
-// Capturas del propio juego para la instalación y la portada ancha. QUE = torre | puente | menu | portada | ancha
+// Capturas del propio juego para la instalación y la portada ancha. QUE = torre | puente | menu | album | portada | ancha
 import { piloto } from './piloto.mjs';
 export default async ({ p, J, paso, foto, espera }) => {
   const q = process.env.QUE || 'torre', S = +(process.env.S || 4); await espera(300); await J(() => { document.querySelector('#carga')?.remove(); document.querySelector('#avisos')?.replaceChildren(); J.est.entra('7A', 'Colibrí veloz', { piel: 'cobre' }); J.est.d.docente.encuesta = false; J.est.d.docente.formal = false; J.est.marca('t-corre'); const p = J.est.p; p.est = 14; p.puntos = 2860; for (const [k, e] of [['torre', 3], ['tiempo', 2], ['colores', 3], ['balancin', 2], ['canoas', 1], ['mapa', 2]]) p.juegos[k] = { n: 1, e, pts: 400 }; J.portada(); });
   if (q === 'portada') { await paso(2.4); await foto('ar_portada'); return; } if (q === 'ancha') { await J(() => { J.pant.style.display = 'none'; }); await paso(3); for (let i = 0; i < 4; i++) { await paso(0.7); await foto('ar_ancha' + i); } return; }
+  if (q === 'album') { await J(() => { J.est.p.album = { 1: 5, 2: 3, 3: 2, 4: 2, 5: 1 }; J.portada(); }); await paso(1); await p.click('text=Mi álbum'); await espera(900); await foto('ar_album'); return; }
   if (q === 'menu') { await paso(1); await J(() => document.querySelector('.port .bt.oro').click()); await espera(900); await foto('ar_menu'); return; }
   await J(([id, S]) => { Math.random = ((s) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646)(S + 1); window.__juego = id; document.querySelector('.port .bt.oro').click(); }, [q === 'torre' ? 'torre' : 'tiempo', S]); for (let i = 0; i < 14; i++) { await espera(90); if (await J(() => !!J.pr && J.modo === 'juego')) break; } await paso(0.4); await piloto(J); const N = +(process.env.N || 24); for (let t = 0; t < +(process.env.T0 || 6); t += 0.2) { await paso(0.2); await espera(1); } for (let i = 0; i < N; i++) { await paso(+(process.env.DT || 0.5)); await espera(5); await foto(`ar_${q}${i}`); }
 };

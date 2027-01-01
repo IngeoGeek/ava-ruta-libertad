@@ -22,7 +22,7 @@ En Android se abre el enlace con Chrome y se toca «Instalar». En iPhone se abr
 
 ## Los juegos
 
-![Cuatro momentos: la torre, el puente, los ocho juegos y la portada](imagenes/celular.jpg)
+![Cinco momentos: la torre, el puente, la lista de juegos, el álbum y la portada](imagenes/celular.jpg)
 
 | Juego | Qué se hace |
 |---|---|
@@ -35,13 +35,19 @@ En Android se abre el enlace con Chrome y se toca «Instalar». En iPhone se abr
 | Las puertas del Rumor | Solo la respuesta correcta se abre |
 | La final: el faro | Sube antes que la marea y enciende la luz |
 
-El **festival** junta tres juegos distintos y la final, en unos siete minutos. El **repaso** vuelve a preguntar lo que se falló. El **reto del salón** da un código para que todo el curso juegue las mismas preguntas.
+**El juego de hoy** cambia cada día y dura unos dos minutos. El **festival** junta tres juegos distintos y la final, en unos siete minutos. El **repaso** vuelve a preguntar lo que se falló. El **reto del salón** da un código para que todo el curso juegue las mismas preguntas.
 
 Las preguntas están en cinco temas: por qué empezó todo, qué dicen los papeles, qué pasó antes y después, por qué no todos querían lo mismo y qué cambió de verdad. Se lee sin reloj a la vista, y los puntos premian acertar, no correr.
 
-## Las voces
+## Mi álbum
+
+Veinticinco láminas dibujadas, cinco por tema, cuentan la historia en pocas líneas y con su fuente. Todas se pueden leer desde el comienzo y se llenan de color a medida que se aciertan preguntas. Una página completa deja una estela de color al correr. No hay sobres al azar ni nada que se compre.
+
+## Las voces y la música
 
 Kuntur presenta los juegos y un narrador lee las preguntas y las explicaciones. El texto siempre está en pantalla. Son voces sintéticas, hechas con inteligencia artificial, y no imitan a ninguna persona.
+
+La música es original, en aires del Caribe, y la tocan instrumentos grabados: VCSL y VSCO 2 Community Edition, de Versilian Studios, con licencia CC0, y GeneralUser GS, de S. Christian Collins. Los efectos son grabaciones con licencia CC0.
 
 ## Ayúdanos a mejorar
 

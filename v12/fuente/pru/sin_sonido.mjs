@@ -1,0 +1,7 @@
+// Un navegador que no abre los sonidos: se usa el lector de respaldo. Y si tampoco hay lector, quedan los sintetizados
+export default async ({ p, J, paso, espera, foto }) => {
+  await J((m) => { const o = BaseAudioContext.prototype.decodeAudioData; window.__o = o; BaseAudioContext.prototype.decodeAudioData = function (b, ok, mal) { const e = new DOMException('no', 'EncodingError'); mal?.(e); return Promise.reject(e); }; if (m === 'nada') J.son.lee = ((l) => async (n) => { if (n === 'deco.js') throw new Error('no'); return l(n); })(J.son.lee); }, process.env.M || 'deco');
+  await J(() => { J.est.entra('7A', 'Prueba'); J.pant?.remove(); J.portada(); J.son.arranca(); J.son.musica('fiesta'); }); let t = 0; for (; t < 60000; t += 500) { await espera(500); if (await J(() => Object.keys(J.son.bu || {}).length >= 3)) break; }
+  console.log('abrió en', t, 'ms', JSON.stringify(await J(() => ({ nat: J.son.nat, bu: Object.keys(J.son.bu), dur: Object.values(J.son.bu).map((b) => +b.duration.toFixed(1)) })))); await paso(2);
+  const r = await J(async () => { const d = J.voces.di('narra', '¿Qué pasó en 1808 para que América se preguntara quién mandaba?'); if (!d) return 'sin voz'; const t0 = performance.now(), f = await Promise.race([d.fin, new Promise((r) => setTimeout(() => r('tarde'), 15000))]); return [d.seg, f, Math.round(performance.now() - t0)]; }); console.log('voz', JSON.stringify(r)); await J(() => { for (const f of ['toque', 'vidrio', 'meta', 'estrella', 'chapuz', 'lamina']) J.son.fx(f, 1); });
+};
