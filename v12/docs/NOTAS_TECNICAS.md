@@ -2,7 +2,7 @@
 
 ## Estado al 1 de enero de 2027
 
-La versión 12, «Los juegos de la bahía», se publicó el 29 de diciembre de 2026 en la carpeta `v12/` de este repositorio. La 12.1 y la 12.2, del 30 de diciembre, corrigen lo que se cuenta más abajo, y la 12.5, del 1 de enero de 2027, cambia las voces, la música y los sonidos y agrega el álbum. Las versiones 10 y 11 siguen en sus mismas direcciones y no se tocaron.
+La versión 12, «Los juegos de la bahía», se publicó el 29 de diciembre de 2026 en la carpeta `v12/` de este repositorio. La 12.1 y la 12.2, del 30 de diciembre, corrigen lo que se cuenta más abajo, la 12.5, del 1 de enero de 2027, cambia las voces, la música y los sonidos y agrega el álbum, y la 12.6, del mismo día, corrige el paso de un juego a otro y permite consultar los datos curiosos de la pantalla de carga. Las versiones 10 y 11 siguen en sus mismas direcciones y no se tocaron.
 
 | Para | Dirección |
 |---|---|
@@ -10,7 +10,21 @@ La versión 12, «Los juegos de la bahía», se publicó el 29 de diciembre de 2
 | Proyectar el código QR en el salón | https://ingeogeek.github.io/ava-ruta-libertad/v12/instalar/ |
 | Descargar el archivo único | https://ingeogeek.github.io/ava-ruta-libertad/v12/descargas/Ruta_de_la_Libertad_V12.html |
 
-El banco de preguntas con las respuestas y los archivos con el timbre de cada voz no se subieron; los tiene el equipo. Faltan dos cosas: probar el juego en celulares reales y la validación de la licenciada del equipo, que ahora incluye los dibujos del álbum.
+El banco de preguntas con las respuestas y los archivos con el timbre de cada voz no se subieron; los tiene el equipo. Faltan dos cosas: probar el juego en celulares reales y la validación de la licenciada del equipo, que ahora incluye los dibujos del álbum y los datos curiosos.
+
+## Cambios de la versión 12.6
+
+Corrige un error que apareció al jugar: al terminar un juego y empezar otro, la portada se quedaba encima. Además, los datos curiosos de la pantalla de carga se pueden consultar.
+
+| Qué | Cómo quedó |
+|---|---|
+| Pasar de un juego a otro | Con «Otro juego», y con «Otro tema» al final del festival, la portada volvía a ponerse y nadie la quitaba. Ahora se quita siempre antes de empezar un juego, sin importar de dónde se venga (`sinPortada`, en `juego.js`) |
+| Globo de Kuntur | «¿Sabías que…?» está siempre en la portada, junto a Kuntur, y abre los diez datos. El último que salió al cargar va de primero |
+| Lista de datos | Cada uno se lee, se escucha y muestra su fuente con «¿De dónde sale?». También se abre desde el final de «Mi álbum» |
+| Pantalla de carga | El dato se ve al menos dos segundos y medio, y «Leer con calma» lo deja quieto hasta tocar «Entrar al juego». Quien no quiera esperar toca por fuera del dato y entra. Los datos salen en orden, para que pasen todos antes de repetirse |
+| Fuentes | Los diez datos tienen la suya. De paso se corrigió la del voto en Vélez y se agregó la de Mamatoco en la actualidad |
+
+El avance de la 12.5 se conserva. Las voces de los datos van en un archivo aparte, por lo que quien ya tiene instalada la aplicación solo descarga 0.4 MB de audio.
 
 ## Cambios de la versión 12.5
 
@@ -77,7 +91,7 @@ Los HTML no se editan a mano, porque se generan desde `fuente/juego/`.
 | `temas.js` | Los cinco temas, la idea que se lee antes de jugar, las láminas de «Mi álbum» y la lista de preguntas de trato sobrio |
 | `musica.js` | Los once temas de música, en notas. También permite poner una canción propia en lugar de un tema (`CANCIONES`) |
 | `banco.js` | Las cinco preguntas de entrada, las cinco de salida y las de reserva |
-| `base.js` | Fuentes, habilidades y glosario |
+| `base.js` | Fuentes, habilidades, glosario y los datos de «¿Sabías que…?» (`CURIOSIDADES`) |
 | `kuntur.js` | Todo lo que dice Kuntur |
 | `encuesta.js` | Las diecisiete frases de «Ayúdanos a mejorar» |
 
@@ -97,14 +111,14 @@ La clave de una pregunta no se cambia, porque el avance de cada estudiante se gu
 
 El juego usa three.js con sombreadores propios y no depende de ningún servidor. Todo lo que se ve se construye por código al abrir: pistas, corredores, vidrios, agua, ciudad y Kuntur. No hay modelos ni texturas descargadas, salvo una hoja pequeña con los peinados del creador de personaje. La física es propia y sencilla, pensada para muñecos que se empujan, tropiezan y rebotan; corre a sesenta pasos por segundo sin importar la velocidad del celular. La música está escrita nota por nota en `contenido/musica.js` y se toca en el momento con instrumentos grabados, por capas, para que suba o baje de intensidad sin cortes. Los efectos son grabaciones. Si un navegador no puede abrir esos sonidos, el juego usa unos sintetizados como respaldo.
 
-Cada juego es un archivo que define su pista y sus reglas (`torre.js`, `tiempo.js`, `colores.js`, `balancin.js`, `canoas.js`, `mapa.js`, `puertas.js` y `faro.js`) sobre una base común, `carrera.js`, que maneja la cuenta regresiva, las preguntas, los puntos y el final. `show.js` arma el festival, el repaso y el reto. Para agregar un juego se crea su archivo y se anota en `todos.js`.
+Cada juego es un archivo que define su pista y sus reglas (`torre.js`, `tiempo.js`, `colores.js`, `balancin.js`, `canoas.js`, `mapa.js`, `puertas.js` y `faro.js`) sobre una base común, `carrera.js`, que maneja la cuenta regresiva, las preguntas, los puntos y el final. `show.js` arma el festival, el repaso y el reto, y `datos.js`, los datos curiosos: la espera de la pantalla de carga, el globo de la portada y la lista. Para agregar un juego se crea su archivo y se anota en `todos.js`.
 
 | Medida | Valor |
 |---|---|
 | Aplicación, sin sonidos ni voces | 1.5 MB, cerca de 0.7 MB comprimida |
 | Música, efectos y ambientes | 1.8 MB en tres archivos, que llegan después del primer toque |
-| Voces | 9.1 MB en seis archivos, uno por tema y uno de Kuntur |
-| Archivo único, con sonidos y voces | 16.1 MB |
+| Voces | 9.4 MB en siete archivos: uno por tema, uno de Kuntur y uno de los datos curiosos |
+| Archivo único, con sonidos y voces | 16.6 MB |
 | Llamadas de dibujo por cuadro | 81 como máximo |
 
 Los juegos de pararse en la respuesta (torre, color, balancín y mapa) declaran `zona(c)`, que dice en cuál respuesta está parado un corredor, y `buena(z)`, que dice si es la correcta. Con eso la base decide todo lo demás: `abrigo()` deja a salvo a quien ya llegó y soltó la palanca, `escoge()` recuerda el último sitio al que llegó por su cuenta, `plazo()` corre el reloj, que se detiene mientras alguien está en el suelo o en el agua, y `quedo()` juzga. La regla es que quien termina parado en la correcta acertó, y quien ya había llegado y algo lo sacó, también. En las canoas, `quiere()` distingue a quien camina hacia una canoa o se detiene frente a ella de quien solo pasa. `atras.js` atiende el botón «Atrás» del celular.
@@ -123,9 +137,9 @@ El resultado viaja en otro código corto con una clave de comprobación, que det
 
 ## Las voces
 
-Son 808 frases y 36 minutos de audio, con dos voces: Kuntur y el narrador. Incluyen las preguntas del repaso y de la final que se arman con dos frases, como «¿Verdad o rumor?» más el rumor; antes solo se veían escritas. El juego junta las dos grabaciones (`convierte.js`). Se grabaron con el estudio de voces del autor, que usa el modelo Supertonic 3 y no tiene costo por frase. La licencia del modelo pide avisar que la voz es sintética, y el juego lo dice en los créditos.
+Son 818 frases y 38 minutos de audio, con dos voces: Kuntur y el narrador. Incluyen las preguntas del repaso y de la final que se arman con dos frases, como «¿Verdad o rumor?» más el rumor; antes solo se veían escritas. El juego junta las dos grabaciones (`convierte.js`). Se grabaron con el estudio de voces del autor, que usa el modelo Supertonic 3 y no tiene costo por frase. La licencia del modelo pide avisar que la voz es sintética, y el juego lo dice en los créditos.
 
-Cada frase se graba, se transcribe con un reconocedor de voz y se compara con el texto. Después, tres programas que estiman qué tan natural suena una voz la califican, y las más bajas se graban de nuevo. En la última revisión, hecha sobre los archivos que descarga el juego, 798 frases quedaron sin diferencia y 10 con diferencias pequeñas, casi todas por sonidos que se unen al hablar, como en «la guerra a Mamatoco» o «y con pruebas». Los programas ayudan a escoger, pero la última palabra la tiene quien las oye.
+Cada frase se graba, se transcribe con un reconocedor de voz y se compara con el texto. Después, tres programas que estiman qué tan natural suena una voz la califican, y las más bajas se graban de nuevo. En la última revisión, hecha sobre los archivos que descarga el juego, 807 frases quedaron sin diferencia y 11 con diferencias pequeñas, casi todas por sonidos que se unen al hablar, como en «la guerra a Mamatoco» o «y con pruebas». Los programas ayudan a escoger, pero la última palabra la tiene quien las oye.
 
 El juego no baja los archivos completos: pide solo el pedazo de cada frase, y la aplicación instalada los guarda enteros para usarlos sin internet. Para grabar lo que cambie se corre, dentro de `fuente/voces/`, con los archivos de timbre en `elenco/`, que no están en el repositorio:
 
@@ -173,7 +187,9 @@ Se hicieron en Chrome, en un computador que imita la pantalla y los toques de un
 | El mismo código de reto en tres jugadores con avances distintos | Los mismos juegos y las mismas preguntas |
 | Caídas en momentos al azar | El corredor vuelve a la pista en menos de dos segundos. Solo se queda más en el agua al final de la torre, cuando todo se desploma |
 | Uso sin internet: se abre una vez, se apaga el servidor y se vuelve a abrir | Abre, conserva el avance y suenan las voces |
-| Actualización: se pasa de la 12.2 publicada a la 12.5 con avance guardado (`sube.mjs`) | Se aplica sola, conserva apodo, estrellas, puntos y preguntas, entrega las láminas ya ganadas y borra los archivos viejos |
+| Actualización: se pasa de la 12.5 publicada a la 12.6 con avance guardado (`sube.mjs`) | Se aplica sola, conserva apodo, estrellas, puntos, preguntas y láminas, y borra los archivos viejos |
+| Pasar de un juego a otro por diez caminos: «Otro juego», «Repetir», «Salir», la ✕, el juego de hoy, el festival, «Otro tema», el álbum y el repaso (`pasa.mjs`) | La portada no queda encima en ninguno |
+| Datos curiosos en ocho tamaños de pantalla, de 320 x 568 a 1280 x 720 y dos tabletas (`datos.mjs`) | La pantalla de carga espera, el globo no tapa el título ni el menú, y funcionan la lista, la voz, la fuente, la entrada del álbum y «Atrás». También sin internet |
 | Voz de las 215 preguntas en todas las formas en que aparecen (`con_voz.mjs`) | Ninguna se queda sin voz |
 | Un navegador que no abre los archivos de sonido (`sin_sonido.mjs`) | Con el lector de respaldo suenan la música, los efectos y las voces. Sin él, quedan los sonidos sintetizados y el texto |
 | Salir de un juego con sorpresa (`sin_sorpresa.mjs`) | La portada vuelve a verse como siempre |
@@ -183,7 +199,7 @@ Se hicieron en Chrome, en un computador que imita la pantalla y los toques de un
 | Un robot que juega como persona en torre, color, balancín y mapa: llega y suelta la palanca, llega sobre el tiempo, suelta en la orilla o lo tumban en el camino (`persona.mjs`) | En la 12.5, de 123 rondas en que llegó a la correcta, ninguna quedó mal; las 43 en que se paró en la equivocada quedaron mal, como debe ser. En la 12.1 habían sido 373 y 87, con el mismo resultado |
 | El mismo robot en canoas, puente, puertas y faro: se detiene a leer donde sea, cruza frente a otras canoas y recibe golpes | En la 12.5, de 38 respuestas, ninguna que no hubiera escogido. En la 12.1 habían sido 258 |
 | Salir de los ocho juegos en ocho momentos, por la ✕, por la pausa y con «Atrás» (`salir.mjs`) | 62 salidas sin fallas. No quedó nada guardado y la portada aparece en menos de un segundo |
-| Un robot que toca cualquier botón y corre para cualquier lado (`mono.mjs`) | 800 toques en vertical, horizontal y computador, sin errores ni botones muertos |
+| Un robot que toca cualquier botón y corre para cualquier lado (`mono.mjs`) | En la 12.6, 1180 toques sin errores ni botones muertos, y ahora también avisa si la portada queda encima de un juego. En la 12.5, 800 en vertical, horizontal y computador, con el mismo resultado |
 
 Los robots comprueban que nada se trabe. No dicen si un juego divierte, si la dificultad es adecuada ni si se mueve bien en un celular modesto o en iPhone. Eso solo se sabe jugándolo.
 

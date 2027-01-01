@@ -6,7 +6,7 @@ Ciencias Sociales, grado séptimo. Juego individual en celular, tableta o comput
 
 La versión 12 reúne ocho juegos cortos para aprender y repasar la independencia desde Santa Marta. El estudiante corre con su personaje por la bahía, junto a otros corredores que maneja el programa (hasta once, según la capacidad del celular), y contesta con el cuerpo: se para en el vidrio, en el lado o en el lugar que corresponde a la respuesta. Si se equivoca, el vidrio se quiebra, el piso se hunde o la canoa le devuelve el mensaje, y enseguida lee por qué.
 
-La actualización 12.5, del 1 de enero de 2027, agrega un álbum de láminas, un juego distinto cada día y sorpresas, y cambia las voces, la música y los sonidos. El contenido y las reglas de los juegos son los mismos.
+La actualización 12.5, del 1 de enero de 2027, agrega un álbum de láminas, un juego distinto cada día y sorpresas, y cambia las voces, la música y los sonidos. El contenido y las reglas de los juegos son los mismos. La 12.6, del mismo día, deja leer y escuchar con calma los datos curiosos que salen mientras carga el juego.
 
 A diferencia de la versión 11, que cuenta una historia larga, esta sirve para sesiones de pocos minutos. Las dos se complementan: la 11 presenta el proceso y la 12 lo repasa. El contenido se organiza en cinco temas, cada uno asociado a una habilidad del pensamiento histórico (Seixas y Morton, 2013), en concordancia con el DBA 6 de séptimo (MEN, 2016).
 
@@ -48,6 +48,8 @@ El **Festival** es la opción para una sesión de clase. El estudiante escoge un
 **Reto del salón** da un código de cinco letras y números. Con el mismo código todos juegan los mismos juegos y las mismas preguntas.
 
 **Mi álbum** tiene veinticinco láminas, cinco por tema, cada una con un dibujo, una pregunta, una respuesta breve y su fuente. Todas se pueden leer desde el primer día. Se llenan de color a medida que el estudiante acierta preguntas de ese tema: la primera pide dos, y la quinta, veintidós, de las cuales al menos cinco deben acertarse de nuevo seis horas después o más. Una página completa deja una estela de color al correr, que no da ninguna ventaja. Las láminas se ganan solo con aciertos, no hay sobres al azar y lo ganado no se pierde.
+
+**¿Sabías que…?** es el globo que sale junto a Kuntur en la portada. Abre los diez datos curiosos que aparecen uno por uno mientras carga el juego. Cada uno trae un botón para escucharlo y otro, «¿De dónde sale?», que muestra la fuente. El último que salió aparece de primero, y a la misma lista se llega desde el final de «Mi álbum». Quien quiera leer el dato antes de entrar toca «Leer con calma» en la pantalla de carga, y el juego espera hasta que toque «Entrar al juego». En clase sirve para abrir la conversación: se lee un dato y se pregunta qué prueba lo respalda.
 
 **Las sorpresas** aparecen más o menos en uno de cada tres juegos, nunca la primera vez que se juega: se corre de noche o al atardecer, todos amanecen cabezones, los demás se visten igual que el estudiante o cambian de tamaño. Cambian lo que se ve, no las preguntas ni la dificultad. Cuando hay preguntas sobre hambre, muertes o esclavitud, solo cambia la hora del día.
 
@@ -114,7 +116,7 @@ En computador se corre con las flechas o con W, A, S y D, y se salta con la barr
 
 ## Las voces
 
-Kuntur presenta cada juego y da las pistas, y un narrador lee las preguntas y las explicaciones. Son 808 frases y 36 minutos de audio, que se descargan a medida que se necesitan. El texto siempre está en pantalla. En el salón se recomienda usar audífonos o silenciar el juego en «Ajustes». Las voces son sintéticas, hechas con un programa de inteligencia artificial, y no imitan a ninguna persona.
+Kuntur presenta cada juego y da las pistas, y un narrador lee las preguntas y las explicaciones. Son 818 frases y 38 minutos de audio, que se descargan a medida que se necesitan. El texto siempre está en pantalla. En el salón se recomienda usar audífonos o silenciar el juego en «Ajustes». Las voces son sintéticas, hechas con un programa de inteligencia artificial, y no imitan a ninguna persona.
 
 ## Lo que falta
 

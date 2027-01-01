@@ -4,6 +4,8 @@ export default async ({ p, J, paso, espera, W, H }) => {
   let s = +(process.env.S || 7); const az = () => (s = (s * 16807) % 2147483647) / 2147483647, N = +(process.env.N || 300), visto = {}; let malo = 0;
   await espera(400); await J(() => { document.querySelector('#carga')?.remove(); const a = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.download || this.target === '_blank') return; return a.call(this); }; window.open = () => null; try { delete Navigator.prototype.share; } catch { /* nada */ } });
   const base = p.url().split('#')[0]; for (let k = 0; k < N; k++) {
+    // con un juego andando no puede quedar la portada encima, y nunca puede haber dos
+    const tapa = await J(() => { const n = document.querySelectorAll('.port').length; return (J.modo === 'juego' && J.pr && n) || n > 1 ? `${J.modo} con ${n} portadas` : ''; }); if (tapa) { malo++; console.log('  MAL la portada quedó encima:', tapa); await J(() => document.querySelectorAll('.port').forEach((x) => x.remove())); }
     const juega = await J(() => J.modo === 'juego' && !J.ui.ocupada), q = az();
     if (juega && q < 0.8) { await J(([a, b, c]) => { J.con.x = Math.cos(a) * b; J.con.z = Math.sin(a) * b; if (c < 0.3) J.salta(); const l = J.pan.lis; if (!l.hidden && c > 0.5) l.click(); }, [az() * 6.28, az() < 0.2 ? 0 : 1, az()]); for (let i = 0; i < 6; i++) { await paso(0.25); await espera(2); } await J(() => { J.con.x = J.con.z = 0; }); }
     else if (q > 0.93 && (await J(() => J.atras?.hay))) { await p.goBack({ timeout: 700 }).catch(() => {}); visto.atras = (visto.atras || 0) + 1; }

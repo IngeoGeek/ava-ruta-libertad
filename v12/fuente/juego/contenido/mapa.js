@@ -17,7 +17,7 @@ const L = [
   ['G11', 3, 'P', 'Este pueblo le dio ropa al ejército que bajó del páramo.', 'scha', 'Las mujeres y los hombres de Socha ayudaron.', ['pisba']],
   ['G12', 3, 'T', 'Batalla del 7 de agosto de 1819.', 'boy', 'Fue junto al puente de Boyacá, al norte de Santafé.', ['boyaca']],
   ['G13', 3, 'C', 'Ganaron en Boyacá. ¿A qué ciudad se abrió el camino?', 'sfe', 'Las tropas republicanas llegaron tres días después.', ['boyaca']],
-  ['G14', 4, 'P', 'Muy cerca de aquí queda Mamatoco.', 'smr', 'Era un pueblo indígena aparte. Hoy es un barrio de Santa Marta.', ['viloria']],
+  ['G14', 4, 'P', 'Muy cerca de aquí queda Mamatoco.', 'smr', 'Era un pueblo indígena aparte. Hoy es un barrio de Santa Marta.', ['viloria', 'mamatoco']],
   ['G15', 4, 'P', 'De este puerto salieron las tropas de Labatut en 1813.', 'ctg', 'Fueron de Cartagena a ocupar Santa Marta.', ['viloria', 'saether']],
   ['G16', 4, 'T', 'Después de Boyacá, en este puerto seguía mandando el rey.', 'smr', 'Allí el cambio llegó en noviembre de 1820.', ['viloria']],
   ['G17', 5, 'K', 'Aquí escribieron la Constitución de 1821.', 'cuc', 'El congreso se reunió en la Villa del Rosario de Cúcuta.', ['const21']],

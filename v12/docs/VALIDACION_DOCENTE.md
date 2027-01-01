@@ -2,7 +2,7 @@
 
 El contenido se escribió con base en las fuentes que cita el juego y todavía no lo ha revisado un docente. Antes de usarlo con estudiantes, la licenciada del equipo debe confirmar los puntos de este documento. En el panel docente, «Ver las preguntas» permite leer cada una con su respuesta, su explicación y su fuente, y sacar del juego la que no convenga. El banco de preguntas, que tiene el equipo, las reúne todas con la clave que se usa aquí.
 
-La versión 12 no agrega fuentes, y la actualización 12.5 no cambia ninguna pregunta ni explicación. Repasa, en preguntas cortas, los mismos hechos de la versión 11, por lo que una corrección en esta lista también se debe hacer allá.
+Las actualizaciones 12.5 y 12.6 no cambian ninguna pregunta ni explicación. La 12.6 sí agrega ocho fuentes: respalda los datos curiosos, que no tenían una anotada, corrige la del voto en Vélez y suma otra a las preguntas sobre Mamatoco en la actualidad. La versión 12 repasa, en preguntas cortas, los mismos hechos de la versión 11, por lo que una corrección en esta lista también se debe hacer allá.
 
 ## Hechos que conviene contrastar con la fuente
 
@@ -25,7 +25,8 @@ La versión 12 no agrega fuentes, y la actualización 12.5 no cambia ninguna pre
 | M503, M507, M508, S6 | Requisitos para votar en la Constitución de 1821 | Constitución de Cúcuta, art. 15 | El texto no excluye a las mujeres de forma expresa. El juego dice que no votaban |
 | M502, E20 | La ley de 1851 dejó libres a todas las personas esclavizadas desde el 1 de enero de 1852 | Ley de 21 de mayo de 1851 | Fecha |
 | M505, R505, E19 | El tributo indígena se quitó en 1821, volvió en 1828 y se quitó en 1832 | Triana, *Legislación indígena nacional* | Fechas |
-| R510 | En Vélez se aprobó el voto de las mujeres en 1853 y no se mantuvo | Radio Nacional de Colombia | Redacción |
+| R510, D09 | En Vélez se aprobó el voto de las mujeres en 1853 y no se mantuvo | Goldwaser (2014) | Redacción. La página de Radio Nacional que se citaba antes habla de 1954 y 1957, pero no de Vélez, y por eso se cambió |
+| M410, R409, G14, D07 | Mamatoco, que era un pueblo indígena aparte, hoy es un barrio de Santa Marta | Viloria (2014) para la época; Radio Nacional de Colombia para la actualidad | Que los estudiantes de Santa Marta lo reconozcan así |
 
 ## Preguntas que dependen del criterio de la docente
 
@@ -49,6 +50,23 @@ La versión 12.5 convierte las veinticinco tarjetas en láminas con un dibujo ca
 | 16, «¿Qué defendía Mamatoco?» | Una casa de techo de palma entre linderos | Que la representación sea respetuosa |
 | 19, «¿Cómo se vivió 1820?» | Dos maneras de vivir el mismo día | El tono |
 | 21 y 22, sobre la ley de 1821 y el fin de la esclavitud | Una madre junto a un documento, y unas cadenas que se abren | El trato digno. Estas dos, la 11, la 12 y la 19 se entregan sin celebración |
+
+## Los datos de «¿Sabías que…?»
+
+Son los diez datos que salen mientras carga el juego. Desde la 12.6 se pueden leer y escuchar cuando se quiera, por lo que conviene revisarlos como el resto del contenido. Al buscar la fuente de cada uno se precisó la redacción de varios, y se quitó una frase sobre las pinturas de 1810 porque no se encontró una fuente que la respaldara.
+
+| Clave | Dato | Fuente | Qué revisar |
+|---|---|---|---|
+| D01 | La ley de 1821 declaró libres a los hijos que tuvieran las mujeres esclavizadas, y mandó anotar sus nombres en el municipio y en la parroquia | Ley de 21 de julio de 1821, art. 1 | Si conviene recordar ahí mismo que debían trabajar hasta los 18 años, como lo dice la lámina 21 |
+| D02 | Cali, Pamplona y Socorro formaron juntas en los primeros días de julio de 1810, antes que Santafé | Redalyc, juntas de 1810 | Fechas |
+| D03 | El Memorial de agravios se escribió en 1809, pero solo se imprimió en 1832, dieciséis años después de la muerte de Camilo Torres | Miramón, *Boletín Cultural y Bibliográfico* | Redacción |
+| D04 | En 1810 no existía la fotografía. Las fotos más antiguas que se conservan de Bogotá son de 1842 | Banrepcultural | Redacción |
+| D05 | Cartagena resistió 105 días de sitio en 1815. Por eso la llaman «la Heroica» | Segovia (2011); El Universal (2017) | El tono |
+| D06 | El cacique Antonio Núñez recibió del rey la cruz de Isabel la Católica. Por esos años fue el único indígena entre cientos de premiados | Sæther (2019) | Que se entienda que era un premio del rey |
+| D07 | Mamatoco era un pueblo indígena aparte. Hoy es un barrio de Santa Marta | Viloria (2014); Radio Nacional de Colombia | Redacción |
+| D08 | Simón Bolívar llegó enfermo a Santa Marta el 1 de diciembre de 1830 y murió el 17, en la quinta de San Pedro Alejandrino | Rodríguez Jiménez (2011) | Redacción |
+| D09 | En 1853 la provincia de Vélez aprobó el voto de las mujeres, pero la Corte Suprema anuló la norma. En todo el país votaron en 1957 | Goldwaser (2014); Radio Nacional de Colombia | Redacción |
+| D10 | Kuntur quiere decir «cóndor» en quechua. En la Sierra Nevada de Santa Marta todavía vuelan cóndores | Real Academia Española; Parques Nacionales Naturales | Redacción |
 
 ## El tono
 

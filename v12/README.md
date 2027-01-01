@@ -43,6 +43,10 @@ Las preguntas están en cinco temas: por qué empezó todo, qué dicen los papel
 
 Veinticinco láminas dibujadas, cinco por tema, cuentan la historia en pocas líneas y con su fuente. Todas se pueden leer desde el comienzo y se llenan de color a medida que se aciertan preguntas. Una página completa deja una estela de color al correr. No hay sobres al azar ni nada que se compre.
 
+## ¿Sabías que…?
+
+Mientras carga el juego sale un dato curioso. Los diez se pueden leer o escuchar cuando se quiera, cada uno con su fuente, desde el globo de Kuntur en la portada.
+
 ## Las voces y la música
 
 Kuntur presenta los juegos y un narrador lee las preguntas y las explicaciones. El texto siempre está en pantalla. Son voces sintéticas, hechas con inteligencia artificial, y no imitan a ninguna persona.

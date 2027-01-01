@@ -40,6 +40,14 @@ export const FUENTES = {
   tributo: ['Triana, A. Legislación indígena nacional (leyes de 1821, 1828 y 1832)', 'https://sidn.ramajudicial.gov.co/'],
   ley51: ['Ley de 21 de mayo de 1851 sobre libertad de esclavos', 'https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=12623'],
   voto: ['Radio Nacional de Colombia. Cuándo votaron las mujeres por primera vez en Colombia', 'https://radionacional.co/cultura/historia-colombiana/cuando-votaron-las-mujeres-por-primera-vez-en-colombia'],
+  velez: ['Goldwaser, N. (2014). La primera promulgación de derecho al voto femenino en Latinoamérica. Provincia de Vélez, Colombia, 1853. e-l@tina, 13(49)', 'https://publicaciones.sociales.uba.ar/index.php/elatina/article/download/589/pdf_20'],
+  miramon: ['Miramón, A. De Gaspar Melchor de Jovellanos a Camilo Torres. Boletín Cultural y Bibliográfico, Banco de la República', 'https://publicaciones.banrepcultural.org/index.php/boletin_cultural/article/download/4542/4773/9319'],
+  gros: ['Banrepcultural. Jean Baptiste Louis Gros', 'https://enciclopedia.banrepcultural.org/Jean_Baptiste_Louis_Gros'],
+  heroica: ['El Universal (2017). Actividades para conmemorar el sitio de Morillo', 'https://www.eluniversal.com.co/cultural/2017/12/05/agendate-estas-son-las-actividades-para-conmemorar-el-sitio-de-morillo/'],
+  mamatoco: ['Radio Nacional de Colombia. «El bollo tres puntá», legado de las matronas de Mamatoco', 'https://radionacional.co/cultura/gastronomia/el-bollo-tres-punta-y-el-legado-de-las-matronas-en-santa-marta'],
+  bolivar: ['Rodríguez Jiménez, P. (2011). Cuerpos, honras fúnebres y corazones en la formación de la República colombiana. Anuario Colombiano de Historia Social y de la Cultura, 38(2)', 'https://dialnet.unirioja.es/descarga/articulo/8943258.pdf'],
+  rae: ['Real Academia Española. Diccionario de la lengua española: cóndor', 'https://dle.rae.es/cóndor'],
+  pnn: ['Parques Nacionales Naturales de Colombia. Infografía del cóndor de los Andes', 'https://intranet.parquesnacionales.gov.co/wp-content/uploads/2019/08/Infografia-condor-copia.pdf'],
   hoy: ['Caso de la vida diaria, creado para practicar la misma habilidad', ''],
   crea: ['Situación creada para el juego a partir de hechos de la época', ''],
 };
@@ -145,17 +153,19 @@ export const PRUEBAS = {
 };
 export const TIPO = { d: 'Documento de la época, resumido', r: 'Resumen histórico', v: 'Voz recreada', o: 'Objeto y resumen' };
 
+// Datos de «¿Sabías que…?»: salen mientras carga el juego y se pueden leer con calma desde la portada o desde el álbum.
+// t: tema (0 si no es de ninguno) · x: el dato · f: de dónde sale
 export const CURIOSIDADES = [
-  'La ley de 1821 mandaba escribir el nombre de los niños que nacían libres en el registro del municipio y en los libros de la parroquia.',
-  'Cali, Pamplona y Socorro formaron juntas en los primeros días de julio de 1810, antes que Santafé.',
-  'El Memorial de agravios se escribió en 1809, pero se imprimió muchos años después.',
-  'En 1810 no existía la fotografía. Muchas pinturas de esos días se hicieron años más tarde.',
-  'Cartagena resistió 105 días de sitio en 1815. Por eso la llaman «la Heroica».',
-  'El cacique Antonio Núñez fue el único indígena, entre cientos de premiados, que recibió la cruz de Isabel la Católica en esos años.',
-  'Mamatoco, que era un pueblo indígena aparte, hoy es un barrio de Santa Marta.',
-  'Simón Bolívar llegó a Santa Marta el 1 de diciembre de 1830 y murió el 17 en la quinta de San Pedro Alejandrino.',
-  'En 1853 la provincia de Vélez aprobó el voto de las mujeres, 104 años antes de que votaran en todo el país.',
-  'Kuntur significa cóndor en quechua. En la Sierra Nevada de Santa Marta todavía vuelan cóndores.',
+  { id: 'D01', t: 5, x: 'La ley de 1821 declaró libres a los hijos que tuvieran las mujeres esclavizadas, y mandó anotar sus nombres en el municipio y en la parroquia.', f: ['partos'] },
+  { id: 'D02', t: 2, x: 'Cali, Pamplona y Socorro formaron juntas en los primeros días de julio de 1810, antes que Santafé.', f: ['juntas'] },
+  { id: 'D03', t: 1, x: 'El Memorial de agravios se escribió en 1809, pero solo se imprimió en 1832. Camilo Torres, su autor, había muerto dieciséis años antes.', f: ['memorial', 'miramon'] },
+  { id: 'D04', t: 2, x: 'En 1810 no existía la fotografía. Las fotos más antiguas que se conservan de Bogotá son de 1842.', f: ['gros'] },
+  { id: 'D05', t: 3, x: 'Cartagena resistió 105 días de sitio en 1815. Por eso la llaman «la Heroica».', f: ['sitio', 'heroica'] },
+  { id: 'D06', t: 4, x: 'El cacique Antonio Núñez, de Mamatoco, recibió del rey la cruz de Isabel la Católica. Por esos años fue el único indígena entre cientos de premiados.', f: ['nunez'] },
+  { id: 'D07', t: 4, x: 'Mamatoco era un pueblo indígena aparte. Hoy es un barrio de Santa Marta.', f: ['viloria', 'mamatoco'] },
+  { id: 'D08', t: 4, x: 'Simón Bolívar llegó enfermo a Santa Marta el 1 de diciembre de 1830. Murió el 17, en la quinta de San Pedro Alejandrino.', f: ['bolivar'] },
+  { id: 'D09', t: 5, x: 'En 1853 la provincia de Vélez aprobó el voto de las mujeres, pero la Corte Suprema anuló la norma. En todo el país votaron 104 años después, en 1957.', f: ['velez', 'voto'] },
+  { id: 'D10', t: 0, x: 'Kuntur quiere decir «cóndor» en quechua. En la Sierra Nevada de Santa Marta todavía vuelan cóndores.', f: ['rae', 'pnn'] },
 ];
 // quién dice cada testimonio cuando se escucha la prueba; las demás las lee el narrador
 export const QUIEN_CUENTA = { P3: 'jacinta', P7: 'lancero', P12: 'tomas', P14: 'rosa', P15: 'ines', P20: 'maria' };

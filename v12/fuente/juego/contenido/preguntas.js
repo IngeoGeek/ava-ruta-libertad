@@ -50,7 +50,7 @@ const L = [
   ['M407', 'P', 2, 'En 1820 los republicanos entraron a Santa Marta. ¿Cómo lo vivió la gente?', ['Unos en fiesta y otros en duelo', 'Con la misma fiesta en cada casa', 'Nadie se enteró'], 'Muchas familias habían perdido a alguien en Ciénaga el día anterior.', ['viloria']],
   ['M408', 'P', 1, '¿Qué pregunta ayuda a entender a alguien del pasado?', ['¿Qué quería cuidar?', '¿Qué haría yo hoy?', '¿Era famoso?'], 'Se mira con lo que esa persona vivía, no con los ojos de hoy.', ['crea']],
   ['M409', 'P', 3, 'Lo que hizo Mamatoco, ¿habla por todos los pueblos indígenas?', ['No: solo por Mamatoco', 'Sí: eran iguales', 'Sí: eran vecinos'], 'Cada pueblo tomó sus propias decisiones.', ['viloria']],
-  ['M410', 'K', 1, 'En esa época Mamatoco era un pueblo aparte. ¿Qué es hoy?', ['Un barrio de Santa Marta', 'Una isla cerca del Rodadero', 'Un río'], 'Tal vez alguien de tu salón vive allí.', ['viloria']],
+  ['M410', 'K', 1, 'En esa época Mamatoco era un pueblo aparte. ¿Qué es hoy?', ['Un barrio de Santa Marta', 'Una isla cerca del Rodadero', 'Un río'], 'Tal vez alguien de tu salón vive allí.', ['viloria', 'mamatoco']],
   ['M411', 'P', 2, '¿De dónde venían las tropas que ocuparon Santa Marta en 1813?', ['De Cartagena', 'De España', 'De Boyacá'], 'Cartagena ya era independiente y su rival seguía con el rey.', ['viloria', 'saether']],
   ['M412', 'P', 3, 'Para Mamatoco, vivir libre también era…', ['conservar su tierra', 'tener un barco', 'vivir sin vecinos'], '«Libertad» no significaba lo mismo para todos.', ['viloria']],
   // ---------------------------------------------------------------- 5. ¿Qué cambió?
@@ -109,7 +109,7 @@ const R = [
   ['R406', 'C', 1, 1, 'Cartagena y Santa Marta eran puertos rivales.', 'Se disputaban el comercio y la autoridad.', ['saether']],
   ['R407', 'P', 2, 0, 'En 1820 todo el mundo celebró en Santa Marta.', 'Muchas familias estaban de duelo por la batalla de Ciénaga.', ['viloria']],
   ['R408', 'P', 2, 1, 'Dos vecinas con el mismo problema podían apoyar lados distintos.', 'Cada una veía otra salida.', ['crea', 'saether']],
-  ['R409', 'K', 1, 1, 'Mamatoco es hoy un barrio de Santa Marta.', 'Antes era un pueblo indígena aparte.', ['viloria']],
+  ['R409', 'K', 1, 1, 'Mamatoco es hoy un barrio de Santa Marta.', 'Antes era un pueblo indígena aparte.', ['viloria', 'mamatoco']],
   ['R410', 'P', 3, 0, 'Quien apoyó al rey no tenía ninguna razón.', 'Había razones: tierra, comercio, cargos y lealtad.', ['viloria', 'saether']],
   ['R501', 'K', 1, 0, 'En 1821 quedaron libres todas las personas esclavizadas.', 'Solo los hijos que nacieran después, y con una larga espera.', ['partos']],
   ['R502', 'K', 2, 1, 'La ley de 1821 pedía servir hasta los 18 años.', 'Los hijos nacían libres, pero debían trabajar para el dueño de su madre.', ['partos']],
@@ -120,6 +120,6 @@ const R = [
   ['R507', 'K', 2, 1, 'En 1822 todavía había gente leal al rey en Ciénaga.', 'Hubo una rebelión a finales de ese año.', ['viloria']],
   ['R508', 'K', 1, 0, 'Cuando cambió la bandera, cambió la vida de todos.', 'Para muchas personas la vida siguió parecida.', ['viloria', 'partos']],
   ['R509', 'K', 3, 1, 'Un hombre libre, casado y con taller propio votaba en 1821.', 'Cumplía lo que pedía la Constitución.', ['const21']],
-  ['R510', 'K', 3, 0, 'Un derecho que se gana nunca se pierde.', 'En Vélez aprobaron el voto de las mujeres en 1853 y no se mantuvo.', ['voto']],
+  ['R510', 'K', 3, 0, 'Un derecho que se gana nunca se pierde.', 'En Vélez aprobaron el voto de las mujeres en 1853 y no se mantuvo.', ['velez']],
 ];
 export const RUMORES = R.map(([id, h, d, v, q, por, f]) => ({ id, tema: +id[1], h, d, v: !!v, q, por, f, k: 'r' }));
