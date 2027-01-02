@@ -125,6 +125,7 @@ Tres frases de «Ayúdanos a mejorar» son nuevas, porque las de la versión 11 
 | Confirmar el nombre «Los juegos de la bahía» | El equipo |
 | Usar o no las preguntas de entrada y salida | El diseño de la investigación |
 | Aprobar los dibujos del álbum | Verlos en «Mi álbum» |
+| Aprobar los videos | Leer los guiones y verlos desde el panel |
 | Aprobar las voces | Oírlas con el celular |
 
 ## Referencia
