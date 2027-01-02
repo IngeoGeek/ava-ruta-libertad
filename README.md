@@ -4,7 +4,7 @@ Ambiente virtual de aprendizaje gamificado sobre la Independencia de Colombia pa
 
 | Carpeta | Qué es | Enlace |
 |---|---|---|
-| `v12/` | **Versión 12, «Los juegos de la bahía»**: ocho juegos de pocos minutos para aprender y repasar, con un álbum de láminas, voces y música, instalable en el celular y usable sin internet | https://ingeogeek.github.io/ava-ruta-libertad/v12/ |
+| `v12/` | **Versión 12, «Los juegos de la bahía»**: ocho juegos de pocos minutos para aprender y repasar, con un álbum de láminas que abren videos cortos, voces y música, instalable en el celular y usable sin internet | https://ingeogeek.github.io/ava-ruta-libertad/v12/ |
 | `v11/` | **Versión 11, «Las islas de la memoria»**: juego 3D para séptimo con voces, instalable en el celular y usable sin internet | https://ingeogeek.github.io/ava-ruta-libertad/v11/ |
 | `v10/` | Versión 10, «La brújula del cronista»: juego 3D para séptimo con voces, instalable en el celular y usable sin internet | https://ingeogeek.github.io/ava-ruta-libertad/v10/ |
 | `ruta-libertad/` | Versión 6 del ambiente para estudiantes, instalable en el celular y usable sin internet | https://ingeogeek.github.io/ava-ruta-libertad/ruta-libertad/ |

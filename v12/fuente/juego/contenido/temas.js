@@ -22,7 +22,7 @@ export const TEMAS = [
     antes: 'En 1815 volvió el ejército del rey y sitió a Cartagena. En 1819 los patriotas cruzaron el páramo y ganaron en Boyacá. En Santa Marta el cambio llegó en 1820.',
     tar: [
       ['¿Qué pasó en 1815?', 'El general Pablo Morillo llegó a Santa Marta con tropas del rey. Luego sitió a Cartagena, que resistió 105 días con hambre y enfermedades.', ['viloria', 'sitio']],
-      ['¿Por dónde pasó el ejército en 1819?', 'Subió de los Llanos al páramo de Pisba. El frío mató a soldados y caballos. En Socha, el pueblo les dio ropa.', ['pisba']],
+      ['¿Por dónde pasó el ejército en 1819?', 'Subió de los Llanos al páramo de Pisba. El frío mató a soldados y caballos. En Socha, el pueblo les dio ropa.', ['pisba', 'socha']],
       ['¿Qué cambió con Boyacá?', 'La batalla del 7 de agosto de 1819 abrió el camino a Santafé. La guerra siguió en otros lugares.', ['boyaca']],
       ['¿Cuándo cambió Santa Marta?', 'El 11 de noviembre de 1820, un día después de la batalla de Ciénaga y más de un año después de Boyacá.', ['viloria']],
       ['¿Fue en un solo día?', 'No. Entre la junta de Santafé y la entrada de los republicanos a Santa Marta pasaron más de diez años.', ['viloria', 'acta10']],

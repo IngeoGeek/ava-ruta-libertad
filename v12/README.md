@@ -14,6 +14,7 @@ Ocho juegos de uno o dos minutos para aprender y repasar la independencia desde 
 | Preparar la clase | [Guía docente](docs/GUIA_DOCENTE.md) |
 | Conocer la encuesta para estudiantes | [Ficha de «Ayúdanos a mejorar»](docs/ENCUESTA.md) |
 | Revisar el contenido antes de usarlo | [Lista de validación](docs/VALIDACION_DOCENTE.md) |
+| Leer lo que dicen los videos | [Guiones, con sus fuentes](docs/GUIONES_DE_LOS_VIDEOS.md) |
 | Cambiar preguntas o entender el código | [Notas técnicas](docs/NOTAS_TECNICAS.md) |
 
 ## Instalar
@@ -43,13 +44,19 @@ Las preguntas están en cinco temas: por qué empezó todo, qué dicen los papel
 
 Veinticinco láminas dibujadas, cinco por tema, cuentan la historia en pocas líneas y con su fuente. Todas se pueden leer desde el comienzo y se llenan de color a medida que se aciertan preguntas. Una página completa deja una estela de color al correr. No hay sobres al azar ni nada que se compre.
 
+## Un video en cada lámina
+
+![Cinco momentos: la lámina con su botón, los 36 representantes de España frente a los 9 de América, el páramo de Pisba, la ley de 1821 y las tres ideas del final](imagenes/videos.jpg)
+
+Al ganar una lámina se abre un video de un minuto que explica y amplía el tema, con dibujos animados, la voz de Kuntur y del narrador, y subtítulos. Son veinticinco. Cada uno termina con tres ideas para recordar y una pregunta para pensar. Forman parte del juego, así que también se ven sin internet, y la docente los abre todos desde su panel, con el guion y las fuentes de cada uno.
+
 ## ¿Sabías que…?
 
 Mientras carga el juego sale un dato curioso. Los diez se pueden leer o escuchar cuando se quiera, cada uno con su fuente, desde el globo de Kuntur en la portada.
 
 ## Las voces y la música
 
-Kuntur presenta los juegos y un narrador lee las preguntas y las explicaciones. El texto siempre está en pantalla. Son voces sintéticas, hechas con inteligencia artificial, y no imitan a ninguna persona.
+Kuntur presenta los juegos, y un narrador lee las preguntas y las explicaciones y cuenta los videos. El texto siempre está en pantalla. Son voces sintéticas, hechas con inteligencia artificial, y no imitan a ninguna persona.
 
 La música es original, en aires del Caribe, y la tocan instrumentos grabados: VCSL y VSCO 2 Community Edition, de Versilian Studios, con licencia CC0, y GeneralUser GS, de S. Christian Collins. Los efectos son grabaciones con licencia CC0.
 
@@ -59,4 +66,4 @@ Desde la portada o la pausa, en cualquier momento, se responde con caritas una e
 
 ## Qué es real y qué es inventado
 
-Los hechos salen de las fuentes que cita el juego. El festival, los corredores, Kuntur y el Rumor son inventados. El contenido está pendiente de validación docente.
+Los hechos salen de las fuentes que cita el juego. El festival, los corredores, Kuntur y el Rumor son inventados. En los videos, lo que dicen los globos es recreado. El contenido está pendiente de validación docente.

@@ -2,7 +2,7 @@
 
 El contenido se escribió con base en las fuentes que cita el juego y todavía no lo ha revisado un docente. Antes de usarlo con estudiantes, la licenciada del equipo debe confirmar los puntos de este documento. En el panel docente, «Ver las preguntas» permite leer cada una con su respuesta, su explicación y su fuente, y sacar del juego la que no convenga. El banco de preguntas, que tiene el equipo, las reúne todas con la clave que se usa aquí.
 
-Las actualizaciones 12.5 y 12.6 no cambian ninguna pregunta ni explicación. La 12.6 sí agrega ocho fuentes: respalda los datos curiosos, que no tenían una anotada, corrige la del voto en Vélez y suma otra a las preguntas sobre Mamatoco en la actualidad. La versión 12 repasa, en preguntas cortas, los mismos hechos de la versión 11, por lo que una corrección en esta lista también se debe hacer allá.
+Las actualizaciones 12.5, 12.6 y 12.7 no cambian ninguna pregunta ni explicación. La 12.6 agregó ocho fuentes: respaldó los datos curiosos, que no tenían una anotada, corrigió la del voto en Vélez y sumó otra a las preguntas sobre Mamatoco en la actualidad. La 12.7 agrega los videos del álbum, que amplían lo que dicen las láminas y se revisan más abajo, y corrige la fuente de la ropa que dio Socha. La versión 12 repasa, en preguntas cortas, los mismos hechos de la versión 11, por lo que una corrección en esta lista también se debe hacer allá.
 
 ## Hechos que conviene contrastar con la fuente
 
@@ -17,7 +17,7 @@ Las actualizaciones 12.5 y 12.6 no cambian ninguna pregunta ni explicación. La 
 | E08, E09, M402, R404 | Labatut ocupó Santa Marta en enero de 1813, y Mamatoco y Bonda lo sacaron en marzo | Viloria (2014); Sæther (2019) | Fechas y redacción de «los abusos de 1813» |
 | M401, R401, S5b | En el pleito de 1810 un funcionario del rey apoyó a Mamatoco | Viloria (2014) | Que se entienda como una de sus razones y no como la única |
 | M301, R302, E11, G08 | El sitio de Cartagena duró 105 días y terminó el 6 de diciembre de 1815 | Segovia (2011) | Los autores dan distinta fecha de inicio, por lo que el juego solo menciona la duración y el final |
-| M305, R303, G11 | En Socha el pueblo le dio ropa al ejército que bajaba del páramo de Pisba | Radio Nacional de Colombia | Redacción |
+| M305, R303, G11 | En Socha el pueblo le dio ropa al ejército que bajaba del páramo de Pisba | Radio Nacional de Colombia, historia de la batalla del Pantano de Vargas | Redacción. La página sobre el páramo de Pisba que se citaba antes cuenta el cruce, pero no habla de la ropa, y por eso se cambió |
 | R309, G13 | Las tropas republicanas llegaron a Santafé tres días después de Boyacá | Banrepcultural | Fecha |
 | E15, E16, M310, G18 | Batalla de Ciénaga el 10 de noviembre de 1820 y entrada a Santa Marta al día siguiente | Viloria (2014) | Fechas |
 | Lámina «¿Cómo se vivió 1820?» | Cerca de 700 muertos en Ciénaga, en su mayoría indígenas que peleaban por el rey | Viloria (2014) | Cifra y tono |
@@ -50,6 +50,32 @@ La versión 12.5 convierte las veinticinco tarjetas en láminas con un dibujo ca
 | 16, «¿Qué defendía Mamatoco?» | Una casa de techo de palma entre linderos | Que la representación sea respetuosa |
 | 19, «¿Cómo se vivió 1820?» | Dos maneras de vivir el mismo día | El tono |
 | 21 y 22, sobre la ley de 1821 y el fin de la esclavitud | Una madre junto a un documento, y unas cadenas que se abren | El trato digno. Estas dos, la 11, la 12 y la 19 se entregan sin celebración |
+
+## Los videos del álbum
+
+Desde la 12.7, cada lámina abre un video cuando el estudiante la gana. Los veinticinco amplían el tema con hechos que antes no estaban en el juego, por lo que son la parte nueva que más conviene revisar. Todo lo que se dice está en los [guiones](GUIONES_DE_LOS_VIDEOS.md), con sus fuentes, y se puede ver desde el panel docente, en «Ver los videos».
+
+| Video | Lo que agrega | Fuente que se usó | Qué revisar |
+|---|---|---|---|
+| 1 | Napoleón puso a gobernar en España a su propio hermano. Hubo juntas en Quito, Caracas, Cartagena y Santafé | Biblioteca Nacional; Redalyc, juntas de 1810 | Que no parezca que todas las juntas pedían lo mismo |
+| 3 | El 20 de julio era día de mercado. La comparación de la leña, la chispa y el humo | Museo de la Independencia | Que el florero quede como la ocasión y no como la causa |
+| 4 | Fechas de siete juntas de 1810. Águeda Gallardo le quitó el bastón de mando al corregidor de Pamplona | Redalyc, juntas de 1810; Secretaría Distrital de la Mujer | Fechas y redacción |
+| 5 | En la Junta de Santa Marta se sentaron oficiales, curas y nobles, y no había vendedoras ni pescadores | Viloria (2014); Sæther (2011) | Redacción |
+| 8 | Pedro Romero era herrero y maestro en el Arsenal. No quedó un retrato suyo | El Universal (2017) | Que los estudiantes sepan que el dibujo es inventado |
+| 9 | Dos cartas de 1810 que se contradicen sobre el gobernador | Sæther (2011) | Si el ejemplo se entiende sin más contexto |
+| 11 | Salieron de Cádiz 60 barcos con unos 10 mil soldados. En el sitio se comieron hasta cueros | Segovia (2011) | Cifras y tono |
+| 12 | Tres de los cuatro caminos tenían tropas del rey. Se perdieron casi todos los caballos. El cura y el alcalde de Socha llamaron a vestir al ejército | Radio Nacional de Colombia | Redacción |
+| 13 | La batalla duró unas dos horas y hubo cerca de 1600 prisioneros | Banrepcultural; Radio Nacional; National Geographic | Cifras. Los autores no dan siempre el mismo número |
+| 14 | La rebelión de diciembre de 1822 en Ciénaga duró pocas semanas | Viloria (2014) | Redacción |
+| 16 | El pleito de Mamatoco fue con el coronel José Francisco Munive, que pedía más autonomía | Viloria (2014) | Que se entienda como una de sus razones y no como la única |
+| 17 | Mamatoco y Bonda entraron el 5 de marzo de 1813. Morillo premió a Núñez con una cinta y un diploma, porque la medalla se perdió en un naufragio | Viloria (2014); Sæther (2019) | Fecha y redacción. Las dos voces que se oyen son recreadas |
+| 21 | Las juntas de manumisión pagaban la libertad de algunas personas cada diciembre, con un impuesto a las herencias | Ley de 21 de julio de 1821 | El tono |
+| 22 | Antes de 1852 hubo quienes compraron su libertad, llevaron pleitos o escaparon | Historia y Sociedad (2023); Redalyc | Redacción |
+| 23 | Quienes votaban escogían electores, y no presidente | Constitución de Cúcuta | Que Tomasa, esclavizada, y Ana, tendera, se conversen al cierre |
+| 24 | La de Vélez fue la primera norma de América Latina sobre el voto de las mujeres, y no hay pruebas de que alcanzaran a votar | Goldwaser (2014) | Redacción |
+| 25 | Esmeralda Arboleda y Josefina Valencia defendieron el voto, que se aprobó en 1954 y se usó el 1 de diciembre de 1957 | Radio Nacional de Colombia | Redacción |
+
+Los dibujos de las personas son sencillos y no son retratos. Los globos de diálogo son recreados, y las comillas se dejaron para lo que sale de una fuente. Los videos 11, 12, 19, 21 y 22 tratan sobre guerra, muertes o esclavitud y no tienen ninguna celebración; se debe revisar que el tono sea el adecuado. Por ahora no hay manera de sacar un video del juego desde el panel: si alguno no convence, se corrige o se quita en la versión siguiente.
 
 ## Los datos de «¿Sabías que…?»
 

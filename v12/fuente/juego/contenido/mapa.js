@@ -14,7 +14,7 @@ const L = [
   ['G08', 3, 'T', 'Resistió 105 días de sitio en 1815.', 'ctg', 'Por eso la llaman «la Heroica».', ['sitio']],
   ['G09', 3, 'T', 'A este puerto llegó Morillo con tropas del rey en 1815.', 'smr', 'De Santa Marta siguió a sitiar a Cartagena.', ['viloria']],
   ['G10', 3, 'T', 'De aquí salió el ejército de Bolívar hacia la cordillera en 1819.', 'lla', 'Subió desde los Llanos al páramo de Pisba.', ['pisba']],
-  ['G11', 3, 'P', 'Este pueblo le dio ropa al ejército que bajó del páramo.', 'scha', 'Las mujeres y los hombres de Socha ayudaron.', ['pisba']],
+  ['G11', 3, 'P', 'Este pueblo le dio ropa al ejército que bajó del páramo.', 'scha', 'Las mujeres y los hombres de Socha ayudaron.', ['socha']],
   ['G12', 3, 'T', 'Batalla del 7 de agosto de 1819.', 'boy', 'Fue junto al puente de Boyacá, al norte de Santafé.', ['boyaca']],
   ['G13', 3, 'C', 'Ganaron en Boyacá. ¿A qué ciudad se abrió el camino?', 'sfe', 'Las tropas republicanas llegaron tres días después.', ['boyaca']],
   ['G14', 4, 'P', 'Muy cerca de aquí queda Mamatoco.', 'smr', 'Era un pueblo indígena aparte. Hoy es un barrio de Santa Marta.', ['viloria', 'mamatoco']],

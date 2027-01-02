@@ -6,7 +6,7 @@ Ciencias Sociales, grado séptimo. Juego individual en celular, tableta o comput
 
 La versión 12 reúne ocho juegos cortos para aprender y repasar la independencia desde Santa Marta. El estudiante corre con su personaje por la bahía, junto a otros corredores que maneja el programa (hasta once, según la capacidad del celular), y contesta con el cuerpo: se para en el vidrio, en el lado o en el lugar que corresponde a la respuesta. Si se equivoca, el vidrio se quiebra, el piso se hunde o la canoa le devuelve el mensaje, y enseguida lee por qué.
 
-La actualización 12.5, del 1 de enero de 2027, agrega un álbum de láminas, un juego distinto cada día y sorpresas, y cambia las voces, la música y los sonidos. El contenido y las reglas de los juegos son los mismos. La 12.6, del mismo día, deja leer y escuchar con calma los datos curiosos que salen mientras carga el juego.
+La actualización 12.5, del 1 de enero de 2027, agrega un álbum de láminas, un juego distinto cada día y sorpresas, y cambia las voces, la música y los sonidos. El contenido y las reglas de los juegos son los mismos. La 12.6, del mismo día, deja leer y escuchar con calma los datos curiosos que salen mientras carga el juego. La 12.7, también del 1 de enero, le agrega un video de un minuto a cada lámina del álbum.
 
 A diferencia de la versión 11, que cuenta una historia larga, esta sirve para sesiones de pocos minutos. Las dos se complementan: la 11 presenta el proceso y la 12 lo repasa. El contenido se organiza en cinco temas, cada uno asociado a una habilidad del pensamiento histórico (Seixas y Morton, 2013), en concordancia con el DBA 6 de séptimo (MEN, 2016).
 
@@ -49,6 +49,8 @@ El **Festival** es la opción para una sesión de clase. El estudiante escoge un
 
 **Mi álbum** tiene veinticinco láminas, cinco por tema, cada una con un dibujo, una pregunta, una respuesta breve y su fuente. Todas se pueden leer desde el primer día. Se llenan de color a medida que el estudiante acierta preguntas de ese tema: la primera pide dos, y la quinta, veintidós, de las cuales al menos cinco deben acertarse de nuevo seis horas después o más. Una página completa deja una estela de color al correr, que no da ninguna ventaja. Las láminas se ganan solo con aciertos, no hay sobres al azar y lo ganado no se pierde.
 
+**Los videos del álbum** se abren al ganar cada lámina. Son veinticinco, uno por lámina, y duran entre 49 y 69 segundos. Kuntur empieza con una pregunta, el narrador explica en frases cortas con dibujos que entran cuando se nombran, se repiten tres ideas y queda una pregunta para pensar. Los subtítulos están siempre en pantalla. El estudiante puede pausar, devolverse diez segundos, adelantar o repetir, y ver un video no da puntos ni quita nada. Un número sobre «Mi álbum», en la portada, avisa cuántos le faltan por ver. Su diseño sigue las recomendaciones de Brame (2016): poca información a la vez, frases cortas en tono de conversación y una pregunta que obligue a hacer algo con lo que se vio. Funcionan sin internet en el juego instalado y en el archivo único.
+
 **¿Sabías que…?** es el globo que sale junto a Kuntur en la portada. Abre los diez datos curiosos que aparecen uno por uno mientras carga el juego. Cada uno trae un botón para escucharlo y otro, «¿De dónde sale?», que muestra la fuente. El último que salió aparece de primero, y a la misma lista se llega desde el final de «Mi álbum». Quien quiera leer el dato antes de entrar toca «Leer con calma» en la pantalla de carga, y el juego espera hasta que toque «Entrar al juego». En clase sirve para abrir la conversación: se lee un dato y se pregunta qué prueba lo respalda.
 
 **Las sorpresas** aparecen más o menos en uno de cada tres juegos, nunca la primera vez que se juega: se corre de noche o al atardecer, todos amanecen cabezones, los demás se visten igual que el estudiante o cambian de tamaño. Cambian lo que se ve, no las preguntas ni la dificultad. Cuando hay preguntas sobre hambre, muertes o esclavitud, solo cambia la hora del día.
@@ -61,9 +63,11 @@ El juego se abre y se instala desde https://ingeogeek.github.io/ava-ruta-liberta
 
 El panel se abre en la portada con «Soy docente». El PIN inicial es 1821 y se cambia en «Opciones». Es un seguro sencillo y no reemplaza una clave.
 
-## Tres formas de usarlo en clase
+## Cuatro formas de usarlo en clase
 
 **Para abrir un tema (10 minutos).** Se proyecta una lámina de «Mi álbum», se pregunta al grupo qué opina antes de mostrar la respuesta y cada estudiante juega uno o dos juegos de ese tema.
+
+**Para explicar (10 minutos).** En el panel, «Ver los videos» abre los veinticinco sin tener que ganarlos. Se proyecta uno, se pausa cuando aparece una pregunta para oír respuestas y se cierra con la de «Para pensar», que cada estudiante contesta en el cuaderno. Si se va a usar un solo video por tema, conviene empezar por el último de cada página, que enseña a leer una fuente, a mirar el proceso completo o a entender a alguien del pasado.
 
 **Para practicar (20 minutos).** Se crea un reto desde el panel, se escribe el código en el tablero y cada quien juega a su ritmo. Al terminar se juntan los resultados y se conversa sobre la pregunta que más se falló.
 
@@ -90,15 +94,17 @@ Mientras se lee una pregunta no hay reloj a la vista. El estudiante toca «¡Ya 
 
 ## Qué mirar en el panel
 
-La tabla muestra por apodo los aciertos al primer intento, las estrellas, los festivales y las preguntas de entrada y salida. Debajo están los aciertos por tema y las preguntas que más se fallan, con la confusión más frecuente. Al tocar un apodo se ven sus láminas, sus preguntas por recuperar y sus últimas respuestas.
+La tabla muestra por apodo los aciertos al primer intento, las estrellas, los festivales y las preguntas de entrada y salida. Debajo están los aciertos por tema y las preguntas que más se fallan, con la confusión más frecuente. Al tocar un apodo se ven sus láminas, cuántos videos terminó, sus preguntas por recuperar y sus últimas respuestas.
 
-Para reunir los resultados del curso, cada estudiante toca su apodo en la portada, luego «Enviar mi avance», y comparte el archivo. La docente usa «Unir resultados» y después «Tabla CSV», que se abre en Excel.
+Para reunir los resultados del curso, cada estudiante toca su apodo en la portada, luego «Enviar mi avance», y comparte el archivo. La docente usa «Unir resultados» y después «Tabla CSV», que se abre en Excel. La última columna dice cuántos videos terminó cada quien.
 
 En «Ver las preguntas» se lee cada una con su respuesta, su explicación y su fuente, y se puede sacar del juego la que no vaya con la clase. Ese cambio solo vale en ese dispositivo: en un reto, los celulares de los estudiantes la siguen mostrando.
 
+En «Ver los videos», cada título trae el video, lo que se dice en él y sus fuentes.
+
 ## Preguntas sobre hambre, muertes o esclavitud
 
-Veintidós preguntas tocan estos temas. En ellas el juego responde con calma: dice «Correcto», no celebra con saltos ni confeti, y el Rumor no se ríe de quien se equivoca. Las cinco láminas sobre esos temas se entregan sin fiesta, «para leer con calma». Un juego corto no alcanza para tratarlos, por lo que se recomienda conversarlos al cierre, en especial la ley de 1821, que dejó esclavizadas a las madres, y la batalla de Ciénaga, que para muchas familias fue un duelo. Las que no convengan al grupo se pueden sacar del juego desde el panel.
+Veintidós preguntas tocan estos temas. En ellas el juego responde con calma: dice «Correcto», no celebra con saltos ni confeti, y el Rumor no se ríe de quien se equivoca. Las cinco láminas sobre esos temas se entregan sin fiesta, «para leer con calma», y sus videos tienen otra música, colores apagados y ninguna celebración. Un juego corto no alcanza para tratarlos, por lo que se recomienda conversarlos al cierre, en especial la ley de 1821, que dejó esclavizadas a las madres, y la batalla de Ciénaga, que para muchas familias fue un duelo. Las que no convengan al grupo se pueden sacar del juego desde el panel.
 
 ## Cinco preguntas de entrada y cinco de salida
 
@@ -116,13 +122,15 @@ En computador se corre con las flechas o con W, A, S y D, y se salta con la barr
 
 ## Las voces
 
-Kuntur presenta cada juego y da las pistas, y un narrador lee las preguntas y las explicaciones. Son 818 frases y 38 minutos de audio, que se descargan a medida que se necesitan. El texto siempre está en pantalla. En el salón se recomienda usar audífonos o silenciar el juego en «Ajustes». Las voces son sintéticas, hechas con un programa de inteligencia artificial, y no imitan a ninguna persona.
+Kuntur presenta cada juego, da las pistas y abre y cierra los videos. Un narrador lee las preguntas y las explicaciones, y cuenta los videos. Son 1044 frases y 61 minutos de audio, que se descargan a medida que se necesitan. El texto siempre está en pantalla. En el salón se recomienda usar audífonos o silenciar el juego en «Ajustes». Las voces son sintéticas, hechas con un programa de inteligencia artificial, y no imitan a ninguna persona.
 
 ## Lo que falta
 
-El contenido está pendiente de validación por la licenciada del equipo, según la [lista de validación](VALIDACION_DOCENTE.md). El juego se probó con robots en un navegador que imita un celular; falta probarlo en teléfonos reales y con estudiantes.
+El contenido está pendiente de validación por la licenciada del equipo, según la [lista de validación](VALIDACION_DOCENTE.md). Eso incluye lo que se dice en los videos, que está completo en los [guiones](GUIONES_DE_LOS_VIDEOS.md). El juego se probó con robots en un navegador que imita un celular; falta probarlo en teléfonos reales y con estudiantes.
 
 ## Referencias
+
+Brame, C. J. (2016). Effective educational videos: Principles and guidelines for maximizing student learning from video content. *CBE—Life Sciences Education, 15*(4), es6. https://doi.org/10.1187/cbe.16-03-0125
 
 Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T. y Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin, 132*(3), 354-380.
 

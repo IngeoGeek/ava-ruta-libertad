@@ -2,11 +2,11 @@
  "narra": {
   "voz": "elenco/rl_narra.npz",
   "vel": 1.02,
-  "tomas": 1
+  "tomas": 2
  },
  "kuntur": {
   "voz": "elenco/rl_kuntur.npz",
   "vel": 1.07,
-  "tomas": 4
+  "tomas": 3
  }
 }

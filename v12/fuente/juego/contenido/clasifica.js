@@ -20,7 +20,7 @@ export const JUEGOS = [
     ['g', 'Se escribió el 20 de julio de 1810.', 0, 'Es la fecha del acta de Santafé.'],
     ['h', 'Se firmó el 11 de noviembre de 1811.', 1, 'Es la fecha del acta de Cartagena.'],
   ] },
-  { id: 'S3', tema: 3, h: 'T', t: '¿Antes o después de Boyacá?', q: '¿Pasó antes o después del 7 de agosto de 1819?', ay: 'Boyacá fue el 7 de agosto de 1819. Pregúntate qué lugar cambió primero.', c: ['Antes de Boyacá', 'Después de Boyacá'], f: ['boyaca', 'viloria', 'pisba', 'sitio'], it: [
+  { id: 'S3', tema: 3, h: 'T', t: '¿Antes o después de Boyacá?', q: '¿Pasó antes o después del 7 de agosto de 1819?', ay: 'Boyacá fue el 7 de agosto de 1819. Pregúntate qué lugar cambió primero.', c: ['Antes de Boyacá', 'Después de Boyacá'], f: ['boyaca', 'viloria', 'pisba', 'socha', 'sitio'], it: [
     ['a', 'El sitio de Cartagena.', 0, 'Fue en 1815.'],
     ['b', 'El cruce del páramo de Pisba.', 0, 'Un mes antes, en julio de 1819.'],
     ['c', 'La batalla de Ciénaga.', 1, 'Fue en noviembre de 1820.'],

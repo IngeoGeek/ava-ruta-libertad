@@ -1,9 +1,11 @@
 // Un niño curioso: toca cualquier botón que vea, corre para cualquier lado, salta, se sale y usa «Atrás». Busca errores, pantallas en negro y sitios de donde no se pueda volver a la portada.
-// N: toques (300)  S: semilla
+// N: toques (300)  S: semilla  ALBUM=1: con el álbum lleno, para que también abra videos
 export default async ({ p, J, paso, espera, W, H }) => {
   let s = +(process.env.S || 7); const az = () => (s = (s * 16807) % 2147483647) / 2147483647, N = +(process.env.N || 300), visto = {}; let malo = 0;
   await espera(400); await J(() => { document.querySelector('#carga')?.remove(); const a = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () { if (this.download || this.target === '_blank') return; return a.call(this); }; window.open = () => null; try { delete Navigator.prototype.share; } catch { /* nada */ } });
+  const vids = new Set(); if (process.env.ALBUM) await J(() => { J.est.entra('7A', 'Mona'); J.est.p.album = { 1: 5, 2: 5, 3: 5, 4: 5, 5: 5 }; J.est.guarda(); J.portada(); });
   const base = p.url().split('#')[0]; for (let k = 0; k < N; k++) {
+    const vi = await J((a) => { if (a && !J.cine && J.modo === 'portada' && !J.ui.ocupada) [...document.querySelectorAll('.port .bt')].find((b) => /Mi álbum/.test(b.textContent))?.click(); return J.cine?.V.id; }, !!process.env.ALBUM && k % 6 === 0); if (vi) vids.add(vi);
     // con un juego andando no puede quedar la portada encima, y nunca puede haber dos
     const tapa = await J(() => { const n = document.querySelectorAll('.port').length; return (J.modo === 'juego' && J.pr && n) || n > 1 ? `${J.modo} con ${n} portadas` : ''; }); if (tapa) { malo++; console.log('  MAL la portada quedó encima:', tapa); await J(() => document.querySelectorAll('.port').forEach((x) => x.remove())); }
     const juega = await J(() => J.modo === 'juego' && !J.ui.ocupada), q = az();
@@ -15,5 +17,5 @@ export default async ({ p, J, paso, espera, W, H }) => {
   }
   // siempre se puede volver a la portada
   for (let i = 0; i < 30; i++) { if (await J(() => J.modo === 'portada' && !J.ui.ocupada && !!document.querySelector('.port'))) break; await J(() => { const o = J.ui.pila.at(-1); if (o) { if (o.cierra) o.cierra(); else [...o.nodo.querySelectorAll('.pie button,button')].at(0)?.click(); } else if (J.modo === 'juego') J.pan.sali?.click(); else document.querySelector('.creador .cpie .bt.red')?.click(); }); await espera(600); await paso(0.3); }
-  const fin = await J(() => J.modo === 'portada' && !!document.querySelector('.port')); console.log(`${N} toques, ${Object.keys(visto).length} botones distintos · ${malo} problemas · ${fin ? 'volvió a la portada' : 'FALLA: no volvió a la portada'}`); if (process.env.VER) console.log(Object.entries(visto).map(([a, b]) => `${a}×${b}`).join(' · '));
+  const fin = await J(() => J.modo === 'portada' && !!document.querySelector('.port')); console.log(`${N} toques, ${Object.keys(visto).length} botones distintos · ${malo} problemas · ${fin ? 'volvió a la portada' : 'FALLA: no volvió a la portada'}${vids.size ? ` · videos abiertos ${[...vids].sort()}` : ''}`); if (process.env.VER) console.log(Object.entries(visto).map(([a, b]) => `${a}×${b}`).join(' · '));
 };
